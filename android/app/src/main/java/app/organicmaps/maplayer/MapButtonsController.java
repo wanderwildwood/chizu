@@ -75,6 +75,9 @@ public class MapButtonsController extends Fragment
   @Nullable
   private MyPositionButton mNavMyPosition;
   private SearchWheel mSearchWheel;
+  // Atlas: the count badge (16 dp tall, centered this far below the button's top edge) must lie wholly inside the
+  // button, so no ancestor can clip its top (issue 2). Upstream used 9 dp.
+  private static final int BADGE_TOP_INSET_DP = 12;
   private BadgeDrawable mBadgeDrawable;
   private float mContentHeight;
   private float mContentWidth;
@@ -328,7 +331,7 @@ public class MapButtonsController extends Fragment
       mBadgeDrawable = BadgeDrawable.create(context);
       mBadgeDrawable.setMaxCharacterCount(0);
       mBadgeDrawable.setHorizontalOffset(verticalOffset);
-      mBadgeDrawable.setVerticalOffset(dpToPx(9, context));
+      mBadgeDrawable.setVerticalOffset(dpToPx(BADGE_TOP_INSET_DP, context));
       mBadgeDrawable.setBackgroundColor(ContextCompat.getColor(context, R.color.active_track_recording));
       mBadgeDrawable.setVisible(enable);
       BadgeUtils.attachBadgeDrawable(mBadgeDrawable, menuButton);
@@ -350,7 +353,7 @@ public class MapButtonsController extends Fragment
     mBadgeDrawable = BadgeDrawable.create(context);
     mBadgeDrawable.setMaxCharacterCount(3);
     mBadgeDrawable.setHorizontalOffset(verticalOffset);
-    mBadgeDrawable.setVerticalOffset(dpToPx(9, context));
+    mBadgeDrawable.setVerticalOffset(dpToPx(BADGE_TOP_INSET_DP, context));
     mBadgeDrawable.setNumber(count);
     mBadgeDrawable.setVisible(count > 0);
     BadgeUtils.attachBadgeDrawable(mBadgeDrawable, menuButton);
