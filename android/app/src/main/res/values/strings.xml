@@ -1084,6 +1084,11 @@
     <string name="voice_stop">Stop</string>
     <string name="voice_listen_note">Listen plays a few seconds of this voice, streamed from Hugging Face; nothing is kept.</string>
     <string name="voice_listen_failed">The sample could not be played. Check the connection.</string>
+    <!-- A language's drawer in the voice list, shut: "4 voices · Kristin: in use" -->
+    <plurals name="voice_count">
+      <item quantity="one">%d voice</item>
+      <item quantity="other">%d voices</item>
+    </plurals>
     <string name="voice_use">Use</string>
     <string name="voice_in_use">In use</string>
     <string name="voice_on_phone">On the phone</string>

@@ -1,6 +1,8 @@
 package app.organicmaps.settings;
 
 import android.content.Context;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -9,10 +11,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
+import androidx.preference.PreferenceGroup;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import androidx.preference.PreferenceScreen;
 import app.organicmaps.R;
 import app.organicmaps.sdk.sound.TtsPlayer;
+import com.google.android.material.color.MaterialColors;
 import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder;
 import com.wanderwildwood.chizu.ui.PagedList;
 import com.wanderwildwood.chizu.voice.Voice;
@@ -28,14 +33,21 @@ import java.util.Map;
 /**
  * Settings, Navigation, Voice instructions, Voice: every voice Atlas can download, by language.
  *
- * The phone's own language comes first, then the languages with a voice on the phone, then the
- * rest by name. A press on a voice opens it: listen to a few seconds of it first (streamed, nothing
+ * Each language is a drawer: a press opens it and shuts the one that was open, a second press shuts
+ * it. The page opens on the drawer of the voice in use (or the phone's language). The phone's own
+ * language comes first, then the languages with a voice on the phone, then the rest by name. A
+ * press on a voice opens it: listen to a few seconds of it first (streamed, nothing
  * kept), then download it, use it, or remove it from the phone. A fetched voice is used at once.
  */
 public class VoicePickerFragment extends BaseXmlSettingsFragment
     implements VoiceDownload.Listener, VoiceSample.Listener
 {
   private final Map<String, Preference> mRows = new LinkedHashMap<>();
+  // Each language's drawer: its heading row and its voices.
+  private final Map<String, Preference> mHeads = new LinkedHashMap<>();
+  private final Map<String, List<Voice>> mByLanguage = new LinkedHashMap<>();
+  @Nullable
+  private String mOpenLanguage;
   @Nullable
   private AlertDialog mOpen;
   @Nullable
@@ -81,9 +93,11 @@ public class VoicePickerFragment extends BaseXmlSettingsFragment
     final PreferenceScreen screen = getPreferenceScreen();
     screen.removeAll();
     mRows.clear();
+    mHeads.clear();
+    mByLanguage.clear();
 
     final Locale phone = Locale.getDefault();
-    final Map<String, List<Voice>> byLanguage = new LinkedHashMap<>();
+    final Map<String, List<Voice>> byLanguage = mByLanguage;
     for (Voice voice : Voices.all(context))
     {
       final String key = voice.locale.toLanguageTag();
@@ -101,29 +115,113 @@ public class VoicePickerFragment extends BaseXmlSettingsFragment
       return title(a).compareToIgnoreCase(title(b));
     });
 
+    if (mOpenLanguage == null)
+      mOpenLanguage = firstOpen(context, order);
     for (String key : order)
     {
-      final PreferenceCategory group = new PreferenceCategory(context);
-      group.setTitle(title(key));
-      group.setIconSpaceReserved(false);
-      screen.addPreference(group);
+      final Preference head = new Preference(context);
+      head.setKey("language." + key);
+      head.setTitle(title(key));
+      head.setPersistent(false);
+      head.setSingleLineTitle(false);
+      head.setOnPreferenceClickListener(p -> {
+        toggle(key);
+        return true;
+      });
+      screen.addPreference(head);
+      mHeads.put(key, head);
       for (Voice voice : byLanguage.get(key))
       {
         final Preference row = new Preference(context);
         row.setKey(voice.id);
         row.setTitle(voice.speaker);
         row.setPersistent(false);
-        row.setIconSpaceReserved(false);
+        row.setIconSpaceReserved(true); // Set in under its language's heading.
         row.setSingleLineTitle(false);
         row.setOnPreferenceClickListener(p -> {
           open(voice);
           return true;
         });
-        group.addPreference(row);
+        screen.addPreference(row);
         mRows.put(voice.id, row);
       }
     }
+    showDrawers();
     refreshRows();
+  }
+
+  /** The drawer open when the page opens: the voice in use's language, else the first (the phone's). */
+  @Nullable
+  private String firstOpen(@NonNull Context context, @NonNull List<String> order)
+  {
+    final Voice inUse = Voices.chosen(context, Locale.getDefault().getLanguage());
+    if (inUse != null)
+      return inUse.locale.toLanguageTag();
+    final List<Voice> onPhone = Voices.onPhone(context);
+    if (!onPhone.isEmpty())
+      return onPhone.get(0).locale.toLanguageTag();
+    return order.isEmpty() ? null : order.get(0);
+  }
+
+  private void toggle(@NonNull String language)
+  {
+    mOpenLanguage = language.equals(mOpenLanguage) ? null : language;
+    showDrawers();
+    // The opened drawer starts the page, so its voices are all on the screen below it.
+    final Preference head = mHeads.get(language);
+    if (head == null || mOpenLanguage == null)
+      return;
+    // After the list has taken in the shown rows: the heading to the top of the page, not merely onto it.
+    final RecyclerView list = getListView();
+    list.post(() -> {
+      if (!(list.getAdapter() instanceof PreferenceGroup.PreferencePositionCallback)
+          || !(list.getLayoutManager() instanceof LinearLayoutManager))
+        return;
+      final int at = ((PreferenceGroup.PreferencePositionCallback) list.getAdapter()).getPreferenceAdapterPosition(head);
+      if (at >= 0)
+        ((LinearLayoutManager) list.getLayoutManager()).scrollToPositionWithOffset(at, 0);
+    });
+  }
+
+  private void showDrawers()
+  {
+    final Context context = requireContext();
+    final int ink = MaterialColors.getColor(context, android.R.attr.textColorPrimary, Color.BLACK);
+    for (Map.Entry<String, Preference> e : mHeads.entrySet())
+    {
+      final boolean open = e.getKey().equals(mOpenLanguage);
+      final Drawable icon = context.getDrawable(open ? R.drawable.ic_expand_less : R.drawable.ic_expand_more);
+      if (icon != null)
+      {
+        icon.mutate().setTint(ink);
+        e.getValue().setIcon(icon);
+      }
+      for (Voice voice : mByLanguage.get(e.getKey()))
+      {
+        final Preference row = mRows.get(voice.id);
+        if (row != null)
+          row.setVisible(open);
+      }
+    }
+  }
+
+  /** A shut drawer's heading tells what is inside: "4 voices · Kristin in use". */
+  @NonNull
+  private String drawerSummary(@NonNull String language)
+  {
+    final Context context = requireContext();
+    final List<Voice> voices = mByLanguage.get(language);
+    final StringBuilder out = new StringBuilder(
+        getResources().getQuantityString(R.plurals.voice_count, voices.size(), voices.size()));
+    final Voice running = VoiceDownload.running();
+    for (Voice voice : voices)
+    {
+      if (running != null && running.id.equals(voice.id))
+        out.append(" · ").append(voice.speaker).append(": ").append(state(voice));
+      else if (Voices.isOnPhone(context, voice))
+        out.append(" · ").append(voice.speaker).append(": ").append(state(voice).toLowerCase(Locale.getDefault()));
+    }
+    return out.toString();
   }
 
   private static int rank(@NonNull Context context, @NonNull String tag, @NonNull List<Voice> voices,
@@ -161,6 +259,8 @@ public class VoicePickerFragment extends BaseXmlSettingsFragment
       if (row != null)
         row.setSummary(state(voice));
     }
+    for (Map.Entry<String, Preference> e : mHeads.entrySet())
+      e.getValue().setSummary(drawerSummary(e.getKey()));
   }
 
   @NonNull
@@ -295,7 +395,12 @@ public class VoicePickerFragment extends BaseXmlSettingsFragment
   {
     final Preference row = mRows.get(voice.id);
     if (row != null && isAdded())
+    {
       row.setSummary(state(voice));
+      final Preference head = mHeads.get(voice.locale.toLanguageTag());
+      if (head != null)
+        head.setSummary(drawerSummary(voice.locale.toLanguageTag()));
+    }
   }
 
   @Override
