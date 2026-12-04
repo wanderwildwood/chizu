@@ -1,6 +1,8 @@
 package com.wanderwildwood.chizu.voice
 
 import android.media.AudioFormat
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.SynthesisCallback
 import android.speech.tts.SynthesisRequest
 import android.speech.tts.TextToSpeech
@@ -30,6 +32,18 @@ class VoiceService : TextToSpeechService() {
 
     @Volatile private var stopped = false
 
+    // A loaded voice holds some 300 MB. It is let go after a quiet quarter of an hour and loaded
+    // again when next asked for (a trip's start asks, with an empty sentence).
+    private val main = Handler(Looper.getMainLooper())
+    private val letGo = Runnable { release() }
+
+    @Synchronized
+    private fun release() {
+        engine?.release()
+        engine = null
+        engineVoice = null
+    }
+
     override fun onIsLanguageAvailable(lang: String?, country: String?, variant: String?): Int {
         val voice = Voices.find(this, lang, country) ?: return TextToSpeech.LANG_NOT_SUPPORTED
         return if (Voices.iso3Country(voice.locale) == country) TextToSpeech.LANG_COUNTRY_AVAILABLE
@@ -49,13 +63,16 @@ class VoiceService : TextToSpeechService() {
     }
 
     override fun onDestroy() {
-        engine?.release()
-        engine = null
+        main.removeCallbacks(letGo)
+        release()
         super.onDestroy()
     }
 
+    @Synchronized
     override fun onSynthesizeText(request: SynthesisRequest, callback: SynthesisCallback) {
         stopped = false
+        main.removeCallbacks(letGo)
+        main.postDelayed(letGo, IDLE_MS)
         val voice = Voices.find(this, request.language, request.country)
         if (voice == null) {
             callback.error(TextToSpeech.ERROR_NOT_INSTALLED_YET)
@@ -83,11 +100,14 @@ class VoiceService : TextToSpeechService() {
             }
             val began = System.currentTimeMillis()
             val all = ByteArrayOutputStream()
+            // Writing a piece waits while it plays, so only the time to the first piece says how late a sentence starts.
+            var firstAfter = -1L
             // An object, not a lambda: the library's native code looks the method up by its exact
             // name and types, invoke(float[]): Integer, which a compiled lambda does not carry.
             val each = object : Function1<FloatArray, Int> {
                 override fun invoke(samples: FloatArray): Int {
                     if (stopped) return 0
+                    if (firstAfter < 0) firstAfter = System.currentTimeMillis() - began
                     val bytes = pcm16(samples)
                     all.write(bytes, 0, bytes.size)
                     write(callback, bytes)
@@ -97,7 +117,7 @@ class VoiceService : TextToSpeechService() {
             tts.generateWithCallback(text = text, sid = 0, speed = speed, callback = each)
             if (stopped) return
             callback.done()
-            Log.i(TAG, "made ${all.size() / 2 * 1000L / rate} ms of speech in ${System.currentTimeMillis() - began} ms")
+            Log.i(TAG, "made ${all.size() / 2 * 1000L / rate} ms of speech, the first sound after $firstAfter ms")
             keep(kept, rate, all.toByteArray())
         } catch (e: Throwable) {
             Log.e(TAG, "could not speak", e)
@@ -113,7 +133,7 @@ class VoiceService : TextToSpeechService() {
         val config = OfflineTtsConfig(
             model = OfflineTtsModelConfig(
                 vits = OfflineTtsVitsModelConfig(
-                    model = File(folder, voice.model).path,
+                    model = (Voices.model(this, voice) ?: throw IllegalStateException("no model")).path,
                     tokens = File(folder, "tokens.txt").path,
                     dataDir = File(folder, "espeak-ng-data").path,
                 ),
@@ -188,5 +208,6 @@ class VoiceService : TextToSpeechService() {
     private companion object {
         const val TAG = "VoiceService"
         const val KEPT_BYTES = 24L * 1024 * 1024
+        const val IDLE_MS = 15L * 60 * 1000
     }
 }

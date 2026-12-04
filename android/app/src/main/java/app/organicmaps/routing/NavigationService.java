@@ -171,6 +171,8 @@ public class NavigationService extends Service implements LocationListener
     Logger.i(TAG);
 
     mPlayer = new MediaPlayerWrapper(getApplicationContext());
+    // Atlas: the voice takes seconds to load, so it is loaded as the trip starts, not at the first turn.
+    TtsPlayer.INSTANCE.warmUp();
   }
 
   @Override

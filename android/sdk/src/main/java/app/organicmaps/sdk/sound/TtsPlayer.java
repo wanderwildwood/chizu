@@ -83,6 +83,10 @@ public enum TtsPlayer
   // TTS is locked down due to absence of supported languages
   private boolean mUnavailable;
 
+  // Atlas: the language a just-fetched voice speaks, to switch to when the engine is up again.
+  @Nullable
+  private Locale mUseWhenReady;
+
   private LocaleListCompat mInstalledSystemLocales;
 
   TtsPlayer() {}
@@ -248,6 +252,12 @@ public enum TtsPlayer
       mAudioManager = ContextCompat.getSystemService(context, AudioManager.class);
       mParams.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, Config.TTS.getVolume());
       mInitializing = false;
+      if (mUseWhenReady != null)
+      {
+        final Locale want = mUseWhenReady;
+        mUseWhenReady = null;
+        useLanguageOf(want);
+      }
       if (mReloadTriggered && sOnReloadCallback != null)
       {
         sOnReloadCallback.run();
@@ -282,6 +292,13 @@ public enum TtsPlayer
    */
   public void reload()
   {
+    reload(null);
+  }
+
+  /** Atlas: as reload(), and once the engine is up, voice instructions are switched on in [use]'s language. */
+  public void reload(@Nullable Locale use)
+  {
+    mUseWhenReady = use;
     mUnavailable = false;
     mReloadTriggered = true;
     if (mTts != null)
@@ -321,6 +338,38 @@ public enum TtsPlayer
         AudioManagerCompat.requestAudioFocus(mAudioManager, mAudioFocusRequest);
         final long delay = isMusicActive ? TTS_SPEAK_DELAY_MILLIS : 0;
         delayHandler.postDelayed(() -> mTts.speak(textToSpeak, TextToSpeech.QUEUE_ADD, mParams, textToSpeak), delay);
+      }
+      catch (IllegalArgumentException e)
+      {
+        lockDown();
+      }
+  }
+
+  /** Atlas: switches voice instructions on in the language of [want], its country's words where there are two. */
+  private void useLanguageOf(@NonNull Locale want)
+  {
+    final List<LanguageData> langs = refreshLanguages();
+    LanguageData pick = null;
+    for (LanguageData lang : langs)
+    {
+      if (!lang.downloaded || !lang.locale.getLanguage().equals(want.getLanguage()))
+        continue;
+      if (pick == null || lang.locale.getCountry().equals(want.getCountry()))
+        pick = lang;
+    }
+    if (pick == null)
+      return;
+    setLanguage(pick);
+    setEnabled(true);
+  }
+
+  /** Atlas: an empty sentence, said to nobody, so that the engine has its voice loaded before the first direction. */
+  public void warmUp()
+  {
+    if (isReady() && Config.TTS.isEnabled())
+      try
+      {
+        mTts.speak("", TextToSpeech.QUEUE_ADD, mParams, "warm-up");
       }
       catch (IllegalArgumentException e)
       {
