@@ -36,6 +36,10 @@ What Atlas changes:
   seconds. A search button on the card finds fuel, food or anything else on the way: pick
   a place, Add stop, and Resume carries on with the stop in the route. A round button in
   the foot stops the drive on its second tap.
+- **A voice.** The directions can be spoken by a natural voice that runs on the phone.
+  Switching voice instructions on offers one for the phone's language; 59 voices in 23
+  languages can each be heard for a few seconds before the one download, and then speak with
+  no network (more below).
 - **Follow a trail.** An imported track's page starts a walk along it. A line on the map says
   how far it is to the trail's end and when you are off the trail; a press on it turns the walk
   around or stops it. Close Atlas and open it again and the walk carries on.
