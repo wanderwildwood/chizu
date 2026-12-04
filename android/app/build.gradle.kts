@@ -323,6 +323,8 @@ dependencies {
     // https://github.com/organicmaps/organicmaps/issues/6106
     implementation(libs.google.guava)
     implementation(libs.appdevnext.androidchart)
+    // Unpacks a fetched voice (a .tar.bz2), see com.wanderwildwood.chizu.voice.VoiceDownload.
+    implementation(libs.apache.commons.compress)
 
     // The house About and Licenses pages (shared with the other apps): Compose on MMD.
     implementation(libs.androidx.activity.compose)
@@ -349,6 +351,14 @@ android.applicationVariants.configureEach {
     resValue("string", "app_id", applicationId)
 }
 
+
+// Atlas's voice: its two libraries are fetched, not kept in the repository.
+tasks.named("preBuild") {
+    doFirst {
+        val lib = file("src/main/jniLibs/arm64-v8a/libsherpa-onnx-jni.so")
+        if (!lib.isFile) throw GradleException("The voice libraries are missing: run android/fetch-voice-libs.sh first.")
+    }
+}
 
 tasks.withType<JavaCompile>().configureEach {
     options.compilerArgs.addAll(listOf("-Xlint:unchecked", "-Xlint:deprecation"))

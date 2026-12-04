@@ -28,3 +28,15 @@
 # R8 crypts the source line numbers in all log messages.
 # https://github.com/organicmaps/organicmaps/issues/6559#issuecomment-1812039926
 -dontoptimize
+
+# Atlas's voice: the speech library's native code reads these classes' fields and calls the
+# callback by name.
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+-keepclassmembers class kotlin.jvm.functions.Function1 { *; }
+-keep class com.wanderwildwood.chizu.voice.** { *; }
+# commons-compress names formats Atlas never unpacks.
+-dontwarn org.apache.commons.compress.**
+-dontwarn org.objectweb.asm.**
+-dontwarn org.tukaani.xz.**
+-dontwarn com.github.luben.zstd.**
+-dontwarn org.brotli.dec.**

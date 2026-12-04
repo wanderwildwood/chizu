@@ -81,8 +81,14 @@ What Atlas changes:
   `android/config/gen-credits.py`.
 
 Everything else is CoMaps as it is: the offline search, car, walking and cycling routes,
-favorites and recorded tracks, and import and export of KML, KMZ and GPX files. Directions
-are shown on the screen; Atlas does not speak them, and CoMaps' voice settings are left out.
+favorites and recorded tracks, and import and export of KML, KMZ and GPX files.
+
+Directions can be spoken. The Kompakt has no speech engine, so Atlas brings a voice of its
+own: Kristin, a Piper voice made from public-domain LibriVox recordings, run on the phone by
+sherpa-onnx. It is not inside the app; switching voice instructions on (Settings,
+Navigation) downloads it once, about 67 MB, and after that it speaks with no network.
+English only for now. To build, run `android/fetch-voice-libs.sh` once: it fetches the
+speech library, which is not kept in the repository.
 
 ## What it sends, and what it does not
 

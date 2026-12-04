@@ -1,0 +1,14 @@
+{
+  "uniqueId": "sherpa-onnx",
+  "name": "sherpa-onnx",
+  "description": "Runs the voice that speaks the directions, on the phone.",
+  "developers": [
+    {
+      "name": "Xiaomi Corporation and the k2-fsa contributors"
+    }
+  ],
+  "website": "https://github.com/k2-fsa/sherpa-onnx",
+  "licenses": [
+    "up-apache2-license"
+  ]
+}

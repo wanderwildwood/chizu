@@ -509,6 +509,19 @@
       </intent-filter>
     </service>
 
+    <!-- Atlas's own voice for the turn directions. Not exported: only Atlas speaks with it. -->
+    <service
+        android:name="com.wanderwildwood.chizu.voice.VoiceService"
+        android:exported="false">
+      <intent-filter>
+        <action android:name="android.intent.action.TTS_SERVICE" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+      <meta-data
+          android:name="android.speech.tts"
+          android:resource="@xml/atlas_voice_engine" />
+    </service>
+
     <service
         android:name=".routing.NavigationService"
         android:foregroundServiceType="location"

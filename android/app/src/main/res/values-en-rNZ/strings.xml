@@ -22,6 +22,7 @@
     <string name="about_proposition_2">• Privacy-focused and ad-free</string>
     <string name="measurement_units_summary">Choose between miles and kilometres</string>
     <string name="category_fuel">Fuel</string>
+    <string name="pref_tts_street_names_description">When enabled, the name of the street or exit to turn onto will be spoken aloud.</string>
     <string name="gray">Grey</string>
     <string name="blue_gray">Blue grey</string>
     <string name="dialog_routing_disclaimer_borders">— Exercise caution with routes in border zones: the routes created by our app may sometimes cross country borders in unauthorised places.</string>

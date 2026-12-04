@@ -210,12 +210,19 @@
     <!-- A message in Settings/Preferences explaining why is it not possible to enable 3D buildings when max power saving mode is enabled -->
     <string name="pref_map_3d_buildings_disabled_summary">Budynki 3D są wyłączone w trybie oszczędzania energii</string>
     <!-- Settings «Route» category: «Tts enabled» title -->
+    <string name="pref_tts_enable_title">Komunikaty głosowe</string>
     <!-- Settings «Route» category: «Tts announce street names» title -->
+    <string name="pref_tts_street_names_title">Wymawiaj nazwy ulic</string>
     <!-- Settings «Route» category: «Tts announce street names» description -->
+    <string name="pref_tts_street_names_description">Po włączeniu nazwa ulicy lub zjazdu, w który należy skręcić, zostanie wymówiona na głos.</string>
     <!-- Settings «Route» category: «Tts language» title -->
+    <string name="pref_tts_language_title">Język komunikatów</string>
     <!-- Settings «Route» category: «Test Voice Directions» title -->
+    <string name="pref_tts_test_voice_title">Testuj wskazówki głosowe</string>
     <!-- Settings «Route» category: Pop-up message when clicking «Test Voice Directions» -->
+    <string name="pref_tts_playing_test_voice">Jeśli nie słyszysz głosu, sprawdź głośność lub systemowe ustawienia zamiany tekstu na mowę</string>
     <!-- Settings «Route» category: «Tts unavailable» subtitle -->
+    <string name="pref_tts_unavailable">Niedostępne</string>
     <string name="pref_map_auto_zoom">Automatyczne powiększanie</string>
     <string name="placepage_distance">Dystans</string>
     <string name="search_show_on_map">Wyświetl na mapie</string>
@@ -533,6 +540,9 @@
     <string name="enable_logging">Włącz zbieranie danych</string>
     <!-- Settings: "Send general feedback" button -->
     <string name="feedback_general">Ogólne uwagi</string>
+    <string name="prefs_languages_information">Stosujemy system TTS dla komend głosowych. Stosuje go wiele urządzeń z systemem Android, można go pobrać lub zaktualizować z Google Play (https://play.google.com/store/apps/details?id=com.google.android.tts)</string>
+    <string name="prefs_languages_information_off">Dla niektórych języków konieczne będzie zainstalowanie syntezatora mowy lub dodatkowego pakietu językowego ze sklepu z aplikacjami (Google Play, Galaxy Store, App Gallery, F-Droid). \nOtwórz ustawienia urządzenia → Język i wprowadzanie → Mowa → Wysyłanie tekstu na mowę. \nTutaj możesz zarządzać ustawieniami syntezy mowy (na przykład pobrać pakiet językowy do użytku offline) oraz wybrać inny silnik zamiany tekstu na mowę.</string>
+    <string name="prefs_languages_information_off_link">Aby uzyskać więcej informacji, spójrz na ten poradnik</string>
     <string name="transliteration_title">Transkrypcja na alfabet łaciński</string>
     <string name="learn_more">Dowiedz się więcej</string>
     <!-- User selected the destination by pressing Route To, but the current position is unknown. User needs to select a starting point of a route using search or by tapping on the map and then pressing "Route From". -->
@@ -765,7 +775,9 @@
     <!-- Bookmark categories screen, button that opens share dialog to export all bookmarks and tracks -->
     <string name="bookmarks_export">Eksportuj wszystkie ulubione</string>
     <!-- button in (app) TTS settings, to open the system TTS settings. -->
+    <string name="pref_tts_open_system_settings">Ustawienia systemu syntezy mowy</string>
     <!-- toast displayed when pressing the "Speech synthesis system settings" button, and the system settings aren't found. -->
+    <string name="pref_tts_no_system_tts">Nie znaleziono ustawień syntezy mowy, czy Twoje urządzenie na pewno je obsługuje?</string>
     <string name="drive_through">Przejazd</string>
     <string name="clear_the_search">Wyczyść wyszukiwanie</string>
     <string name="zoom_in">Przybliż</string>
@@ -808,6 +820,7 @@
     <string name="comma_separated_pair">%1$s, %2$s</string>
     <string name="wikimedia_commons">Wikimedia Commons</string>
     <string name="telegram_url">https://t.me/CoMapsApp/</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
     <string name="navigation_stop_button">Stop</string>
     <string name="panoramax">Obraz Panoramax</string>
     <string name="saved">Zapisano</string>
@@ -891,9 +904,12 @@
     <string name="closes_day_at">Zamyka się w %1$s o %2$s</string>
     <string name="editor_mark_business_vacant_description">Użyj tego, jeśli firma się wyprowadziła, a lokal jest pusty i gotowy na nowego najemcę.</string>
     <string name="power_management">Zarządzanie zasilaniem</string>
+    <string name="pref_tts_no_system_tts_short">Nie znaleziono silnika text-to-speech, sprawdź ustawienia aplikacji</string>
     <string name="list_description_empty">Edytuj listę, aby dodać opis</string>
     <string name="editor_submit">Wyślij</string>
     <string name="prefs_speed_cameras_information">Ostrzeżenia o fotoradarach są wyłączone w krajach, gdzie takie alerty są zabronione prawnie.</string>
+    <string name="navigation_start_tts_message">"Startowanie nawigacji, język komunikatów głosowych: "</string>
+    <string name="navigation_start_tts_disabled_message">Komunikaty głosowe są wyłączone: silnik TTS jest niedostępny</string>
     <string name="editor_business_vacant_button">Lokal jest pusty</string>
     <string name="editor_mark_business_vacant_title">Oznacz lokal jako pusty</string>
     <string name="place_page_map_too_old_title">Dane mapy nieaktualne</string>
@@ -934,6 +950,8 @@
     <string name="downloader_check_updates_no_updates">Brak dostępnych aktualizacji</string>
     <string name="downloader_check_updates_eol">Nowe aktualizacje map nie są już dostępne dla tej wersji aplikacji. Zaktualizuj aplikację!</string>
     <string name="downloader_check_updates_error">Sprawdzanie dostępności aktualizacji nie powiodło się</string>
+    <string name="tts_toggle_enable">Włącz wskazówki głosowe</string>
+    <string name="tts_toggle_disable">Wyłącz wskazówki głosowe</string>
     <string name="oh_unknown">Nieznane godziny otwarcia</string>
     <string name="editor_add_select_category_all_subtitle">Wszystkie kategorie</string>
     <string name="pref_aa_support_title">Android Auto</string>

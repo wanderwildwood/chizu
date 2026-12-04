@@ -14,6 +14,7 @@ import app.organicmaps.sdk.Framework;
 import app.organicmaps.sdk.routing.RoutingController;
 import app.organicmaps.sdk.routing.RoutingOptions;
 import app.organicmaps.sdk.settings.SpeedCameraMode;
+import app.organicmaps.sdk.util.Config;
 import app.organicmaps.util.Utils;
 import com.wanderwildwood.chizu.OnlineRoutes;
 import com.wanderwildwood.chizu.StreamedMap;
@@ -46,6 +47,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
   public void onResume()
   {
     super.onResume();
+    updateVoiceInstructionsPrefsSummary();
     updateRoutingSettingsPrefsSummary();
   }
 
@@ -56,7 +58,12 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     if (key == null)
       return super.onPreferenceTreeClick(preference);
 
-    if (key.equals(getString(R.string.pref_android_auto_support)))
+    if (key.equals(getString(R.string.pref_tts_screen)))
+    {
+      getSettingsActivity().stackFragment(VoiceInstructionsSettingsFragment.class,
+                                          getString(R.string.pref_tts_enable_title), null);
+    }
+    else if (key.equals(getString(R.string.pref_android_auto_support)))
     {
       if (!Utils.isAndroidAutoSupported(requireContext()))
         Utils.openUrl(requireContext(), "https://www.comaps.app/support/how-to-use-android-auto/");
@@ -64,7 +71,13 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     return super.onPreferenceTreeClick(preference);
   }
 
-  // Atlas: the speed camera warning sat on the voice page, which is gone; it is not a voice setting.
+  private void updateVoiceInstructionsPrefsSummary()
+  {
+    final Preference pref = getPreference(getString(R.string.pref_tts_screen));
+    pref.setSummary(Config.TTS.isEnabled() ? R.string.on : R.string.off);
+  }
+
+  // Atlas: the speed camera warning stays here, off the voice page; it is not a voice setting.
   private void initSpeedCamerasPrefs()
   {
     final ListPreference pref = getPreference(getString(R.string.pref_tts_speed_cameras));

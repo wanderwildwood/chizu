@@ -5,6 +5,7 @@ kotlin = "2.2.21" # the house Compose/MMD combination
 aboutlibraries = "15.3.0"
 mmd = "1.0.2"
 maplibre = "13.7.1" # the streamed map
+commonsCompress = "1.27.1"
 okhttp = "4.12.0" # the version MapLibre itself asks for
 androidxActivity = "1.12.0"
 androidxCompose = "1.9.5"
@@ -49,6 +50,7 @@ compose-material3 = { module = "androidx.compose.material3:material3", version.r
 compose-ui = { module = "androidx.compose.ui:ui", version.ref = "androidxCompose" }
 mmd = { module = "com.mudita:MMD", version.ref = "mmd" }
 maplibre = { module = "org.maplibre.gl:android-sdk", version.ref = "maplibre" }
+apache-commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commonsCompress" }
 okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 google-guava = { module = "com.google.guava:guava", version.ref = "googleGuava" }
 android-tools = { module = "com.android.tools.build:gradle", version.ref = "androidGradlePlugin" }

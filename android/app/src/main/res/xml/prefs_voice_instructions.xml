@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto">
+  <SwitchPreferenceCompat
+      android:key="@string/pref_tts_enabled"
+      android:title="@string/pref_tts_enable_title"
+      android:persistent="false"
+      android:widgetLayout="@layout/preference_switch"
+      app:singleLineTitle="false"
+      app:iconSpaceReserved="false"/>
+  <!-- Atlas: the voice itself, fetched once; a press on it when it is on the phone offers to remove it. -->
+  <Preference
+      android:key="@string/pref_tts_voice"
+      android:persistent="false"
+      android:title="@string/voice_row_title"
+      app:singleLineTitle="false"
+      app:iconSpaceReserved="false"/>
+  <SwitchPreferenceCompat
+      android:key="@string/pref_tts_street_names"
+      android:title="@string/pref_tts_street_names_title"
+      android:summary="@string/pref_tts_street_names_description"
+      android:widgetLayout="@layout/preference_switch"
+      android:defaultValue="false"
+      app:singleLineTitle="false"
+      app:iconSpaceReserved="false"/>
+  <ListPreference
+      android:key="@string/pref_tts_language"
+      android:title="@string/pref_tts_language_title"
+      app:iconSpaceReserved="false"/>
+  <SeekBarPreference
+      android:key="@string/pref_tts_volume"
+      android:title="@string/volume"
+      app:iconSpaceReserved="false"/>
+  <Preference
+      android:key="@string/pref_tts_test_voice"
+      android:title="@string/pref_tts_test_voice_title"
+      app:iconSpaceReserved="false"/>
+</androidx.preference.PreferenceScreen>

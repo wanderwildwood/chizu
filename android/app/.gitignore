@@ -27,3 +27,5 @@
 
 # Symlinked to F-Droid relnotes by tools/unix/link_gplay_relnotes.sh
 /src/google/play/release-notes
+# The voice libraries, fetched by android/fetch-voice-libs.sh
+/src/main/jniLibs/

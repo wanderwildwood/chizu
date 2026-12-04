@@ -207,12 +207,19 @@
     <!-- A message in Settings/Preferences explaining why is it not possible to enable 3D buildings when max power saving mode is enabled -->
     <string name="pref_map_3d_buildings_disabled_summary">3B yapılar güç tasarrufu modundayken kapatılır</string>
     <!-- Settings «Route» category: «Tts enabled» title -->
+    <string name="pref_tts_enable_title">Sesli Yönlendirme</string>
     <!-- Settings «Route» category: «Tts announce street names» title -->
+    <string name="pref_tts_street_names_title">Sokak Adlarını Söyle</string>
     <!-- Settings «Route» category: «Tts announce street names» description -->
+    <string name="pref_tts_street_names_description">Etkinleştirildiğinde, dönülecek sokağın veya çıkışın adı sesli olarak söylenecektir.</string>
     <!-- Settings «Route» category: «Tts language» title -->
+    <string name="pref_tts_language_title">Ses Dili</string>
     <!-- Settings «Route» category: «Test Voice Directions» title -->
+    <string name="pref_tts_test_voice_title">Sesli Navigasyon Testi</string>
     <!-- Settings «Route» category: Pop-up message when clicking «Test Voice Directions» -->
+    <string name="pref_tts_playing_test_voice">Sesi duyamıyorsanız ses seviyesini veya sistem metin okuma ayarlarını kontrol edin</string>
     <!-- Settings «Route» category: «Tts unavailable» subtitle -->
+    <string name="pref_tts_unavailable">Yok</string>
     <string name="pref_map_auto_zoom">Kendiliğinden yaklaştır</string>
     <string name="placepage_distance">Mesafe</string>
     <string name="search_show_on_map">Haritada görüntüle</string>
@@ -529,6 +536,9 @@
     <string name="enable_logging">Günlüğü etkinleştir</string>
     <!-- Settings: "Send general feedback" button -->
     <string name="feedback_general">Genel Geri Bildirim</string>
+    <string name="prefs_languages_information">Sesli yönlendirme için TTS sistemini kullanıyoruz. Çoğu Android cihaz, Google TTS\'yi kullanıyor. Uygulamayı, Google Play\'den indirebilir veya güncelleyebilirsiniz (https://play.google.com/store/apps/details?id=com.google.android.tts)</string>
+    <string name="prefs_languages_information_off">Bazı diller için uygulama mağazasından (Google Play, Galaxy Store, App Gallery, FDroid) farklı bir konuşma sentezleyicisi veya ek bir dil paketi yüklemeniz gerekebilir. Cihaz ayarları → Dil ve Giriş → Konuşma → Metin Okuma seçeneğini açın. Buradan konuşma sentezi ayarlarını yönetebilir (örneğin, çevrimdışı kullanım için bir dil paketini karşıdan yükleyebilir) ve başka bir metin okuma motorunu seçebilirsiniz.</string>
+    <string name="prefs_languages_information_off_link">Daha fazla bilgi için lütfen bu kılavuzu inceleyin</string>
     <string name="transliteration_title">Latin alfabesine çevir</string>
     <string name="learn_more">Daha fazla bilgi edinin</string>
     <!-- User selected the destination by pressing Route To, but the current position is unknown. User needs to select a starting point of a route using search or by tapping on the map and then pressing "Route From". -->
@@ -757,7 +767,9 @@
     <!-- Bookmark categories screen, button that opens share dialog to export all bookmarks and tracks -->
     <string name="bookmarks_export">Tüm Yer İmlerini Dışa Aktar</string>
     <!-- button in (app) TTS settings, to open the system TTS settings. -->
+    <string name="pref_tts_open_system_settings">Konuşma sentezleme ile ilgili sistem ayarları</string>
     <!-- toast displayed when pressing the "Speech synthesis system settings" button, and the system settings aren't found. -->
+    <string name="pref_tts_no_system_tts">Konuşma Sentezi ayarları bulunamadı, aygıtınızın bunu desteklediğinden emin misiniz?</string>
     <string name="drive_through">Arabaya servis</string>
     <string name="clear_the_search">Aramayı temizleyin</string>
     <string name="zoom_in">Yakınlaştır</string>
@@ -798,6 +810,7 @@
     <string name="wikimedia_commons">Wikimedia Commons</string>
     <string name="menu">Menü</string>
     <string name="comma_separated_pair">%1$s, %2$s</string>
+    <string name="tts_info_link">https://www.comaps.app/support/tts-configuration-guide-for-android/</string>
     <string name="app_site_url">https://comaps.app/tr/</string>
     <string name="instagram_url">https://www.instagram.com/comaps.app/</string>
     <string name="telegram_url">https://t.me/Atlas_TR</string>
@@ -846,6 +859,7 @@
     <string name="existence_confirmed_time_ago">%s varlığı onaylandı</string>
     <string name="share_track">Rotayı paylaş</string>
     <string name="delete_track_dialog_title">%s silinsin mi?</string>
+    <string name="pref_tts_no_system_tts_short">Metinden sese dönüştürme motoru bulunamadı, uygulama ayarlarını kontrol edin</string>
     <string name="offline_explanation_title">Çevrimdışı Haritalar</string>
     <string name="offline_explanation_text">Bölgeyi görüntülemek ve yön bulmak için bir harita indirilmesi gerekiyor.\nYolculuk etmek istediğiniz bölgelerin haritalarını indirin.</string>
     <string name="editor_place_doesnt_exist_description">OpeenStreetMap topluluğuna bir hata notu göndermek için şimdi mekanın nasıl gözüktüğünü tarif et</string>
@@ -899,6 +913,7 @@
     <string name="population">Nüfus: %s</string>
     <string name="pref_maplanguage_local">Yerel Dil</string>
     <string name="stop">Durak</string>
+    <string name="navigation_start_tts_disabled_message">Sesli yönlendirme devre dışı: TTS motoru mevcut değil</string>
     <string name="rooms">%s oda</string>
     <string name="invalid_route">Geçersiz rota</string>
     <string name="building_route">Rota oluşturuluyor…</string>
@@ -918,6 +933,8 @@
     <string name="prefs_group_map_appearance">Harita görünümü</string>
     <string name="prefs_group_data_management">Veri yönetimi</string>
     <string name="download_resources_custom_url_summary_none">Ayarlanmadı</string>
+    <string name="tts_toggle_enable">Sesli talimatları etkinleştir</string>
+    <string name="tts_toggle_disable">Sesli talimatları devre dışı bırak</string>
     <string name="downloader_check_updates_checking">Güncellemeler kontrol ediliyor...</string>
     <string name="downloader_check_updates_updated">Harita güncellemeleri mevcut!</string>
     <string name="downloader_check_updates_no_updates">Güncelleme yok</string>
@@ -936,6 +953,7 @@
     <string name="search_in_all_lists">Tüm listelerde ara</string>
     <string name="change_app_locale">Uygulama dili</string>
     <string name="destination">Varış Noktası</string>
+    <string name="navigation_start_tts_message">"Navigasyon başlatılıyor, sesli talimat dili: "</string>
     <string name="charge_socket_type1_combo">Tip 1 kombinasyonu</string>
     <string name="charge_socket_schuko">AB içi</string>
     <string name="list_description_empty">Açıklama eklemek için listeyi düzenle</string>

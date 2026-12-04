@@ -1,0 +1,14 @@
+{
+  "uniqueId": "espeak-ng",
+  "name": "eSpeak NG",
+  "description": "Turns the words of a direction into sounds for the voice. Its data comes with the downloaded voice.",
+  "developers": [
+    {
+      "name": "Jonathan Duddington, Reece H. Dunn and the eSpeak NG contributors"
+    }
+  ],
+  "website": "https://github.com/espeak-ng/espeak-ng",
+  "licenses": [
+    "GPL-3.0-or-later"
+  ]
+}
