@@ -154,7 +154,9 @@ object VoiceDownload {
             if (part.listFiles { f -> f.name.endsWith(".onnx") }.isNullOrEmpty() || !File(part, "tokens.txt").isFile) return false
             val folder = Voices.folder(context, voice)
             folder.deleteRecursively()
-            return part.renameTo(folder)
+            val moved = part.renameTo(folder)
+            Voices.forget()
+            return moved
         } finally {
             pack.delete()
             part.deleteRecursively()

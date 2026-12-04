@@ -82,8 +82,26 @@ object Voices {
     fun isOnPhone(context: Context, voice: Voice): Boolean =
         model(context, voice) != null && File(folder(context, voice), "tokens.txt").isFile
 
+    /**
+     * The voices on the phone. Android asks the speech service about every language it knows, some
+     * hundreds of times in a row and on the app's main thread, so this looks at the folders once and
+     * keeps the answer until a voice comes or goes ([forget]).
+     */
+    @Volatile private var onPhone: List<Voice>? = null
+
     @JvmStatic
-    fun onPhone(context: Context): List<Voice> = all(context).filter { isOnPhone(context, it) }
+    fun onPhone(context: Context): List<Voice> {
+        onPhone?.let { return it }
+        val list = all(context).filter { isOnPhone(context, it) }
+        onPhone = list
+        return list
+    }
+
+    /** Called when a voice is added or removed. */
+    @JvmStatic
+    fun forget() {
+        onPhone = null
+    }
 
     /** The voice Atlas offers first to a phone set to [locale]: one of its language and country, or else English. */
     @JvmStatic
@@ -97,10 +115,13 @@ object Voices {
             ?: list.first { it.id == FIRST_ENGLISH }
     }
 
-    /** The voice picked for a language, when it is on the phone. */
+    /** The voice picked for a language when it is on the phone, else the first of that language on the phone. */
     @JvmStatic
-    fun chosen(context: Context, language: String): Voice? =
-        byId(context, prefs(context).getString(CHOSEN + normal(language), null))?.takeIf { isOnPhone(context, it) }
+    fun chosen(context: Context, language: String): Voice? {
+        val here = onPhone(context).filter { it.locale.language == normal(language) }
+        val id = prefs(context).getString(CHOSEN + normal(language), null)
+        return here.firstOrNull { it.id == id } ?: here.firstOrNull()
+    }
 
     @JvmStatic
     fun choose(context: Context, voice: Voice) {
@@ -116,7 +137,7 @@ object Voices {
     fun find(context: Context, iso3Language: String?, iso3Country: String?): Voice? {
         val sameLanguage = onPhone(context).filter { iso3(it.locale) == iso3Language }
         if (sameLanguage.isEmpty()) return null
-        val picked = sameLanguage.firstOrNull { prefs(context).getString(CHOSEN + it.locale.language, null) == it.id }
+        val picked = chosen(context, sameLanguage.first().locale.language)
         if (picked != null && (iso3Country.isNullOrEmpty() || iso3Country(picked.locale) == iso3Country)) return picked
         return sameLanguage.firstOrNull { iso3Country(it.locale) == iso3Country } ?: picked ?: sameLanguage.first()
     }
@@ -137,6 +158,7 @@ object Voices {
     @JvmStatic
     fun remove(context: Context, voice: Voice) {
         folder(context, voice).deleteRecursively()
+        forget()
         File(File(context.cacheDir, FOLDER), voice.id).deleteRecursively()
     }
 

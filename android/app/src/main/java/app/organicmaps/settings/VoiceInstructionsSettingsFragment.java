@@ -300,7 +300,12 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
   private void showRows(boolean show)
   {
     // One voice speaks one language: the language row is for a phone with more than one to choose from.
-    mTtsPrefLanguages.setVisible(show && mLanguages.size() > 1);
+    // Counted by language: English (US) and English (UK) spoken by one voice are no choice.
+    final java.util.Set<String> spoken = new java.util.HashSet<>();
+    for (LanguageData lang : mLanguages.values())
+      if (lang.downloaded)
+        spoken.add(lang.locale.getLanguage());
+    mTtsPrefLanguages.setVisible(show && spoken.size() > 1);
     mTtsPrefStreetNames.setVisible(show);
     mTtsVolume.setVisible(show);
     mTtsVoiceTest.setVisible(show);

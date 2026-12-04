@@ -52,6 +52,17 @@ class VoiceService : TextToSpeechService() {
 
     override fun onGetLanguage(): Array<String> = language
 
+    // Android's own answer asks about each of the hundreds of languages it knows; the voices on the
+    // phone are the whole answer. Android names a voice by its language tag, "en-US", or "en" when
+    // only the language matches, so both are listed.
+    override fun onGetVoices(): List<android.speech.tts.Voice> =
+        Voices.onPhone(this).flatMap { listOf(it.locale.toLanguageTag(), it.locale.language) }.distinct().map {
+            android.speech.tts.Voice(
+                it, java.util.Locale.forLanguageTag(it), android.speech.tts.Voice.QUALITY_NORMAL,
+                android.speech.tts.Voice.LATENCY_NORMAL, false, emptySet(),
+            )
+        }
+
     override fun onLoadLanguage(lang: String?, country: String?, variant: String?): Int {
         val result = onIsLanguageAvailable(lang, country, variant)
         if (result >= TextToSpeech.LANG_AVAILABLE) language = arrayOf(lang ?: "", country ?: "", "")
