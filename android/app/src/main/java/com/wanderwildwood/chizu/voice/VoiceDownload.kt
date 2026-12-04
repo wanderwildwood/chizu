@@ -3,6 +3,7 @@ package com.wanderwildwood.chizu.voice
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
+import app.organicmaps.sdk.sound.TtsPlayer
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
@@ -31,7 +32,8 @@ object VoiceDownload {
     @Volatile private var running: Voice? = null
     @Volatile private var cancelled = false
     @Volatile private var percent = 0
-    private var listener: Listener? = null
+    @Volatile private var failed: Voice? = null
+    private val listeners = LinkedHashSet<Listener>()
 
     @JvmStatic
     fun running(): Voice? = running
@@ -39,10 +41,19 @@ object VoiceDownload {
     @JvmStatic
     fun percent(): Int = percent
 
-    /** One listener, the page that shows the progress; null when the page goes. Called on the main thread. */
+    /** The last voice whose download did not finish, until another starts. */
     @JvmStatic
-    fun listen(l: Listener?) {
-        listener = l
+    fun failed(): Voice? = failed
+
+    /** The pages that show the progress add themselves while they are on the screen. Called on the main thread. */
+    @JvmStatic
+    fun listen(l: Listener) {
+        listeners.add(l)
+    }
+
+    @JvmStatic
+    fun unlisten(l: Listener) {
+        listeners.remove(l)
     }
 
     @JvmStatic
@@ -54,6 +65,7 @@ object VoiceDownload {
     fun start(context: Context, voice: Voice) {
         if (running != null) return
         running = voice
+        failed = null
         cancelled = false
         percent = 0
         val app = context.applicationContext
@@ -65,7 +77,15 @@ object VoiceDownload {
             }
             main.post {
                 running = null
-                listener?.onDone(voice, ok)
+                if (ok) {
+                    // A voice just fetched is the one wanted: it speaks its language from now on,
+                    // and voice instructions are switched on in that language.
+                    Voices.choose(app, voice)
+                    TtsPlayer.INSTANCE.reload(voice.locale)
+                } else if (!cancelled) {
+                    failed = voice
+                }
+                listeners.toList().forEach { it.onDone(voice, ok) }
             }
         }, "voice-download").start()
     }
@@ -73,7 +93,7 @@ object VoiceDownload {
     private fun report(voice: Voice, value: Int) {
         if (value == percent) return
         percent = value
-        main.post { listener?.onProgress(voice, value) }
+        main.post { listeners.toList().forEach { it.onProgress(voice, value) } }
     }
 
     private fun fetch(context: Context, voice: Voice): Boolean {
@@ -131,7 +151,7 @@ object VoiceDownload {
                     }
                 }
             }
-            if (!File(part, voice.model).isFile || !File(part, "tokens.txt").isFile) return false
+            if (part.listFiles { f -> f.name.endsWith(".onnx") }.isNullOrEmpty() || !File(part, "tokens.txt").isFile) return false
             val folder = Voices.folder(context, voice)
             folder.deleteRecursively()
             return part.renameTo(folder)

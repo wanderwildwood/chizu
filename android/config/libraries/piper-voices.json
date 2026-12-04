@@ -1,0 +1,14 @@
+{
+  "uniqueId": "piper-voices",
+  "name": "Piper voices",
+  "description": "The voices that speak the directions, downloaded when chosen. Each voice's own license is shown with it in the list of voices.",
+  "developers": [
+    {
+      "name": "The Piper project and its voice contributors"
+    }
+  ],
+  "website": "https://huggingface.co/rhasspy/piper-voices",
+  "licenses": [
+    "up-mit-license"
+  ]
+}

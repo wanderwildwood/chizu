@@ -1,5 +1,6 @@
 package app.organicmaps.settings;
 
+import android.content.Context;
 import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
@@ -17,6 +18,7 @@ import app.organicmaps.util.Utils;
 import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder;
 import com.wanderwildwood.chizu.voice.Voice;
 import com.wanderwildwood.chizu.voice.VoiceDownload;
+import com.wanderwildwood.chizu.voice.VoiceSample;
 import com.wanderwildwood.chizu.voice.Voices;
 import java.util.Arrays;
 import java.util.Collections;
@@ -29,11 +31,12 @@ import java.util.Map;
  * Settings, Navigation, Voice instructions.
  *
  * Atlas: the directions are spoken by a voice of Atlas's own (com.wanderwildwood.chizu.voice), not by
- * a speech engine of the phone's. The voice is fetched once, when the switch is first turned on and
- * the question is answered with yes; the "Voice" row says which voice it is and how the download
- * goes, and a press on it removes a fetched voice. The rows for the phone's speech settings are gone.
+ * a speech engine of the phone's. A voice is fetched when the switch is first turned on and the
+ * question is answered (it can be listened to first, or another picked); the "Voice" row says which
+ * voice speaks and opens the list of all of them. The rows for the phone's speech settings are gone.
  */
-public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment implements VoiceDownload.Listener
+public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment
+    implements VoiceDownload.Listener, VoiceSample.Listener
 {
   @NonNull
   @SuppressWarnings("NotNullFieldNotInitialized")
@@ -60,9 +63,8 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment i
   @NonNull
   private final Map<String, LanguageData> mLanguages = new HashMap<>();
   private LanguageData mCurrentLanguage;
-  // A voice was just fetched at the switch's asking: voice directions go on when the engine is up again.
-  private boolean mSwitchOnWhenReady;
-  private boolean mFailed;
+  @Nullable
+  private androidx.appcompat.app.AlertDialog mAsk;
 
   private final Preference.OnPreferenceChangeListener mEnabledListener = (preference, newValue) ->
   {
@@ -122,7 +124,7 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment i
     mTtsVoiceTest = getPreference(getString(R.string.pref_tts_test_voice));
 
     mVoice.setOnPreferenceClickListener(pref -> {
-      onVoiceRowPressed();
+      openVoices();
       return true;
     });
 
@@ -138,7 +140,10 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment i
       return true;
     });
 
-    TtsPlayer.sOnReloadCallback = this::onEngineReloaded;
+    TtsPlayer.sOnReloadCallback = () -> {
+      if (isAdded())
+        updateTts();
+    };
 
     initVolume();
     updateTts();
@@ -155,7 +160,10 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment i
   @Override
   public void onPause()
   {
-    VoiceDownload.listen(null);
+    VoiceDownload.unlisten(this);
+    VoiceSample.stop();
+    if (mAsk != null)
+      mAsk.dismiss();
     super.onPause();
   }
 
@@ -171,58 +179,63 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment i
   @NonNull
   private Voice offeredVoice()
   {
+    final Locale here = Locale.getDefault();
+    final Voice chosen = Voices.chosen(requireContext(), here.getLanguage());
+    if (chosen != null)
+      return chosen;
     final List<Voice> onPhone = Voices.onPhone(requireContext());
-    return onPhone.isEmpty() ? Voices.offered(Locale.getDefault()) : onPhone.get(0);
+    return onPhone.isEmpty() ? Voices.offered(requireContext(), here) : onPhone.get(0);
   }
 
-  @NonNull
-  private String voiceName(@NonNull Voice voice)
+  private void openVoices()
   {
-    return getString(R.string.voice_name, voice.speaker, voice.locale.getDisplayName());
+    getSettingsActivity().stackFragment(VoicePickerFragment.class, getString(R.string.voice_row_title), null);
   }
 
+  /** The switch, with no voice on the phone: the voice for the phone's language, to listen to and fetch, or another. */
   private void askToFetch()
   {
     final Voice voice = offeredVoice();
-    new DarkAlertDialogBuilder(requireActivity(), R.style.MwmTheme_M3_AlertDialog)
-        .setTitle(R.string.voice_ask_title)
-        .setMessage(getString(R.string.voice_ask_body, voiceName(voice), Voices.megabytes(voice)))
-        .setPositiveButton(R.string.download,
-                           (dialog, which) -> {
-                             mFailed = false;
-                             mSwitchOnWhenReady = true;
-                             VoiceDownload.start(requireContext(), voice);
-                             updateTts();
-                           })
-        .setNegativeButton(R.string.cancel, null)
-        .show();
+    final DarkAlertDialogBuilder builder = new DarkAlertDialogBuilder(requireActivity(), R.style.MwmTheme_M3_AlertDialog);
+    builder.setTitle(R.string.voice_ask_title)
+        .setMessage(getString(R.string.voice_ask_body, Voices.name(voice), Voices.megabytes(voice)))
+        .setPositiveButton(R.string.download, (dialog, which) -> {
+          VoiceDownload.start(requireContext(), voice);
+          updateTts();
+        })
+        .setNegativeButton(R.string.voice_others, (dialog, which) -> openVoices());
+    if (!voice.sample.isEmpty())
+      builder.setNeutralButton(R.string.voice_listen, null);
+    final androidx.appcompat.app.AlertDialog dialog = builder.create();
+    dialog.setOnDismissListener(d -> {
+      VoiceSample.stop();
+      mAsk = null;
+    });
+    dialog.show();
+    mAsk = dialog;
+    final android.widget.Button listen = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL);
+    if (listen != null)
+      listen.setOnClickListener(v -> {
+        if (VoiceSample.playing() != null)
+        {
+          VoiceSample.stop();
+          onSampleState(voice, false, false);
+        }
+        else
+          VoiceSample.play(voice, this);
+      });
   }
 
-  private void onVoiceRowPressed()
+  @Override
+  public void onSampleState(@NonNull Voice voice, boolean playing, boolean failed)
   {
-    if (VoiceDownload.running() != null)
-    {
-      VoiceDownload.cancel();
+    if (mAsk == null)
       return;
-    }
-    final Voice voice = offeredVoice();
-    if (!Voices.isOnPhone(requireContext(), voice))
-    {
-      askToFetch();
-      return;
-    }
-    new DarkAlertDialogBuilder(requireActivity(), R.style.MwmTheme_M3_AlertDialog)
-        .setTitle(R.string.voice_remove_title)
-        .setMessage(R.string.voice_remove_body)
-        .setPositiveButton(R.string.voice_remove,
-                           (dialog, which) -> {
-                             TtsPlayer.setEnabled(false);
-                             Voices.remove(requireContext(), voice);
-                             TtsPlayer.INSTANCE.reload();
-                             updateTts();
-                           })
-        .setNegativeButton(R.string.cancel, null)
-        .show();
+    final android.widget.Button listen = mAsk.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEUTRAL);
+    if (listen != null)
+      listen.setText(playing ? R.string.voice_stop : R.string.voice_listen);
+    if (failed && isAdded())
+      android.widget.Toast.makeText(requireContext(), R.string.voice_listen_failed, android.widget.Toast.LENGTH_SHORT).show();
   }
 
   @Override
@@ -235,42 +248,40 @@ public class VoiceInstructionsSettingsFragment extends BaseXmlSettingsFragment i
   @Override
   public void onDone(@NonNull Voice voice, boolean ok)
   {
-    mFailed = !ok;
-    if (ok)
-      TtsPlayer.INSTANCE.reload(); // onEngineReloaded() follows.
-    else
-      mSwitchOnWhenReady = false;
+    // On success the player is restarting with the new voice; sOnReloadCallback refreshes the page.
     if (isAdded())
       updateTts();
   }
 
-  private void onEngineReloaded()
-  {
-    if (!isAdded())
-      return;
-    updateTts();
-    if (!mSwitchOnWhenReady)
-      return;
-    mSwitchOnWhenReady = false;
-    final LanguageData lang = usableLanguage();
-    if (lang != null)
-      setLanguage(lang);
-  }
-
   private void updateVoiceRow()
   {
-    final Voice voice = offeredVoice();
-    final boolean fetching = VoiceDownload.running() != null;
-    final int percent = VoiceDownload.percent();
-    if (fetching)
-      mVoice.setSummary(percent < 0 ? getString(R.string.voice_unpacking) : getString(R.string.voice_fetching, percent));
-    else if (Voices.isOnPhone(requireContext(), voice))
-      mVoice.setSummary(voiceName(voice));
-    else if (mFailed)
+    final Context context = requireContext();
+    final Voice running = VoiceDownload.running();
+    if (running != null)
+    {
+      final int percent = VoiceDownload.percent();
+      mVoice.setSummary(percent < 0 ? getString(R.string.voice_unpacking)
+                                    : getString(R.string.voice_fetching, Voices.name(running), percent));
+    }
+    else if (VoiceDownload.failed() != null)
       mVoice.setSummary(R.string.voice_failed);
     else
-      mVoice.setSummary(getString(R.string.voice_not_fetched, voiceName(voice), Voices.megabytes(voice)));
-    mTtsPrefEnabled.setEnabled(!fetching);
+    {
+      final Locale speaking = TtsPlayer.INSTANCE.getVoiceLocale();
+      final Voice voice = speaking != null
+                              ? Voices.find(context, Voices.iso3(speaking), Voices.iso3Country(speaking))
+                              : null;
+      if (voice != null)
+        mVoice.setSummary(Voices.name(voice));
+      else if (!Voices.onPhone(context).isEmpty())
+        mVoice.setSummary(Voices.name(Voices.onPhone(context).get(0)));
+      else
+      {
+        final Voice offered = offeredVoice();
+        mVoice.setSummary(getString(R.string.voice_not_fetched, Voices.name(offered), Voices.megabytes(offered)));
+      }
+    }
+    mTtsPrefEnabled.setEnabled(running == null);
   }
 
   // The rows.
