@@ -16,6 +16,7 @@
 #include "base/macros.hpp"
 #include "base/string_utils.hpp"
 
+#include <algorithm>
 #include <limits>
 #include <utility>
 #include <vector>
@@ -531,6 +532,67 @@ JNIEXPORT jdoubleArray JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkM
   if (result && !coords.empty())
     env->SetDoubleArrayRegion(result, 0, static_cast<jsize>(coords.size()), coords.data());
   return result;
+}
+
+// Atlas: the line of a bus or train connection, drawn as one track per part of the trip. It lives
+// in the core's LOCAL_ADS layer, which nothing else uses: a layer is not a bookmark category, so the
+// line is never saved, never listed in Favorites and cannot be tapped (only categories' tracks can),
+// and it is gone when the app starts again. coords: latitude, longitude pairs of all parts in turn;
+// counts: the points in each part; walks: which parts are on foot (drawn thinner).
+static auto constexpr kAtlasConnectionLayer = UserMark::Type::LOCAL_ADS;
+
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeShowConnectionLine(
+    JNIEnv * env, jclass, jdoubleArray coords, jintArray counts, jbooleanArray walks)
+{
+  std::vector<jdouble> latLons(static_cast<size_t>(env->GetArrayLength(coords)));
+  env->GetDoubleArrayRegion(coords, 0, static_cast<jsize>(latLons.size()), latLons.data());
+  std::vector<jint> sizes(static_cast<size_t>(env->GetArrayLength(counts)));
+  env->GetIntArrayRegion(counts, 0, static_cast<jsize>(sizes.size()), sizes.data());
+  std::vector<jboolean> onFoot(sizes.size(), JNI_FALSE);
+  env->GetBooleanArrayRegion(walks, 0, std::min(env->GetArrayLength(walks), static_cast<jsize>(onFoot.size())),
+                             onFoot.data());
+
+  auto & bm = frm()->GetBookmarkManager();
+  auto es = bm.GetEditSession();
+  es.ClearGroup(kAtlasConnectionLayer);
+  m2::RectD rect;
+  size_t next = 0;
+  for (size_t part = 0; part < sizes.size(); ++part)
+  {
+    auto const n = static_cast<size_t>(std::max(sizes[part], 0));
+    if (next + 2 * n > latLons.size())
+      break;
+    kml::MultiGeometry::LineT line;
+    line.reserve(n);
+    for (size_t i = 0; i < n; ++i, next += 2)
+    {
+      auto const point = mercator::FromLatLon(latLons[next], latLons[next + 1]);
+      line.emplace_back(point);
+      rect.Add(point);
+    }
+    if (line.size() < 2)
+      continue;
+    kml::TrackData data;
+    data.m_geometry.m_lines.push_back(std::move(line));
+    data.m_geometry.m_timestamps.emplace_back();
+    kml::TrackLayer layer;
+    layer.m_color.m_rgba = 0x000000FF;  // black: the screen has no colours
+    layer.m_lineWidth = onFoot[part] ? 2.5 : 6.0;
+    data.m_layers.push_back(layer);
+    es.AttachTrack(es.CreateTrack(std::move(data))->GetId(), kAtlasConnectionLayer);
+  }
+  if (rect.IsValid())
+  {
+    rect.Scale(1.25);  // a margin, so the ends are not on the screen's edge
+    frm()->ShowRect(rect, 17 /* no closer than a street */, false /* animation */, true /* useVisibleViewport */);
+  }
+}
+
+// Atlas: takes the connection line off the map.
+JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeClearConnectionLine(JNIEnv *,
+                                                                                                         jclass)
+{
+  frm()->GetBookmarkManager().GetEditSession().ClearGroup(kAtlasConnectionLayer);
 }
 
 JNIEXPORT jlong JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeGetTrackIdByPosition(

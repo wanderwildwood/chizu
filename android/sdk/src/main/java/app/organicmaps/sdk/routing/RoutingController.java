@@ -552,6 +552,8 @@ public class RoutingController
     applyRemovingIntermediatePointsTransaction();
     Framework.nativeDeleteSavedRoutePoints();
     Framework.nativeCloseRouting();
+    // Atlas: a bus or train connection drawn for this plan goes with it.
+    app.organicmaps.sdk.bookmarks.data.BookmarkManager.nativeClearConnectionLine();
 
     mRouteGeometry = RouteGeometry.empty(mRouteGeometry.mRevision + 1);
     notifyRouteChanged();
@@ -740,6 +742,8 @@ public class RoutingController
 
   private void setPointsInternal(@Nullable MapObject startPoint, @Nullable MapObject endPoint)
   {
+    // Atlas: a connection drawn for the old start or end no longer fits the trip.
+    app.organicmaps.sdk.bookmarks.data.BookmarkManager.nativeClearConnectionLine();
     final boolean hasStart = startPoint != null;
     final boolean hasEnd = endPoint != null;
     final boolean hasOnePointAtLeast = hasStart || hasEnd;

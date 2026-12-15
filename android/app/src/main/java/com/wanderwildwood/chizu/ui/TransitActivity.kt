@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import app.organicmaps.R
+import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
@@ -59,6 +60,10 @@ import java.util.Locale
  * The connections by bus and train for the trip in the route planner, from a timetable server
  * (see [OnlineTransit]): a list of them, the time to leave, and the parts of one that is pressed.
  * Compose, like the About: its lists are the house's PagedColumn.
+ *
+ * Show on map draws the pressed connection's line on the map (see BookmarkManager's
+ * nativeShowConnectionLine) and goes back to it; the route planner takes the line away when it
+ * closes or its start or end changes.
  *
  * The server is asked once when the screen opens and once for each thing asked for after that (a
  * new time, Later connections, Try again). Nothing is asked again on its own.
@@ -238,6 +243,18 @@ fun TransitScreen(model: TransitModel, trip: TransitTrip, onClose: () -> Unit) {
                 onSources = {
                     openLink(context, OnlineTransit.SOURCES, context.getString(R.string.about_no_browser_address, "transitous.org/sources")) { notice = it }
                 },
+            )
+        }
+        if (open != null) {
+            // The connection's line on the map, in place of any shown before; the map then shows it, framed.
+            HouseButton(
+                label = stringResource(R.string.online_transit_show_on_map),
+                onClick = {
+                    val drawn = TransitPlan.drawing(open)
+                    BookmarkManager.nativeShowConnectionLine(drawn.coords, drawn.counts, drawn.walks)
+                    onClose()
+                },
+                modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp),
             )
         }
         HouseButton(

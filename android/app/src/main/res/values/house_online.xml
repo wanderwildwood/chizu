@@ -88,6 +88,7 @@
   <string name="online_transit_none_later">The timetable server found no later connections.</string>
   <string name="online_transit_try_again">Try again</string>
   <string name="online_transit_later">Later connections</string>
+  <string name="online_transit_show_on_map">Show on map</string>
   <string name="online_transit_credit">Timetables from Transitous. Whose they are:</string>
   <string name="online_transit_summary">Leave %1$s, arrive %2$s (%3$s, %4$s)</string>
   <string name="online_transit_minutes">%1$d min</string>

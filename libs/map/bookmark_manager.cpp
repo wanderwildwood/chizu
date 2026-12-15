@@ -514,7 +514,8 @@ void BookmarkManager::AttachTrack(kml::TrackId trackId, kml::MarkGroupId groupId
   CHECK_THREAD_CHECKER(m_threadChecker, ());
   auto it = m_tracks.find(trackId);
   it->second->Attach(groupId);
-  GetBmCategory(groupId)->AttachTrack(trackId);
+  // Atlas: GetGroup, so a track can also go into a user mark layer (never saved, never listed).
+  GetGroup(groupId)->AttachTrack(trackId);
 }
 
 void BookmarkManager::DetachTrack(kml::TrackId trackId, kml::MarkGroupId groupId)
@@ -532,7 +533,7 @@ void BookmarkManager::DeleteTrack(kml::TrackId trackId)
   auto it = m_tracks.find(trackId);
   auto const groupId = it->second->GetGroupId();
   if (groupId != kml::kInvalidMarkGroupId)
-    GetBmCategory(groupId)->DetachTrack(trackId);
+    GetGroup(groupId)->DetachTrack(trackId);  // Atlas: also a layer's track (see AttachTrack).
   m_changesTracker.OnDeleteLine(trackId);
   m_tracks.erase(it);
 }

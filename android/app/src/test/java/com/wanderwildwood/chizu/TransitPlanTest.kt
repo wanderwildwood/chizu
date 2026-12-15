@@ -84,6 +84,33 @@ class TransitPlanTest {
     }
 
     @Test
+    fun aLineIsReadFromItsEncoding() {
+        // Google's own example, at five decimals.
+        val points = TransitPlan.decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@", 5)
+        val expected = doubleArrayOf(38.5, -120.2, 40.7, -120.95, 43.252, -126.453)
+        assertEquals(expected.size, points.size)
+        expected.indices.forEach { assertEquals(expected[it], points[it], 1e-9) }
+        // The same numbers at six decimals are ten times smaller.
+        assertEquals(3.85, TransitPlan.decodePolyline("_p~iF~ps|U", 6)[0], 1e-9)
+        // A text cut short keeps its whole points and drops the rest; nothing readable is no points.
+        assertEquals(2, TransitPlan.decodePolyline("_p~iF~ps|U_ulL", 5).size)
+        assertEquals(0, TransitPlan.decodePolyline("xyz", 6).size)
+        assertEquals(0, TransitPlan.decodePolyline("", 6).size)
+    }
+
+    @Test
+    fun theMapGetsEveryPartAndKnowsTheWalks() {
+        val trip = TransitPlan.parse(answer).itineraries[0]
+        val drawn = TransitPlan.drawing(trip)
+        assertEquals(listOf(true, false, false, true), drawn.walks.toList())
+        // None of these made-up lines has two points, so each part goes straight from stop to stop.
+        assertEquals(listOf(2, 2, 2, 2), drawn.counts.toList())
+        assertEquals(16, drawn.coords.size)
+        assertEquals(38.901, drawn.coords[2], 1e-9) // the first walk ends at Mill Lane
+        assertEquals(-77.02, drawn.coords[15], 1e-9) // and the last at the destination
+    }
+
+    @Test
     fun everyRequestSaysWhoAsks() {
         assertEquals("Atlas/0.1.21 (https://wanderthe.dev)", TransitPlan.userAgent("0.1.21"))
     }

@@ -977,6 +977,15 @@ public enum BookmarkManager {
   @NonNull
   public static native double[] nativeGetTrackPoints(long trackId);
 
+  // Atlas: the line of a bus or train connection on the map, framed: latitude, longitude pairs of
+  // all its parts in turn, the number of points in each part, and which parts are on foot. It
+  // replaces the one shown before; it is never saved and never among Favorites.
+  public static native void nativeShowConnectionLine(@NonNull double[] coords, @NonNull int[] counts,
+                                                     @NonNull boolean[] walks);
+
+  // Atlas: takes the connection line off the map (nothing happens when none is shown).
+  public static native void nativeClearConnectionLine();
+
   public static native TrackStatistics nativeGetTrackStatistics(long trackId);
   public interface BookmarksLoadingListener
   {

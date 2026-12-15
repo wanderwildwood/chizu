@@ -312,6 +312,63 @@ object TransitPlan {
         return if (other.isEmpty()) null else fill(style, style.words.zoneNote, other.joinToString(", "))
     }
 
+    /**
+     * A line in Google's polyline encoding, as latitude, longitude pairs; [precision] is its number
+     * of decimals (MOTIS sends 6 or 7, Google's own maps 5). A text cut short ends at its last whole point.
+     */
+    @JvmStatic
+    fun decodePolyline(encoded: String, precision: Int): DoubleArray {
+        val factor = Math.pow(10.0, precision.toDouble())
+        val out = ArrayList<Double>()
+        var i = 0
+        var lat = 0L
+        var lon = 0L
+        while (i < encoded.length) {
+            val dLat = nextValue(encoded, i) ?: break
+            val dLon = nextValue(encoded, dLat.second) ?: break
+            i = dLon.second
+            lat += dLat.first
+            lon += dLon.first
+            out.add(lat / factor)
+            out.add(lon / factor)
+        }
+        return out.toDoubleArray()
+    }
+
+    // One signed number of the encoding and where the next starts; null when the text ends inside it.
+    private fun nextValue(text: String, from: Int): Pair<Long, Int>? {
+        var result = 0L
+        var shift = 0
+        var i = from
+        while (i < text.length) {
+            val b = text[i++].code - 63
+            result = result or ((b and 0x1f).toLong() shl shift)
+            shift += 5
+            if (b < 0x20) return Pair(if (result and 1L != 0L) (result shr 1).inv() else result shr 1, i)
+        }
+        return null
+    }
+
+    /**
+     * What the map draws for a connection: [coords] holds every part's points in turn as latitude,
+     * longitude pairs, [counts] the number of points in each part, [walks] which parts are on foot.
+     */
+    class Drawing(@JvmField val coords: DoubleArray, @JvmField val counts: IntArray, @JvmField val walks: BooleanArray)
+
+    /** Each part of [trip] as the server drew it, or straight from stop to stop when it sent no line. */
+    @JvmStatic
+    fun drawing(trip: Itinerary): Drawing {
+        val parts = trip.legs.map { leg ->
+            val shape = if (leg.shape.isEmpty()) DoubleArray(0) else decodePolyline(leg.shape, leg.shapePrecision)
+            if (shape.size >= 4) shape else doubleArrayOf(leg.from.lat, leg.from.lon, leg.to.lat, leg.to.lon)
+        }
+        return Drawing(
+            parts.fold(DoubleArray(0)) { all, part -> all + part },
+            IntArray(parts.size) { parts[it].size / 2 },
+            BooleanArray(trip.legs.size) { kind(trip.legs[it].mode) == Kind.WALK },
+        )
+    }
+
     /** Where the time picker opens: the next five-minute mark at or after [now]. */
     @JvmStatic
     fun pickerStart(now: ZonedDateTime): ZonedDateTime {
