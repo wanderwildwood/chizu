@@ -46,6 +46,20 @@
     android:persistent="false"
     android:title="@string/online_address_server"
     app:singleLineTitle="false" />
+  <!-- Atlas: bus and train connections from a timetable server. Not persisted here: OnlineTransit keeps both values. -->
+  <SwitchPreferenceCompat
+    android:key="@string/pref_online_transit"
+    android:persistent="false"
+    android:summary="@string/online_transit_switch_summary"
+    android:title="@string/online_transit_switch"
+    android:widgetLayout="@layout/preference_switch"
+    app:singleLineTitle="false" />
+  <EditTextPreference
+    android:dialogMessage="@string/online_transit_server_message"
+    android:key="@string/pref_online_transit_server"
+    android:persistent="false"
+    android:title="@string/online_transit_server"
+    app:singleLineTitle="false" />
   <!-- Atlas: the streamed map. Not persisted here: StreamedMap keeps both values. -->
   <SwitchPreferenceCompat
     android:key="@string/pref_streamed_map"

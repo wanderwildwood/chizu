@@ -35,6 +35,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
 
     initOnlineRoutesPrefsCallbacks();
     initOnlineAddressPrefsCallbacks();
+    initOnlineTransitPrefsCallbacks();
     initStreamedMapPrefsCallbacks();
     initPerspectivePrefsCallbacks();
     initAutoZoomPrefsCallbacks();
@@ -173,6 +174,32 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       com.wanderwildwood.chizu.OnlineAddress.setServer(requireContext(), clean);
       serverPref.setText(clean);
       serverPref.setSummary(clean.isEmpty() ? getString(R.string.online_address_server_default) : clean);
+      return false; // The cleaned address was set above.
+    });
+  }
+
+  // Atlas: the switch for bus and train connections from a timetable server, and the address of a server of one's own.
+  private void initOnlineTransitPrefsCallbacks()
+  {
+    final TwoStatePreference onPref = getPreference(getString(R.string.pref_online_transit));
+    onPref.setChecked(com.wanderwildwood.chizu.OnlineTransit.isOn(requireContext()));
+    final EditTextPreference serverPref = getPreference(getString(R.string.pref_online_transit_server));
+    // The server row shows only while the switch is on.
+    serverPref.setVisible(onPref.isChecked());
+    onPref.setOnPreferenceChangeListener((preference, newValue) -> {
+      com.wanderwildwood.chizu.OnlineTransit.setOn(requireContext(), (Boolean) newValue);
+      serverPref.setVisible((Boolean) newValue);
+      return true;
+    });
+
+    final String server = com.wanderwildwood.chizu.OnlineTransit.server(requireContext());
+    serverPref.setText(server);
+    serverPref.setSummary(server.isEmpty() ? getString(R.string.online_transit_server_default) : server);
+    serverPref.setOnPreferenceChangeListener((preference, newValue) -> {
+      final String clean = OnlineRoutes.cleanServer((String) newValue);
+      com.wanderwildwood.chizu.OnlineTransit.setServer(requireContext(), clean);
+      serverPref.setText(clean);
+      serverPref.setSummary(clean.isEmpty() ? getString(R.string.online_transit_server_default) : clean);
       return false; // The cleaned address was set above.
     });
   }
