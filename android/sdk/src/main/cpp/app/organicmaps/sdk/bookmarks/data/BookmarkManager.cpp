@@ -588,7 +588,9 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_n
   }
   if (rect.IsValid())
   {
-    rect.Scale(1.25);  // a margin, so the ends are not on the screen's edge
+    // A wide margin: just after the map comes back on the screen the core frames on the whole
+    // screen, not the part between the planner's bars, and a narrower one left the ends under them.
+    rect.Scale(2.0);
     frm()->ShowRect(rect, 17 /* no closer than a street */, false /* animation */, true /* useVisibleViewport */);
   }
 }
