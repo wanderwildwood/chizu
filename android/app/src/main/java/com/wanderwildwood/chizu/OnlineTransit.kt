@@ -8,10 +8,12 @@ import android.os.Handler
 import android.os.Looper
 import app.organicmaps.BuildConfig
 import app.organicmaps.R
+import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import app.organicmaps.sdk.bookmarks.data.MapObject
 import app.organicmaps.sdk.routing.RoutingController
 import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder
 import com.wanderwildwood.chizu.ui.TransitActivity
+import com.wanderwildwood.chizu.ui.TransitModel
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.IOException
@@ -94,6 +96,37 @@ object OnlineTransit {
             }
             .show()
         return true
+    }
+
+    // The list the connection on the map was chosen from, so going back to it asks the server nothing.
+    private var kept: TransitModel? = null
+
+    /**
+     * Shows [itinerary] on the map, chosen from [list]: its line, framed, and none of the planner's
+     * own routes; the planner's transit button is the chosen one until the list is closed.
+     */
+    fun showOnMap(list: TransitModel, itinerary: TransitPlan.Itinerary) {
+        RoutingController.get().showConnection()
+        val drawn = TransitPlan.drawing(itinerary)
+        BookmarkManager.nativeShowConnectionLine(drawn.coords, drawn.counts, drawn.walks)
+        kept = list
+    }
+
+    /** Back on the map: while a connection is shown, its list again. False when none is shown. */
+    @JvmStatic
+    fun backToList(activity: Activity): Boolean {
+        if (!RoutingController.get().isConnectionShown) return false
+        open(activity)
+        return true
+    }
+
+    /** The list behind the connection on the map, if one is shown. */
+    fun keptList(): TransitModel? = kept?.takeIf { RoutingController.get().isConnectionShown }
+
+    /** The list closed: a connection shown goes, and the planner's own route comes back. */
+    fun listClosed() {
+        kept = null
+        RoutingController.get().hideConnection()
     }
 
     private fun open(activity: Activity) {

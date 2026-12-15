@@ -42,7 +42,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import app.organicmaps.R
-import app.organicmaps.sdk.bookmarks.data.BookmarkManager
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.text.TextMMD
 import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
@@ -62,8 +61,9 @@ import java.util.Locale
  * Compose, like the About: its lists are the house's PagedColumn.
  *
  * Show on map draws the pressed connection's line on the map (see BookmarkManager's
- * nativeShowConnectionLine) and goes back to it; the route planner takes the line away when it
- * closes or its start or end changes.
+ * nativeShowConnectionLine) in place of the planner's own route, and goes back to it. Back on the
+ * map comes back to this list, as it was, without asking the server; closing the list takes the
+ * line away and the planner's own route comes back. So does a new start or end, or another mode.
  *
  * The server is asked once when the screen opens and once for each thing asked for after that (a
  * new time, Later connections, Try again). Nothing is asked again on its own.
@@ -75,10 +75,12 @@ class TransitActivity : ComponentActivity() {
             intent.getStringExtra(FROM).orEmpty(), intent.getDoubleExtra(FROM_LAT, 0.0), intent.getDoubleExtra(FROM_LON, 0.0),
             intent.getStringExtra(TO).orEmpty(), intent.getDoubleExtra(TO_LAT, 0.0), intent.getDoubleExtra(TO_LON, 0.0),
         )
-        // Kept while the screen is turned or redrawn, so that is never a reason to ask the server again.
+        // Kept while the screen is turned or redrawn, so that is never a reason to ask the server
+        // again; back from a connection on the map, the list it was chosen from.
         val model = ViewModelProvider(this, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <T : ViewModel> create(modelClass: Class<T>): T = TransitModel() as T
+            override fun <T : ViewModel> create(modelClass: Class<T>): T =
+                (OnlineTransit.keptList()?.also { it.open = null } ?: TransitModel()) as T
         })[TransitModel::class.java]
         if (!model.started) {
             model.started = true
@@ -86,7 +88,7 @@ class TransitActivity : ComponentActivity() {
         }
         setContent {
             ThemeMMD(colorScheme = monochrome, typography = houseTypography) { DarkSelection {
-                TransitScreen(model, trip, onClose = { finish() })
+                TransitScreen(model, trip, onMap = { finish() }, onClose = { OnlineTransit.listClosed(); finish() })
             } }
         }
     }
@@ -222,7 +224,7 @@ private val LIST_PADDING = PaddingValues(start = 20.dp, end = 12.dp)
 
 @OptIn(ExperimentalMaterial3Api::class) // the house top bar is built on Material's
 @Composable
-fun TransitScreen(model: TransitModel, trip: TransitTrip, onClose: () -> Unit) {
+fun TransitScreen(model: TransitModel, trip: TransitTrip, onMap: () -> Unit, onClose: () -> Unit) {
     val context = LocalContext.current
     val style = remember { transitStyle(context) }
     val listState = rememberLazyListState()
@@ -230,6 +232,7 @@ fun TransitScreen(model: TransitModel, trip: TransitTrip, onClose: () -> Unit) {
     var notice by remember { mutableStateOf<String?>(null) }
     val open = model.open
     BackHandler(enabled = open != null) { model.open = null }
+    BackHandler(enabled = open == null, onBack = onClose)
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).systemBarsPadding()) {
         TopAppBarMMD(title = { TextMMD(text = stringResource(R.string.online_transit_title)) })
@@ -250,9 +253,8 @@ fun TransitScreen(model: TransitModel, trip: TransitTrip, onClose: () -> Unit) {
             HouseButton(
                 label = stringResource(R.string.online_transit_show_on_map),
                 onClick = {
-                    val drawn = TransitPlan.drawing(open)
-                    BookmarkManager.nativeShowConnectionLine(drawn.coords, drawn.counts, drawn.walks)
-                    onClose()
+                    OnlineTransit.showOnMap(model, open)
+                    onMap()
                 },
                 modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp),
             )

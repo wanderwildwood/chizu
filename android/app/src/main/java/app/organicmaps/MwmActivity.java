@@ -1351,7 +1351,9 @@ public class MwmActivity extends BaseMwmFragmentActivity
     if (!closeBottomSheet(MAIN_MENU_ID) && !closeBottomSheet(LAYERS_MENU_ID) && !collapseNavMenu() && !closePlacePage()
         && !closeSearchToolbar(true, true) && !closeSidePanel() && !closePositionChooser()
         && !exitRoutePreviewIfPreviewing()
-        && !routingController.resetToPlanningStateIfNavigating() && !routingController.cancel())
+        && !routingController.resetToPlanningStateIfNavigating()
+        // Atlas: with a bus or train connection on the map, back goes to the list of connections.
+        && !com.wanderwildwood.chizu.OnlineTransit.backToList(this) && !routingController.cancel())
     {
       // Atlas: with Start on = Directory, back on the map goes to the directory; back there leaves.
       if (com.wanderwildwood.chizu.StartOn.directory(this) && isTaskRoot())

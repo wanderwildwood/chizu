@@ -365,8 +365,54 @@ public class RoutingController
     }
   }
 
+  // Atlas: true while a bus or train connection from a timetable server is on the map in place of
+  // the planner's own route; the mode chosen before it comes back when it goes.
+  private boolean mConnectionShown;
+  private Router mRouterBeforeConnection;
+
+  public boolean isConnectionShown()
+  {
+    return mConnectionShown;
+  }
+
+  /// Atlas: a connection is on the map: the planner's own route goes off it and the transit
+  /// button is the chosen one, until the connection goes (endConnection).
+  public void showConnection()
+  {
+    if (!mConnectionShown)
+      mRouterBeforeConnection = mLastRouterType;
+    mConnectionShown = true;
+    mLastRouterType = Router.Transit;
+    Framework.nativeRemoveRoute();
+    mLastBuildProgress = 0;
+    setBuildState(BuildState.NONE);
+    mRouteGeometry = RouteGeometry.empty(mRouteGeometry.mRevision + 1);
+    notifyRouteChanged();
+    updateProgress();
+  }
+
+  /// Atlas: the list of connections closed: the planner's own route comes back.
+  public void hideConnection()
+  {
+    if (endConnection() && getStartPoint() != null && getEndPoint() != null)
+      build();
+  }
+
+  // Atlas: takes the connection line off the map; true when one was shown, and then the mode
+  // chosen before it is back (the route is not built again here).
+  private boolean endConnection()
+  {
+    app.organicmaps.sdk.bookmarks.data.BookmarkManager.nativeClearConnectionLine();
+    if (!mConnectionShown)
+      return false;
+    mConnectionShown = false;
+    mLastRouterType = mRouterBeforeConnection;
+    return true;
+  }
+
   private void build()
   {
+    endConnection(); // Atlas: a route of the planner's own replaces a connection shown.
     if (!mOnlineBuild && Router.isOnline())
       Router.setOnline(false, "");
 
@@ -553,7 +599,7 @@ public class RoutingController
     Framework.nativeDeleteSavedRoutePoints();
     Framework.nativeCloseRouting();
     // Atlas: a bus or train connection drawn for this plan goes with it.
-    app.organicmaps.sdk.bookmarks.data.BookmarkManager.nativeClearConnectionLine();
+    endConnection();
 
     mRouteGeometry = RouteGeometry.empty(mRouteGeometry.mRevision + 1);
     notifyRouteChanged();
@@ -743,7 +789,7 @@ public class RoutingController
   private void setPointsInternal(@Nullable MapObject startPoint, @Nullable MapObject endPoint)
   {
     // Atlas: a connection drawn for the old start or end no longer fits the trip.
-    app.organicmaps.sdk.bookmarks.data.BookmarkManager.nativeClearConnectionLine();
+    endConnection();
     final boolean hasStart = startPoint != null;
     final boolean hasEnd = endPoint != null;
     final boolean hasOnePointAtLeast = hasStart || hasEnd;
@@ -917,7 +963,9 @@ public class RoutingController
 
     // Repeating tap on Taxi icon should trigger the route building always,
     // because it may be "No internet connection, try later" case
-    if (router == mLastRouterType)
+    // Atlas: leaving a connection shown on the map always builds the planner's route again.
+    final boolean leftConnection = endConnection();
+    if (router == mLastRouterType && !leftConnection)
       return;
 
     mLastRouterType = router;

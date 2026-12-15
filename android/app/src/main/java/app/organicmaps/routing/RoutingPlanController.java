@@ -196,6 +196,9 @@ public class RoutingPlanController extends ToolbarController
     // See {@link #RoutingBottomMenuController.setStartButton()}.
     if (RoutingController.get().isNavigating())
       return;
+    // Atlas: with a bus or train connection on the map, back goes to the list of connections.
+    if (com.wanderwildwood.chizu.OnlineTransit.backToList(requireActivity()))
+      return;
     RoutingController.get().cancel();
   }
 
