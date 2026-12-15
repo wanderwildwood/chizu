@@ -101,15 +101,28 @@ object OnlineTransit {
     // The list the connection on the map was chosen from, so going back to it asks the server nothing.
     private var kept: TransitModel? = null
 
+    // The connection to draw once the map is on the screen again. While another screen covers
+    // it the map has no surface, and what is changed on it then does not last (the planner's
+    // route came back, and the framing was lost).
+    private var pending: TransitPlan.Drawing? = null
+
     /**
      * Shows [itinerary] on the map, chosen from [list]: its line, framed, and none of the planner's
      * own routes; the planner's transit button is the chosen one until the list is closed.
      */
     fun showOnMap(list: TransitModel, itinerary: TransitPlan.Itinerary) {
         RoutingController.get().showConnection()
-        val drawn = TransitPlan.drawing(itinerary)
-        BookmarkManager.nativeShowConnectionLine(drawn.coords, drawn.counts, drawn.walks)
+        pending = TransitPlan.drawing(itinerary)
         kept = list
+    }
+
+    /** The map is on the screen again (MwmActivity): the connection chosen meanwhile goes on it. */
+    @JvmStatic
+    fun drawPending() {
+        val drawn = pending ?: return
+        pending = null
+        if (!RoutingController.get().isConnectionShown) return
+        BookmarkManager.nativeShowConnectionLine(drawn.coords, drawn.counts, drawn.walks)
     }
 
     /** Back on the map: while a connection is shown, its list again. False when none is shown. */

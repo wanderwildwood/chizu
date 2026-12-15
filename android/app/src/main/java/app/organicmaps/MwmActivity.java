@@ -285,6 +285,13 @@ public class MwmActivity extends BaseMwmFragmentActivity
     checkMeasurementSystem();
   }
 
+  // Atlas: a bus or train connection chosen while the map was off the screen is drawn now.
+  @Override
+  public void onRenderingRestored()
+  {
+    com.wanderwildwood.chizu.OnlineTransit.drawPending();
+  }
+
   @Override
   @Keep
   public void onRenderingInitializationFinished()

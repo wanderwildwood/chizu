@@ -375,15 +375,15 @@ public class RoutingController
     return mConnectionShown;
   }
 
-  /// Atlas: a connection is on the map: the planner's own route goes off it and the transit
-  /// button is the chosen one, until the connection goes (endConnection).
+  /// Atlas: a connection is on the map: the transit button is the chosen one and the planner shows
+  /// no route of its own (BookmarkManager.nativeShowConnectionLine takes it off the map), until
+  /// the connection goes (endConnection).
   public void showConnection()
   {
     if (!mConnectionShown)
       mRouterBeforeConnection = mLastRouterType;
     mConnectionShown = true;
     mLastRouterType = Router.Transit;
-    Framework.nativeRemoveRoute();
     mLastBuildProgress = 0;
     setBuildState(BuildState.NONE);
     mRouteGeometry = RouteGeometry.empty(mRouteGeometry.mRevision + 1);

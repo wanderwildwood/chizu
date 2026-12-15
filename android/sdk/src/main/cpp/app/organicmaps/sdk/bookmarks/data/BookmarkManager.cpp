@@ -539,6 +539,9 @@ JNIEXPORT jdoubleArray JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkM
 // line is never saved, never listed in Favorites and cannot be tapped (only categories' tracks can),
 // and it is gone when the app starts again. coords: latitude, longitude pairs of all parts in turn;
 // counts: the points in each part; walks: which parts are on foot (drawn thinner).
+// The route planner's own route goes: its routing is closed, keeping the start and the end, so it
+// is not drawn again from the routing session (RoutingController builds it again when the
+// connection goes). Called while the map is on the screen (see OnlineTransit.drawPending).
 static auto constexpr kAtlasConnectionLayer = UserMark::Type::LOCAL_ADS;
 
 JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_nativeShowConnectionLine(
@@ -551,6 +554,8 @@ JNIEXPORT void JNICALL Java_app_organicmaps_sdk_bookmarks_data_BookmarkManager_n
   std::vector<jboolean> onFoot(sizes.size(), JNI_FALSE);
   env->GetBooleanArrayRegion(walks, 0, std::min(env->GetArrayLength(walks), static_cast<jsize>(onFoot.size())),
                              onFoot.data());
+
+  frm()->GetRoutingManager().CloseRouting(false /* keep the start and the end */);
 
   auto & bm = frm()->GetBookmarkManager();
   auto es = bm.GetEditSession();
