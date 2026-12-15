@@ -78,8 +78,8 @@ class TransitPlanTest {
         )
         // A server of one's own, and the page after: the same request with the cursor added, encoded.
         assertEquals(
-            "http://192.168.1.10:8080/api/v6/plan?fromPlace=-33.86882,151.20930&toPlace=-33.90000,151.10000&time=2026-12-27T08:00:00Z&pageCursor=LATER%7C1797430620",
-            TransitPlan.planUrl("http://192.168.1.10:8080", -33.868821, 151.209296, -33.9, 151.1, leave, "LATER|1797430620"),
+            "http://timetable.example:8080/api/v6/plan?fromPlace=-33.86882,151.20930&toPlace=-33.90000,151.10000&time=2026-12-27T08:00:00Z&pageCursor=LATER%7C1797430620",
+            TransitPlan.planUrl("http://timetable.example:8080", -33.868821, 151.209296, -33.9, 151.1, leave, "LATER|1797430620"),
         )
     }
 
