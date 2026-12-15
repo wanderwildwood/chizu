@@ -60,4 +60,83 @@
   <string name="online_address_server_message">The address of a Photon server of your own, ending in /api and starting with https://, or http:// for a server on your home network (sent unencrypted). Leave it empty to use the US Census geocoder in the United States and Photon elsewhere.</string>
   <string name="pref_online_address" translatable="false">AtlasOnlineAddress</string>
   <string name="pref_online_address_server" translatable="false">AtlasOnlineAddressServer</string>
+  <!-- Atlas: bus and train connections from a timetable server (Transitous), in place of the subway routes worked out on the phone. -->
+  <string name="online_transit_ask_title">Get bus and train connections online?</string>
+  <string name="online_transit_ask_body">Atlas can send the start and the destination of your trip and the time you want to leave to Transitous (api.transitous.org), a timetable server run by volunteers, and list the connections it finds. The server sees those and your internet address, and keeps them in its log for up to two days. While this is on, the subway button lists these connections instead of the subway routes worked out on the phone. Settings, Navigation turns it off again.</string>
+  <string name="online_transit_use">Use online connections</string>
+  <string name="online_transit_no">No, keep it on the phone</string>
+  <string name="online_transit_need_points">Choose a start and a destination first.</string>
+  <string name="online_transit_switch">Online bus and train connections</string>
+  <string name="online_transit_switch_summary">The subway button of the route planner lists connections from a timetable server instead of subway routes worked out on the phone.</string>
+  <string name="online_transit_server">Timetable server</string>
+  <string name="online_transit_server_default">Transitous (api.transitous.org)</string>
+  <string name="online_transit_server_message">The address of a MOTIS server of your own, starting with https://, or http:// for a server on your home network (sent unencrypted). Leave it empty to use Transitous.</string>
+  <string name="pref_online_transit" translatable="false">AtlasOnlineTransit</string>
+  <string name="pref_online_transit_server" translatable="false">AtlasOnlineTransitServer</string>
+  <string name="online_transit_title">Bus and train</string>
+  <string name="online_transit_trip">From %1$s to %2$s</string>
+  <string name="online_transit_leave_now">Leave now</string>
+  <string name="online_transit_leave_at">Leave at %1$s</string>
+  <string name="online_transit_change_time">Press to choose another time</string>
+  <string name="online_transit_asking">Asking the timetable server…</string>
+  <string name="online_transit_no_network">The phone is not online, so the timetable server was not asked.</string>
+  <string name="online_transit_unreachable">The timetable server did not answer. Is the phone online?</string>
+  <string name="online_transit_server_error">The timetable server answered with an error (%1$s), so nothing is known about this trip.</string>
+  <string name="online_transit_unreadable">The timetable server\'s answer could not be read, so nothing is known about this trip.</string>
+  <string name="online_transit_none">The timetable server found no connection for this trip at this time.</string>
+  <string name="online_transit_none_walk">The timetable server found no connection for this trip at this time. On foot it takes %1$s.</string>
+  <string name="online_transit_none_later">The timetable server found no later connections.</string>
+  <string name="online_transit_try_again">Try again</string>
+  <string name="online_transit_later">Later connections</string>
+  <string name="online_transit_credit">Timetables from Transitous. Whose they are:</string>
+  <string name="online_transit_summary">Leave %1$s, arrive %2$s (%3$s, %4$s)</string>
+  <string name="online_transit_minutes">%1$d min</string>
+  <string name="online_transit_hours">%1$d h %2$d min</string>
+  <string name="online_transit_whole_hours">%1$d h</string>
+  <string name="online_transit_no_changes">no changes</string>
+  <plurals name="online_transit_changes">
+    <item quantity="one">%1$d change</item>
+    <item quantity="other">%1$d changes</item>
+  </plurals>
+  <plurals name="online_transit_stops">
+    <item quantity="one">%1$d stop</item>
+    <item quantity="other">%1$d stops</item>
+  </plurals>
+  <string name="online_transit_walk">Walk %1$s</string>
+  <string name="online_transit_walk_to">Walk %1$s to %2$s</string>
+  <string name="online_transit_ride">%1$s from %2$s at %3$s to %4$s at %5$s (%6$s)</string>
+  <string name="online_transit_toward">%1$s toward %2$s</string>
+  <string name="online_transit_platform">%1$s (platform %2$s)</string>
+  <string name="online_transit_cancelled">Cancelled: %1$s</string>
+  <string name="online_transit_your_start">your start</string>
+  <string name="online_transit_your_destination">your destination</string>
+  <string name="online_transit_zone_note">Times are the local time at each stop (%1$s), not this phone\'s.</string>
+  <string name="online_transit_kind_walk">Walk</string>
+  <string name="online_transit_kind_bus">Bus</string>
+  <string name="online_transit_kind_coach">Coach</string>
+  <string name="online_transit_kind_tram">Tram</string>
+  <string name="online_transit_kind_subway">Subway</string>
+  <string name="online_transit_kind_train">Train</string>
+  <string name="online_transit_kind_ferry">Ferry</string>
+  <string name="online_transit_kind_flight">Flight</string>
+  <string name="online_transit_kind_funicular">Funicular</string>
+  <string name="online_transit_kind_cable">Cable car</string>
+  <string name="online_transit_kind_other">Line</string>
+  <string name="online_transit_pick_title">Leave when?</string>
+  <string name="online_transit_today">Today</string>
+  <string name="online_transit_tomorrow">Tomorrow</string>
+  <string name="online_transit_pick_hour">Hour: %1$s</string>
+  <string name="online_transit_pick_minute">Minute: %1$s</string>
+  <string name="online_transit_pick_use">Use this time</string>
+  <string name="online_transit_pick_less">Earlier</string>
+  <string name="online_transit_pick_more">Later</string>
+  <!-- Atlas: the bus and train screen, a plain white page with nothing that moves. -->
+  <style name="HouseTheme.Transit" parent="Theme.Material3.Light.NoActionBar">
+    <item name="android:windowBackground">@android:color/white</item>
+    <item name="android:windowAnimationStyle">@null</item>
+    <item name="android:statusBarColor">@android:color/white</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:navigationBarColor">@android:color/white</item>
+    <item name="android:windowLightNavigationBar">true</item>
+  </style>
 </resources>

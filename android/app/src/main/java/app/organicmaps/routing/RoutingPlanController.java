@@ -152,6 +152,20 @@ public class RoutingPlanController extends ToolbarController
 
   private void onTransitModeSelected(@NonNull View v)
   {
+    // Atlas: with online connections on, this button lists them (see OnlineTransit) and the planner keeps its route.
+    if (com.wanderwildwood.chizu.OnlineTransit.onModeSelected(
+            requireActivity(), () -> RoutingController.get().setRouterType(Router.Transit)))
+    {
+      mRouterTypes.check(switch (RoutingController.get().getLastRouterType())
+      {
+        case Pedestrian -> R.id.pedestrian;
+        case Transit -> R.id.transit;
+        case Bicycle -> R.id.bicycle;
+        case Ruler -> R.id.ruler;
+        default -> R.id.vehicle;
+      });
+      return;
+    }
     RoutingController.get().setRouterType(Router.Transit);
   }
 

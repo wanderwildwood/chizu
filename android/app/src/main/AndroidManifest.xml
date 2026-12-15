@@ -432,6 +432,12 @@
         android:theme="@style/HouseTheme.About"
         android:exported="false" />
 
+    <!-- Atlas: bus and train connections from a timetable server (see OnlineTransit). -->
+    <activity
+        android:name="com.wanderwildwood.chizu.ui.TransitActivity"
+        android:theme="@style/HouseTheme.Transit"
+        android:exported="false" />
+
     <activity
         android:name="app.organicmaps.help.HelpActivity"
         android:parentActivityName="app.organicmaps.MwmActivity"
