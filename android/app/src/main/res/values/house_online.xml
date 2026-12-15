@@ -62,9 +62,9 @@
   <string name="pref_online_address_server" translatable="false">AtlasOnlineAddressServer</string>
   <!-- Atlas: bus and train connections from a timetable server (Transitous), in place of the subway routes worked out on the phone. -->
   <string name="online_transit_ask_title">Get bus and train connections online?</string>
-  <string name="online_transit_ask_body">Atlas can send the start and the destination of your trip and the time you want to leave to Transitous (api.transitous.org), a timetable server run by volunteers, and list the connections it finds. The server sees those and your internet address, and keeps them in its log for up to two days. While this is on, the subway button lists these connections instead of the subway routes worked out on the phone. Settings, Navigation turns it off again.</string>
-  <string name="online_transit_use">Use online connections</string>
-  <string name="online_transit_no">No, keep it on the phone</string>
+  <string name="online_transit_ask_body">Atlas can send your start, destination and time to leave to Transitous (api.transitous.org), a timetable server run by volunteers. It sees those and your internet address, and logs them for up to two days. While this is on, the subway button lists its connections instead of offline subway routes.</string>
+  <string name="online_transit_use">Use online</string>
+  <string name="online_transit_no">Keep offline</string>
   <string name="online_transit_need_points">Choose a start and a destination first.</string>
   <string name="online_transit_switch">Online bus and train connections</string>
   <string name="online_transit_switch_summary">The subway button of the route planner lists connections from a timetable server instead of subway routes worked out on the phone.</string>
