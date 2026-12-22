@@ -375,6 +375,7 @@ public class MwmActivity extends BaseMwmFragmentActivity
     }
 
     final IntentProcessor[] mIntentProcessors = {
+        new com.wanderwildwood.chizu.SharedPlace(), // Atlas: a place shared as text.
         new Factory.UrlProcessor(),
         new Factory.KmzKmlProcessor(),
     };

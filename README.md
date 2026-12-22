@@ -71,6 +71,10 @@ What Atlas changes:
   the geocoder of the [US Census Bureau](https://geocoding.geo.census.gov/), anywhere else
   to [Photon](https://photon.komoot.io/) (Komoot, from OpenStreetMap data), unless
   Settings names a Photon server of your own.
+- **Google Maps links.** Share a Google Maps link to Atlas and it shows the place, or
+  searches for it when the link holds only a name. A long link is read on the phone. For a
+  short one (`maps.app.goo.gl`) Atlas asks first, then asks Google's link server where it
+  leads; no Google page is opened. An address shared as text is searched for.
 - **Bus and train connections.** The subway button of the route planner can list
   connections by bus, tram and train instead: when to leave, when you arrive, how many
   changes, and each part of the way in a line of words, for now or for a time you choose.
@@ -114,8 +118,9 @@ a route server of your own named in Settings. Where no map is on the phone, Atla
 once whether it may show the map online; after a yes it fetches the pieces of map under
 the screen from the OpenFreeMap map server, or from a map server of your own, so that
 server sees which area you look at (the lettering for the names still comes from OpenFreeMap). An address is sent to an address server only when
-you press "Look up … online" under it in Search, after the same one-time question. The
-start, the destination and the time of a trip go to the Transitous timetable server only
+you press "Look up … online" under it in Search, after the same one-time question.
+A short Google Maps link you share to Atlas is sent to Google's link server, after a
+question of its own. The start, the destination and the time of a trip go to the Transitous timetable server only
 when you press the subway button of the route planner, after the same one-time question.
 Nothing goes to the developer. The whole of
 it is in [PRIVACY.md](PRIVACY.md).

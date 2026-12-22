@@ -104,6 +104,20 @@
         android:authorities="${applicationId}.darkmodeinit"
         android:exported="false" />
 
+    <!-- Atlas: a place shared as text, a Google Maps link among others. A task of its own, gone at once. -->
+    <activity
+      android:name="com.wanderwildwood.chizu.SharedTextActivity"
+      android:theme="@android:style/Theme.NoDisplay"
+      android:taskAffinity=""
+      android:excludeFromRecents="true"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.SEND"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <data android:mimeType="text/plain"/>
+      </intent-filter>
+    </activity>
+
     <activity
       android:name="app.organicmaps.SplashActivity"
       android:theme="@style/MwmTheme.Splash"

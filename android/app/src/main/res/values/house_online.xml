@@ -60,6 +60,15 @@
   <string name="online_address_server_message">The address of a Photon server of your own, ending in /api and starting with https://, or http:// for a server on your home network (sent unencrypted). Leave it empty to use the US Census geocoder in the United States and Photon elsewhere.</string>
   <string name="pref_online_address" translatable="false">AtlasOnlineAddress</string>
   <string name="pref_online_address_server" translatable="false">AtlasOnlineAddressServer</string>
+  <!-- Atlas: a place shared as text, and the lookup of a short Google Maps link. -->
+  <string name="shared_place_none">Atlas found no place in what was shared.</string>
+  <string name="google_links_ask_title">Ask Google where this link leads?</string>
+  <string name="google_links_ask_body">This is a short Google Maps link, and only Google knows which place it stands for. Atlas can ask Google\'s link server, once for each short link you open here. It sees the link and your internet address. The place itself is then shown by Atlas, and no Google page is opened.</string>
+  <string name="google_links_use">Ask Google</string>
+  <string name="google_links_failed">Google\'s link server did not answer. Is the phone online?</string>
+  <string name="google_links_switch">Short Google Maps links</string>
+  <string name="google_links_switch_summary">Ask Google\'s link server which place a short link stands for, without asking you each time.</string>
+  <string name="pref_google_links" translatable="false">AtlasGoogleLinks</string>
   <!-- Atlas: bus and train connections from a timetable server (Transitous), in place of the subway routes worked out on the phone. -->
   <string name="online_transit_ask_title">Get bus and train connections online?</string>
   <string name="online_transit_ask_body">Atlas can send your start, destination and time to leave to Transitous (api.transitous.org), a timetable server run by volunteers. It sees those and your internet address, and logs them for up to two days. While this is on, the subway button lists its connections instead of offline subway routes.</string>

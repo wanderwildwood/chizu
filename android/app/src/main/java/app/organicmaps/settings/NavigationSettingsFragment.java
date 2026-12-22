@@ -35,6 +35,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
 
     initOnlineRoutesPrefsCallbacks();
     initOnlineAddressPrefsCallbacks();
+    initGoogleLinksPrefsCallbacks();
     initOnlineTransitPrefsCallbacks();
     initStreamedMapPrefsCallbacks();
     initPerspectivePrefsCallbacks();
@@ -175,6 +176,17 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       serverPref.setText(clean);
       serverPref.setSummary(clean.isEmpty() ? getString(R.string.online_address_server_default) : clean);
       return false; // The cleaned address was set above.
+    });
+  }
+
+  // Atlas: the switch for looking up short Google Maps links.
+  private void initGoogleLinksPrefsCallbacks()
+  {
+    final TwoStatePreference onPref = getPreference(getString(R.string.pref_google_links));
+    onPref.setChecked(com.wanderwildwood.chizu.SharedPlace.isOn(requireContext()));
+    onPref.setOnPreferenceChangeListener((preference, newValue) -> {
+      com.wanderwildwood.chizu.SharedPlace.setOn(requireContext(), (Boolean) newValue);
+      return true;
     });
   }
 
