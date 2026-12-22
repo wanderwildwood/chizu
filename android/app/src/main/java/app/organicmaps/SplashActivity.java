@@ -19,6 +19,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Lifecycle;
 import app.organicmaps.downloader.DownloaderActivity;
 import app.organicmaps.intent.Factory;
 import app.organicmaps.sdk.location.LocationHelper;
@@ -165,6 +166,14 @@ public class SplashActivity extends AppCompatActivity
     if (isDestroyed())
     {
       Logger.w(TAG, "Ignore late callback from core because activity is already destroyed");
+      return;
+    }
+
+    // Atlas: the core can finish loading after the app was left. Opening the map then would pull it back
+    // in front of whatever is being used; onResume() comes through here again when the reader returns.
+    if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED) || isFinishing())
+    {
+      Logger.i(TAG, "Left while loading: the map opens on return");
       return;
     }
 
