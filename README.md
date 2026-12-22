@@ -70,7 +70,10 @@ What Atlas changes:
   first time and sends nothing while you type. In the United States the address goes to
   the geocoder of the [US Census Bureau](https://geocoding.geo.census.gov/), anywhere else
   to [Photon](https://photon.komoot.io/) (Komoot, from OpenStreetMap data), unless
-  Settings names a Photon server of your own.
+  Settings names a Photon server of your own. In the United States a house number and
+  street are enough: Atlas asks Photon which towns have such a street, and the Census
+  whether the house is there. If you agree, Photon also gets roughly where you are, to
+  about 10 km, so that nearby towns come first.
 - **Google Maps links.** Share a Google Maps link to Atlas and it shows the place, or
   searches for it when the link holds only a name. A long link is read on the phone. For a
   short one (`maps.app.goo.gl`) Atlas asks first, then asks Google's link server where it

@@ -19,6 +19,8 @@ import okhttp3.Request
 import org.json.JSONObject
 import java.net.URLEncoder
 import java.util.Locale
+import java.util.concurrent.Callable
+import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 
 /**
@@ -27,21 +29,35 @@ import java.util.concurrent.TimeUnit
  * Nothing is sent while typing. Search shows a row "Look it up online" under an address; a press on
  * it asks once whether the typed address may be sent, and after a yes sends it: to the geocoder of
  * the US Census Bureau when the phone or the map is in the United States, to Photon (Komoot, from
- * OpenStreetMap data) anywhere else and when the first finds nothing. Settings holds the switch and
- * the address of a Photon server of one's own. What came back is kept while the app runs, so the
+ * OpenStreetMap data) anywhere else and when the first finds nothing. The Census needs a town, so for
+ * "12 Mill Lane" alone Photon is asked which towns have such a street, and the Census then whether
+ * the house is there. With a yes to that, Photon also gets a rough position, to put streets nearby
+ * first. Settings holds the switches and the address of a Photon server of one's own. What came back is kept while the app runs, so the
  * same address is not asked for twice.
  */
 object OnlineAddress {
-    class Found(@JvmField val name: String, @JvmField val lat: Double, @JvmField val lon: Double)
+    class Found(
+        @JvmField val name: String,
+        @JvmField val lat: Double,
+        @JvmField val lon: Double,
+        /** "Ada, Ohio" for a place in the United States whose town is known, else empty. */
+        @JvmField val town: String = "",
+        /** The house number, empty for a street or a whole place. */
+        @JvmField val house: String = "",
+    )
 
     private const val PREFS = "atlas.online"
     private const val KEY_ON = "address.on" // Absent until the person has answered the question.
+    private const val KEY_NEAR = "address.near" // Absent until the person has answered that question.
     private const val KEY_SERVER = "address.server"
     private const val CENSUS = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
     const val PHOTON = "https://photon.komoot.io/api"
     private const val USER_AGENT = "Atlas (com.wanderwildwood.chizu; https://github.com/wanderwildwood/chizu)"
     private const val UNITED_STATES = "United States of America"
     private const val MOST = 3
+    private const val MOST_STREETS = 10
+    private const val MOST_TOWNS = 6
+    private const val MOST_SHOWN = 5
 
     private val kept = HashMap<String, List<Found>>()
     private val client by lazy {
@@ -58,6 +74,13 @@ object OnlineAddress {
     fun setOn(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_ON, on).apply()
 
     private fun wasAsked(context: Context): Boolean = prefs(context).contains(KEY_ON)
+
+    /** Whether Photon also gets a rough position, to put what is nearby first. */
+    @JvmStatic
+    fun isNear(context: Context): Boolean = prefs(context).getBoolean(KEY_NEAR, false)
+
+    @JvmStatic
+    fun setNear(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_NEAR, on).apply()
 
     /** The address of a Photon server of one's own; empty means the default servers. */
     @JvmStatic
@@ -87,17 +110,49 @@ object OnlineAddress {
         "$CENSUS?address=${encode(typed)}&benchmark=Public_AR_Current&format=json"
 
     @JvmStatic
-    fun photonUrl(server: String, typed: String, language: String): String {
+    @JvmOverloads
+    fun photonUrl(server: String, typed: String, language: String, near: String = "", most: Int = MOST): String {
         // Photon answers in these languages only; any other gets the names as they are written locally.
         val lang = if (language in setOf("en", "de", "fr")) "&lang=$language" else ""
-        return "${server.ifEmpty { PHOTON }}?q=${encode(typed)}&limit=$MOST$lang"
+        return "${server.ifEmpty { PHOTON }}?q=${encode(typed)}&limit=$most$lang$near"
+    }
+
+    /** The rough position as Photon takes it: one decimal, so a square about 11 km high. */
+    @JvmStatic
+    fun roughly(lat: Double, lon: Double): String = String.format(Locale.ROOT, "&lat=%.1f&lon=%.1f", lat, lon)
+
+    /** The house number [typed] starts with ("12", "221b", "12-34"), or empty. */
+    @JvmStatic
+    fun houseNumber(typed: String): String =
+        Regex("^(\\d+[A-Za-z]?(?:-\\d+)?)[\\s,]+\\S").find(typed.trim())?.groupValues?.get(1).orEmpty()
+
+    /** What to ask the Census for: the number and street of [typed] in each town of [places], the nearest first. */
+    @JvmStatic
+    fun inTowns(typed: String, places: List<Found>): List<String> {
+        // "12, Mill Lane" and "12 Mill Lane, Ada" both keep "12 Mill Lane".
+        val house = houseNumber(typed)
+        val street = typed.trim().removePrefix(house).trimStart(' ', ',').substringBefore(',').trim()
+        if (house.isEmpty() || street.isEmpty()) return emptyList()
+        return places.map { it.town }.filter { it.isNotEmpty() }.distinct().take(MOST_TOWNS).map { "$house $street, $it" }
+    }
+
+    /**
+     * The houses the Census confirmed, then what Photon found. A street or house of Photon's in a town with a
+     * confirmed house is left out: the confirmed one says the same and better.
+     */
+    @JvmStatic
+    fun together(confirmed: List<Found>, photon: List<Found>, house: String): List<Found> {
+        val towns = confirmed.map { it.town }.toSet()
+        val rest = photon.filter { it.town !in towns || (it.house.isNotEmpty() && !it.house.equals(house, true)) }
+        return (confirmed + rest).distinctBy { it.name }.take(MOST_SHOWN)
     }
 
     private fun encode(text: String) = URLEncoder.encode(text.trim(), "UTF-8")
 
     /** The matches in the Census geocoder's answer. */
     @JvmStatic
-    fun parseCensus(json: String): List<Found> {
+    @JvmOverloads
+    fun parseCensus(json: String, town: String = ""): List<Found> {
         val matches = JSONObject(json).optJSONObject("result")?.optJSONArray("addressMatches") ?: return emptyList()
         val found = ArrayList<Found>()
         for (i in 0 until minOf(matches.length(), MOST)) {
@@ -105,7 +160,7 @@ object OnlineAddress {
             val at = match.optJSONObject("coordinates") ?: continue
             val name = tidyCapitals(match.optString("matchedAddress").trim())
             if (name.isEmpty() || !at.has("x") || !at.has("y")) continue
-            found.add(Found(name, at.getDouble("y"), at.getDouble("x")))
+            found.add(Found(name, at.getDouble("y"), at.getDouble("x"), town, houseNumber(name)))
         }
         return found
     }
@@ -129,7 +184,7 @@ object OnlineAddress {
     fun parsePhoton(json: String): List<Found> {
         val features = JSONObject(json).optJSONArray("features") ?: return emptyList()
         val found = ArrayList<Found>()
-        for (i in 0 until minOf(features.length(), MOST)) {
+        for (i in 0 until features.length()) { // As many as were asked for.
             val feature = features.optJSONObject(i) ?: continue
             val at = feature.optJSONObject("geometry")?.optJSONArray("coordinates") ?: continue
             val p = feature.optJSONObject("properties") ?: continue
@@ -137,7 +192,10 @@ object OnlineAddress {
             val parts = listOf(p.optString("name"), street, p.optString("postcode"), p.optString("city"), p.optString("state"), p.optString("country"))
                 .filter { it.isNotEmpty() }.distinct()
             if (parts.isEmpty() || at.length() < 2) continue
-            found.add(Found(parts.joinToString(", "), at.getDouble(1), at.getDouble(0)))
+            val city = p.optString("city")
+            val state = p.optString("state")
+            val town = if (p.optString("countrycode") == "US" && city.isNotEmpty() && state.isNotEmpty()) "$city, $state" else ""
+            found.add(Found(parts.joinToString(", "), at.getDouble(1), at.getDouble(0), town, p.optString("housenumber")))
         }
         return found
     }
@@ -145,16 +203,42 @@ object OnlineAddress {
     /** A press on the row in Search: asks the first time, then looks [typed] up and shows what was found. */
     @JvmStatic
     fun lookUp(activity: Activity, typed: String) {
-        if (isOn(activity)) return fetch(activity, typed.trim())
+        if (isOn(activity)) {
+            // A yes from before the rough position was part of the question covers the address only.
+            return if (prefs(activity).contains(KEY_NEAR)) fetch(activity, typed.trim()) else askNear(activity, typed)
+        }
         DarkAlertDialogBuilder(activity, R.style.MwmTheme_M3_AlertDialog)
             .setTitle(R.string.online_address_ask_title)
             .setMessage(R.string.online_address_ask_body)
             .setPositiveButton(R.string.online_address_use) { _, _ ->
                 setOn(activity, true)
+                if (!prefs(activity).contains(KEY_NEAR)) setNear(activity, true) // The question names it; a no in Settings stands.
                 fetch(activity, typed.trim())
             }
             .setNegativeButton(R.string.online_address_not_now, null)
             .show()
+    }
+
+    private fun askNear(activity: Activity, typed: String) {
+        fun answer(near: Boolean) {
+            setNear(activity, near)
+            fetch(activity, typed.trim())
+        }
+        DarkAlertDialogBuilder(activity, R.style.MwmTheme_M3_AlertDialog)
+            .setTitle(R.string.online_address_near_ask_title)
+            .setMessage(R.string.online_address_near_ask_body)
+            .setPositiveButton(R.string.online_address_near_use) { _, _ -> answer(true) }
+            .setNegativeButton(R.string.online_address_near_no) { _, _ -> answer(false) }
+            .show()
+    }
+
+    /** Where the phone was last, or else the middle of the map; null when the map shows the whole world. */
+    private fun position(activity: Activity): Pair<Double, Double>? {
+        val here = MwmApplication.from(activity).locationHelper.savedLocation
+        if (here != null) return Pair(here.latitude, here.longitude)
+        if (Framework.nativeGetDrawScale() == 0) return null
+        val view = Framework.nativeGetViewport()
+        return Pair(view[0], view[1])
     }
 
     private fun inUnitedStates(activity: Activity): Boolean {
@@ -173,8 +257,10 @@ object OnlineAddress {
     }
 
     private fun fetch(activity: Activity, typed: String) {
-        kept[typed]?.let { return show(activity, typed, it) }
         val own = server(activity)
+        val near = if (isNear(activity)) position(activity)?.let { roughly(it.first, it.second) }.orEmpty() else ""
+        val key = "$typed\n$own$near"
+        kept[key]?.let { return show(activity, typed, it) }
         val american = own.isEmpty() && inUnitedStates(activity)
         val language = Locale.getDefault().language
         Thread {
@@ -186,19 +272,60 @@ object OnlineAddress {
                 null
             }
             try {
-                if (found.isNullOrEmpty()) found = parsePhoton(get(photonUrl(own, typed, language)))
+                if (found.isNullOrEmpty()) {
+                    // Null here: the Census did not answer, so there is no use in asking it again.
+                    val confirmed = if (american && found != null) confirmed(typed, language, near) else emptyList()
+                    val photon = try {
+                        parsePhoton(get(photonUrl(own, typed, language, near)))
+                    } catch (e: Exception) {
+                        if (confirmed.isEmpty()) throw e
+                        emptyList()
+                    }
+                    found = together(confirmed, photon, houseNumber(typed))
+                }
             } catch (e: Exception) {
                 // No answer, or one that cannot be read: said below.
-                if (found.isNullOrEmpty()) found = null
+                found = null
             }
             val result = found
             Handler(Looper.getMainLooper()).post {
                 if (activity.isFinishing || activity.isDestroyed) return@post
                 if (result == null) return@post say(activity, R.string.online_address_failed)
-                kept[typed] = result
+                kept[key] = result
                 show(activity, typed, result)
             }
         }.start()
+    }
+
+    /**
+     * The house in each town that has such a street, as the Census knows it. Photon is asked for the street without
+     * its number: with it, houses of that number far away crowd out the street nearby.
+     */
+    private fun confirmed(typed: String, language: String, near: String): List<Found> {
+        val house = houseNumber(typed)
+        if (house.isEmpty()) return emptyList()
+        val street = typed.removePrefix(house).trimStart(' ', ',')
+        val places = try {
+            parsePhoton(get(photonUrl("", street, language, near, MOST_STREETS)))
+        } catch (e: Exception) {
+            return emptyList()
+        }
+        val asked = inTowns(typed, places)
+        if (asked.isEmpty()) return emptyList()
+        val pool = Executors.newFixedThreadPool(3)
+        try {
+            return asked.map { address ->
+                pool.submit(Callable {
+                    try {
+                        parseCensus(get(censusUrl(address)), address.substringAfter(", ")).filter { it.house.equals(house, true) }
+                    } catch (e: Exception) {
+                        emptyList()
+                    }
+                })
+            }.flatMap { it.get() }
+        } finally {
+            pool.shutdown()
+        }
     }
 
     private fun get(url: String): String =

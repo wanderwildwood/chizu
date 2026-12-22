@@ -51,4 +51,51 @@ class OnlineAddressTest {
         assertEquals(21.0060, found[0].lon, 1e-9)
         assertEquals("Mill House, Ada", found[1].name)
     }
+
+    @Test
+    fun theHouseNumberIsWhatTheAddressStartsWith() {
+        assertEquals("12", OnlineAddress.houseNumber(" 12 Mill Lane"))
+        assertEquals("221b", OnlineAddress.houseNumber("221b Baker Street"))
+        assertEquals("12-34", OnlineAddress.houseNumber("12-34 Mill Lane"))
+        assertEquals("", OnlineAddress.houseNumber("Mill Lane 12"))
+        assertEquals("", OnlineAddress.houseNumber("42nd Street"))
+        assertEquals("", OnlineAddress.houseNumber("12"))
+    }
+
+    @Test
+    fun asksForTheHouseInEachTownOnce() {
+        val places = listOf("Ada, Ohio", "", "Ada, Ohio", "Troy, Ohio").map { OnlineAddress.Found("x", 0.0, 0.0, it) }
+        assertEquals(listOf("12 Mill Lane, Ada, Ohio", "12 Mill Lane, Troy, Ohio"), OnlineAddress.inTowns("12 Mill Lane", places))
+        assertEquals("12 Mill Lane, Ada, Ohio", OnlineAddress.inTowns("12 Mill Lane, Adda", places)[0])
+        assertEquals("12 Mill Lane, Ada, Ohio", OnlineAddress.inTowns("12, Mill Lane", places)[0])
+        assertTrue(OnlineAddress.inTowns("Mill Lane", places).isEmpty())
+        assertEquals(6, OnlineAddress.inTowns("12 Mill Lane", (1..9).map { OnlineAddress.Found("x", 0.0, 0.0, "Town $it, Ohio") }).size)
+    }
+
+    @Test
+    fun aConfirmedHouseTakesThePlaceOfItsStreet() {
+        val confirmed = listOf(OnlineAddress.Found("12 Mill Ln, Ada, OH, 45810", 1.0, 2.0, "Ada, Ohio", "12"))
+        val street = OnlineAddress.Found("Mill Lane, 45810, Ada", 1.0, 2.0, "Ada, Ohio")
+        val same = OnlineAddress.Found("Mill Lane 12, 45810, Ada", 1.0, 2.0, "Ada, Ohio", "12")
+        val elsewhere = OnlineAddress.Found("Mill Lane, 45373, Troy", 3.0, 4.0, "Troy, Ohio")
+        val shown = OnlineAddress.together(confirmed, listOf(street, same, elsewhere), "12")
+        assertEquals(listOf("12 Mill Ln, Ada, OH, 45810", "Mill Lane, 45373, Troy"), shown.map { it.name })
+        assertEquals(3, OnlineAddress.together(emptyList(), listOf(street, same, elsewhere), "12").size)
+    }
+
+    @Test
+    fun thePositionIsRoughAndOnlySentWhenGiven() {
+        assertEquals("&lat=40.8&lon=-83.8", OnlineAddress.roughly(40.76948, -83.82277))
+        assertEquals("https://photon.komoot.io/api?q=Mill+Lane&limit=10&lang=en&lat=40.8&lon=-83.8",
+            OnlineAddress.photonUrl("", "Mill Lane", "en", "&lat=40.8&lon=-83.8", 10))
+        assertFalse(OnlineAddress.photonUrl("", "Mill Lane", "en").contains("lat="))
+        assertFalse(OnlineAddress.censusUrl("12 Mill Lane").contains("lat="))
+    }
+
+    @Test
+    fun aTownIsKeptForTheUnitedStatesOnly() {
+        fun answer(country: String) = """{"features":[{"geometry":{"coordinates":[1.5,2.5]},"properties":{"name":"Mill Lane","city":"Ada","state":"Ohio","countrycode":"$country"}}]}"""
+        assertEquals("Ada, Ohio", OnlineAddress.parsePhoton(answer("US"))[0].town)
+        assertEquals("", OnlineAddress.parsePhoton(answer("CA"))[0].town)
+    }
 }

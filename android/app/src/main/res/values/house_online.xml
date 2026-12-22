@@ -47,9 +47,16 @@
   <!-- Atlas: an address looked up on an address server, for a house number the maps on the phone lack. -->
   <string name="online_address_row">Look up “%1$s” online</string>
   <string name="online_address_ask_title">Look the address up online?</string>
-  <string name="online_address_ask_body">Atlas can send the address you typed to an address server and show where it is: the geocoder of the US Census Bureau for an address in the United States, Photon (run by Komoot, from OpenStreetMap data) anywhere else. The server sees the address and your internet address. Nothing is sent while you type.</string>
+  <string name="online_address_ask_body">Atlas can send the address you typed to an address server and show where it is: the geocoder of the US Census Bureau for an address in the United States, Photon (run by Komoot, from OpenStreetMap data) anywhere else and to find the town when you leave it out. Photon also gets roughly where you are, to about 10 km, so that streets nearby come first; Settings, Navigation can turn that off. The servers see what they are sent and your internet address. Nothing is sent while you type.</string>
   <string name="online_address_use">Look it up online</string>
   <string name="online_address_not_now">Not now</string>
+  <string name="online_address_near_ask_title">Put nearby streets first?</string>
+  <string name="online_address_near_ask_body">Atlas can now find a house from its number and street alone. It works best when Photon, the address server run by Komoot (or your own, if Settings names one), also gets roughly where you are, to about 10 km. If the phone has no position yet, the middle of the map is sent instead. Settings, Navigation can change this later.</string>
+  <string name="online_address_near_use">Send it</string>
+  <string name="online_address_near_no">Address only</string>
+  <string name="online_address_near_switch">Nearby streets first</string>
+  <string name="online_address_near_switch_summary">Send Photon roughly where you are, to about 10 km, with an address you look up.</string>
+  <string name="pref_online_address_near" translatable="false">AtlasOnlineAddressNear</string>
   <string name="online_address_found">Found online</string>
   <string name="online_address_none">The address server found nothing for this address.</string>
   <string name="online_address_failed">The address server did not answer. Is the phone online?</string>

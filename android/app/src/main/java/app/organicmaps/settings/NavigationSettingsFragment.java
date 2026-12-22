@@ -159,10 +159,18 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     final TwoStatePreference onPref = getPreference(getString(R.string.pref_online_address));
     onPref.setChecked(com.wanderwildwood.chizu.OnlineAddress.isOn(requireContext()));
     final EditTextPreference serverPref = getPreference(getString(R.string.pref_online_address_server));
-    // The server row shows only while the switch is on.
+    final TwoStatePreference nearPref = getPreference(getString(R.string.pref_online_address_near));
+    nearPref.setChecked(com.wanderwildwood.chizu.OnlineAddress.isNear(requireContext()));
+    nearPref.setOnPreferenceChangeListener((preference, newValue) -> {
+      com.wanderwildwood.chizu.OnlineAddress.setNear(requireContext(), (Boolean) newValue);
+      return true;
+    });
+    // The rows below it show only while the switch is on.
+    nearPref.setVisible(onPref.isChecked());
     serverPref.setVisible(onPref.isChecked());
     onPref.setOnPreferenceChangeListener((preference, newValue) -> {
       com.wanderwildwood.chizu.OnlineAddress.setOn(requireContext(), (Boolean) newValue);
+      nearPref.setVisible((Boolean) newValue);
       serverPref.setVisible((Boolean) newValue);
       return true;
     });
