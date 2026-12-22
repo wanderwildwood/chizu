@@ -68,6 +68,18 @@ public class DownloaderService extends Service implements MapManager.StorageCall
     return START_NOT_STICKY;
   }
 
+  /**
+   * Android 15 and later allows such a service six hours a day, then closes the app if it does not
+   * stop. The download goes on while the app is open, and starts again from there otherwise.
+   */
+  @Override
+  public void onTimeout(int startId, int fgsType)
+  {
+    Logger.w(TAG, "Out of time for today");
+    stopForeground(Service.STOP_FOREGROUND_REMOVE);
+    stopSelf();
+  }
+
   @Nullable
   @Override
   public IBinder onBind(Intent intent)
