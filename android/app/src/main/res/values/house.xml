@@ -2,7 +2,7 @@
 <!-- The house style, at theme level. It sits in its own files so the upstream themes and styles
      keep their shape: MwmTheme takes HouseTheme as its parent, and everything here overrides
      what MwmTheme.Base set. Written for a 4.3" E Ink panel with sixteen greys: black on white,
-     hard edges, Lato from 16sp up, nothing that moves and nothing that casts a shadow. -->
+     hard edges, the phone's own font from 16sp up, nothing that moves and nothing that casts a shadow. -->
 <resources xmlns:tools="http://schemas.android.com/tools">
   <color name="house_ink">#FF000000</color>
   <color name="house_paper">#FFFFFFFF</color>
@@ -17,9 +17,9 @@
   <item name="house_dialog_min_width" type="dimen">100%</item>
 
   <style name="HouseTheme" parent="MwmTheme.Base">
-    <!-- Type: Lato everywhere, on a scale of 28 / 24 / 20 / 18 / 16 with 16sp as the floor. -->
-    <item name="android:fontFamily">@font/lato</item>
-    <item name="fontFamily">@font/lato</item>
+    <!-- Type: the phone's own font everywhere, on a scale of 28 / 24 / 20 / 18 / 16 with 16sp as the floor. -->
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="fontFamily">sans-serif</item>
     <item name="textAppearanceDisplayLarge">@style/HouseText.DisplayLarge</item>
     <item name="textAppearanceDisplayMedium">@style/HouseText.DisplayMedium</item>
     <item name="textAppearanceDisplaySmall">@style/HouseText.DisplaySmall</item>
@@ -214,93 +214,93 @@
     <item name="android:scrollbars">none</item>
   </style>
 
-  <!-- The Material 3 type roles, in Lato on the house scale. -->
+  <!-- The Material 3 type roles, in the phone's own font on the house scale. -->
   <style name="HouseText" />
 
   <style name="HouseText.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
   </style>
 
   <style name="HouseText.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
   </style>
 
   <style name="HouseText.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
   </style>
 
   <style name="HouseText.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">28sp</item>
   </style>
 
   <style name="HouseText.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">28sp</item>
   </style>
 
   <style name="HouseText.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">24sp</item>
   </style>
 
   <style name="HouseText.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">24sp</item>
   </style>
 
   <style name="HouseText.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">20sp</item>
   </style>
 
   <style name="HouseText.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">16sp</item>
   </style>
 
   <style name="HouseText.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">18sp</item>
   </style>
 
   <style name="HouseText.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">18sp</item>
   </style>
 
   <style name="HouseText.BodySmall" parent="TextAppearance.Material3.BodySmall">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">16sp</item>
   </style>
 
   <style name="HouseText.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">18sp</item>
   </style>
 
   <style name="HouseText.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">16sp</item>
   </style>
 
   <style name="HouseText.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">16sp</item>
   </style>
 

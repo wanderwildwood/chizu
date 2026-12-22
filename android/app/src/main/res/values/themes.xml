@@ -19,7 +19,7 @@
     <item name="android:windowBackground">?appBackground</item>
     <item name="android:colorPrimaryDark">@color/bg_primary_dark</item>
     <item name="android:windowSoftInputMode">stateUnspecified|adjustPan</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:colorBackgroundCacheHint">@null</item>
     <item name="android:windowActionBarOverlay">true</item>
     <item name="clickableBackground">?selectableItemBackground</item>
@@ -216,7 +216,8 @@
 
   <style name="MwmTheme.DialogTitleBase">
     <item name="android:textSize">@dimen/text_size_alert_dialog_title</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
   </style>
 
   <style name="MwmTheme.DialogTitleStyle" parent="MwmTheme.DialogTitleBase">
@@ -238,7 +239,7 @@
     <item name="android:textColorHint">@color/text_dark_hint</item>
     <item name="android:textViewStyle">@style/MwmWidget.TextView</item>
     <item name="android:colorBackgroundCacheHint">@null</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:windowTranslucentStatus">true</item>
     <item name="android:statusBarColor">@android:color/transparent</item>
   </style>
@@ -265,7 +266,8 @@
     <item name="colorAccent">@color/base_accent</item>
     <item name="colorSecondary">@color/base_accent</item>
     <item name="colorPrimary">?buttonDialogTextColor</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
   </style>
 
   <style name="MwmTheme.ProgressDialog" parent="MwmTheme.M3.AlertDialog">

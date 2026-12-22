@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <style name="MwmTextAppearance" parent="android:TextAppearance.Material">
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="android:fontFamily">sans-serif</item>
   </style>
 
   <style name="MwmTextAppearance.Title">
@@ -123,7 +123,8 @@
 
   <style name="MwmTextAppearance.RoutingDetail">
     <item name="android:textSize">@dimen/text_size_routing_plan_detail</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
     <item name="android:textColor">?android:textColorPrimary</item>
   </style>
 
@@ -133,13 +134,14 @@
 
   <style name="MwmTextAppearance.NavStreet">
     <item name="android:textSize">@dimen/text_size_nav_street</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
     <item name="android:textColor">?android:textColorPrimary</item>
   </style>
 
   <style name="MwmTextAppearance.NavNextTurn">
     <item name="android:textSize">@dimen/text_size_nav_next_turn</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textStyle">bold</item>
     <item name="android:textColor">?android:textColorPrimaryInverse</item>
   </style>
@@ -161,57 +163,59 @@
 
   <style name="MwmTextAppearance.Headline1"
     parent="TextAppearance.Material3.DisplayLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">96sp</item>
   </style>
 
   <style name="MwmTextAppearance.Headline2"
     parent="TextAppearance.Material3.DisplayLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">60sp</item>
   </style>
 
   <style name="MwmTextAppearance.Headline3"
     parent="TextAppearance.Material3.DisplayMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">48sp</item>
   </style>
 
   <style name="MwmTextAppearance.Headline4"
     parent="TextAppearance.Material3.HeadlineLarge">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">34sp</item>
   </style>
 
   <style name="MwmTextAppearance.Headline5"
     parent="TextAppearance.Material3.HeadlineMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">24sp</item>
   </style>
 
   <style name="MwmTextAppearance.Headline6"
     parent="TextAppearance.Material3.HeadlineSmall">
-    <item name="fontFamily">@font/lato_bold</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
     <item name="android:textSize">20sp</item>
   </style>
 
   <style name="MwmTextAppearance.Subtitle1"
     parent="TextAppearance.Material3.TitleMedium">
-    <item name="fontFamily">@font/lato</item>
-    <item name="android:fontFamily">@font/lato</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
     <item name="android:textSize">16sp</item>
   </style>
 
   <style name="MwmTextAppearance.Subtitle2"
     parent="TextAppearance.Material3.TitleSmall">
-    <item name="fontFamily">@font/lato_bold</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="fontFamily">sans-serif</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
     <item name="android:textSize">16sp</item>
   </style>
 </resources>

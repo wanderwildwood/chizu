@@ -60,8 +60,8 @@
       android:layout_height="wrap_content"
       android:maxWidth="212dp"
       android:textAppearance="?android:attr/textAppearanceLarge"
-      android:fontFamily="@font/lato_bold"
-      android:textStyle="normal"
+      android:fontFamily="sans-serif"
+      android:textStyle="bold"
       android:gravity="center_horizontal"
       tools:text="Some name very loooooooooong name"/>
     <com.google.android.material.textview.MaterialTextView

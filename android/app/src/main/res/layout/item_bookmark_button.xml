@@ -22,7 +22,8 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_gravity="center_vertical"
-    android:fontFamily="@font/lato_bold"
+    android:fontFamily="sans-serif"
+    android:textStyle="bold"
     tools:text="Some text should go here"
     android:textAppearance="@style/MwmTextAppearance.Body1"
     android:textColor="?colorSecondary"/>

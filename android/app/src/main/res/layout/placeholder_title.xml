@@ -7,6 +7,7 @@
   android:layout_height="wrap_content"
   android:layout_marginBottom="@dimen/margin_half_plus"
   android:textSize="@dimen/text_size_headline"
-  android:fontFamily="@font/lato_bold"
+  android:fontFamily="sans-serif"
+  android:textStyle="bold"
   android:gravity="center_horizontal"
   tools:text="Some long long long placeholder title"/>

@@ -25,7 +25,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginStart="@dimen/margin_half"
-    android:fontFamily="@font/lato_bold"
+    android:fontFamily="sans-serif"
     android:maxLines="1"
     android:minWidth="76dp"
     android:textColor="@color/house_ink"

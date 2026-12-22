@@ -29,7 +29,8 @@
           android:layout_width="match_parent"
           android:layout_height="wrap_content"
           android:layout_marginBottom="@dimen/margin_half"
-          android:fontFamily="@font/lato_bold"
+          android:fontFamily="sans-serif"
+          android:textStyle="bold"
           android:text="@string/login_to_make_edits_visible"
           android:textAppearance="@style/MwmTextAppearance.Body2"
           android:textColor="?android:textColorPrimary" />
@@ -52,7 +53,7 @@
           android:layout_height="wrap_content"
           android:layout_marginStart="@dimen/margin_base"
           android:autoLink="web"
-          android:fontFamily="@font/lato"
+          android:fontFamily="sans-serif"
           android:text="@string/login_osm_presentation"
           android:textAppearance="@style/MwmTextAppearance.Body3"
           android:textColor="?android:textColorPrimary"

@@ -26,7 +26,7 @@ has no connection to any of them.
 What Atlas changes:
 
 - **The look.** One ink on white, in the app's own screens: white bars with a rule under
-  them, Lato from 16 sp, dialogs with a rim instead of a shadow, no ripples and no dimming.
+  them, the phone's own font from 16 sp, dialogs with a rim instead of a shadow, no ripples and no dimming.
 - **The motion.** A map on E Ink should land, not glide. Zooming and jumping to a place
   happen in one step, there is no coasting after a drag, and the map opens flat, without 3D
   buildings or a tilted view.

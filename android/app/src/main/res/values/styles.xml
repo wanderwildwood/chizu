@@ -67,7 +67,8 @@
     <item name="android:layout_height">wrap_content</item>
     <item name="android:background">?buttonBackground</item>
     <item name="android:stateListAnimator">@null</item>
-    <item name="android:fontFamily">@font/lato_bold</item>
+    <item name="android:fontFamily">sans-serif</item>
+    <item name="android:textStyle">bold</item>
     <item name="android:letterSpacing">0.04</item>
     <item name="backgroundTint">@null</item>
   </style>

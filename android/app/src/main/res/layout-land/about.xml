@@ -118,7 +118,7 @@
         android:layout_marginStart="@dimen/margin_base"
         android:layout_marginEnd="@dimen/margin_base"
         android:layout_marginBottom="@dimen/margin_half"
-        android:fontFamily="@font/lato"
+        android:fontFamily="sans-serif"
         android:text="@string/about_developed_by_enthusiasts"
         android:textAppearance="@style/MwmTextAppearance.Body2"
         android:textColor="?android:textColorPrimary"

@@ -58,7 +58,8 @@
           android:id="@+id/ascent"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:fontFamily="@font/lato_bold"
+          android:fontFamily="sans-serif"
+          android:textStyle="bold"
           android:textAppearance="@style/MwmTextAppearance.Body3"
           tools:text="10000 m" />
       </LinearLayout>
@@ -95,7 +96,8 @@
           android:id="@+id/descent"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:fontFamily="@font/lato_bold"
+          android:fontFamily="sans-serif"
+          android:textStyle="bold"
           android:textAppearance="@style/MwmTextAppearance.Body3"
           tools:text="10000 m" />
       </LinearLayout>
@@ -133,7 +135,8 @@
           android:id="@+id/max_altitude"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:fontFamily="@font/lato_bold"
+          android:fontFamily="sans-serif"
+          android:textStyle="bold"
           android:textAppearance="@style/MwmTextAppearance.Body3"
           tools:text="10000 m" />
       </LinearLayout>
@@ -171,7 +174,8 @@
           android:id="@+id/min_altitude"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:fontFamily="@font/lato_bold"
+          android:fontFamily="sans-serif"
+          android:textStyle="bold"
           android:textAppearance="@style/MwmTextAppearance.Body3"
           tools:text="10000 m" />
       </LinearLayout>

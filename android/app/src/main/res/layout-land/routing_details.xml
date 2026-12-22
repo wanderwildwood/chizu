@@ -16,9 +16,11 @@
   <com.google.android.material.textview.MaterialTextView
     android:id="@+id/altitude_difference"
     android:layout_width="wrap_content"
-    android:layout_height="@dimen/altitude_chart_time_distance_height"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/altitude_chart_time_distance_height"
     android:textAppearance="@style/MwmTextAppearance.Body3"
-    android:fontFamily="@font/lato_bold"
+    android:fontFamily="sans-serif"
+    android:textStyle="bold"
     android:textColor="?colorSecondary"
     android:visibility="gone"
     tools:text="43 m"
