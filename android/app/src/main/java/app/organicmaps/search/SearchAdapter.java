@@ -458,9 +458,18 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     if (mResults == null || mPlan == null)
       return false;
     for (SearchResult result : mResults)
-      if (result.type == SearchResult.TYPE_RESULT && SearchWords.answers(result.name, mPlan.name) && isThere(result))
+      if (result.type == SearchResult.TYPE_RESULT && SearchWords.answersNearly(result.name, mPlan.name) && isThere(result))
         return true;
     return false;
+  }
+
+  /** Whether the name and the kind of place have every word typed: a hospital, not a clinic, for "hospital". */
+  private boolean isExact(@NonNull SearchResult result)
+  {
+    if (mPlan == null || mPlan.name.isEmpty())
+      return true;
+    final String kind = result.description == null ? "" : result.description.localizedFeatureType;
+    return SearchWords.answers(result.name + " " + kind, mPlan.name);
   }
 
   private boolean isThere(@NonNull SearchResult result)
@@ -474,7 +483,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   /**
    * Atlas: puts the rows in order: people from the contacts, the online lookup, the best results, the streets and
    * towns that complete the words, the other results, and the way to the web. Bus stops named after a place come
-   * after the places, and with a street or town typed, what is there comes first.
+   * after the places, what has every word typed comes before the rest, and with a street or town typed, what is there
+   * comes first.
    */
   private void arrange()
   {
@@ -484,6 +494,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
 
     final List<Integer> offers = new ArrayList<>();
     final List<Integer> there = new ArrayList<>();
+    final List<Integer> less = new ArrayList<>();
     final List<Integer> elsewhere = new ArrayList<>();
     final List<Integer> stops = new ArrayList<>();
     final List<String> typed = SearchWords.words(mTyped);
@@ -499,8 +510,9 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
       else if (!wantsStops && result.description != null && mBusStop.equals(result.description.localizedFeatureType))
         stops.add(i);
       else
-        (isThere(result) ? there : elsewhere).add(i);
+        (!isThere(result) ? elsewhere : isExact(result) ? there : less).add(i);
     }
+    there.addAll(less);
     there.addAll(elsewhere);
     there.addAll(stops);
 

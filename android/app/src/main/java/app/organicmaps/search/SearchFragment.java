@@ -85,10 +85,12 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     });
   }
 
-  // Atlas: what the engine is asked for the typed words (see SearchWords), and whether that is the second try.
+  // Atlas: what the engine is asked for the typed words (see SearchWords), and which try that is.
   @Nullable
   private com.wanderwildwood.chizu.SearchWords.Plan mPlan;
-  private boolean mSecondTry;
+  private int mTry;
+  @Nullable
+  private com.wanderwildwood.chizu.SearchWords.Plan mFirstPlan;
   private boolean mTimed;
 
   /** The words for the engine; a tile of the directory asks for its kind of place as it is. */
@@ -633,16 +635,21 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     Utils.navigateToParent(requireActivity());
   }
 
-  /** Atlas: when nothing found fits, asks once more in other words, if there are any. */
+  /** Atlas: when nothing found fits, asks once more in other words, if there are any, and goes back when that fails. */
   private boolean tryAnotherWay()
   {
-    if (mSecondTry || isCategory() || mPlan == null || mPlan.other == null || !mToolbarController.hasQuery()
-        || mSearchAdapter.isAnswered())
+    if (mTry > 2 || isCategory() || mPlan == null || !mToolbarController.hasQuery() || mSearchAdapter.isAnswered())
+      return false;
+    final com.wanderwildwood.chizu.SearchWords.Plan next;
+    if (mTry == 2)
+      next = mFirstPlan;
+    else if (mPlan.other != null)
+      next = new com.wanderwildwood.chizu.SearchWords.Plan(
+          mPlan.other, com.wanderwildwood.chizu.SearchWords.words(mPlan.other), new ArrayList<>(), null);
+    else
       return false;
     android.util.Log.i("SearchTime", "again");
-    runSearch(new com.wanderwildwood.chizu.SearchWords.Plan(
-                  mPlan.other, com.wanderwildwood.chizu.SearchWords.words(mPlan.other), new ArrayList<>(), null),
-              true);
+    runSearch(next, mTry + 1);
     return true;
   }
 
@@ -679,13 +686,14 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     // results are no longer needed.
     final com.wanderwildwood.chizu.SearchWords.Plan plan =
         com.wanderwildwood.chizu.SearchWords.plan(getQuery(), java.util.Locale.getDefault().getLanguage());
-    runSearch(plan, false);
+    mFirstPlan = plan;
+    runSearch(plan, 1);
   }
 
-  private void runSearch(@NonNull com.wanderwildwood.chizu.SearchWords.Plan plan, boolean secondTry)
+  private void runSearch(@NonNull com.wanderwildwood.chizu.SearchWords.Plan plan, int nth)
   {
     mPlan = plan;
-    mSecondTry = secondTry;
+    mTry = nth;
     mTimed = false;
     SearchEngine.INSTANCE.cancel();
 

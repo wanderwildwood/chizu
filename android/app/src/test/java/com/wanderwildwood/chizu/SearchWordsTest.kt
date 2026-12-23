@@ -9,7 +9,7 @@ import java.io.File
 
 class SearchWordsTest {
     private val names = SearchWords.read(
-        sequenceOf("# a note", "millcafe\tmill cafe", "mbc\tmill bank of commerce", "mill cafe\t", "mill bank of commerce\t", "oak grill\t"),
+        sequenceOf("# a note", "millcafe\tmill cafe", "mbc\tmill bank of commerce", "mill cafe\t", "mill bank of commerce\t", "oak grill\t", "oaks\t"),
     )
 
     private fun plan(typed: String, language: String = "en") = SearchWords.plan(typed, language, names)
@@ -60,6 +60,29 @@ class SearchWordsTest {
         assertTrue(SearchWords.answers("Oak-Grill", listOf("oakgrill")))
         assertFalse(SearchWords.answers("Mill Lane", listOf("mill", "cafe")))
         assertFalse(SearchWords.answers(null, listOf("mill")))
+    }
+
+    @Test
+    fun oneWrongLetterIsStillTheName() {
+        assertTrue(SearchWords.answersNearly("Walgreens", listOf("wallgreens")))
+        assertTrue(SearchWords.answersNearly("Krispy Kreme", listOf("krispy", "creme")))
+        assertFalse(SearchWords.answersNearly("Cargill Lane", listOf("chargrill")))
+    }
+
+    @Test
+    fun aNameOfOneWordCountsOnlyBeforeAStreet() {
+        assertEquals("oaks ", plan("oaks capital blvd").query)
+        assertEquals("oaks cary", plan("oaks cary").query)
+        assertEquals("oaks", plan("oaks").query)
+    }
+
+    @Test
+    fun aCuisineAndAStateAreUnderstood() {
+        assertEquals("thai ", plan("Thai food").query)
+        val museum = plan("nc museum of art")
+        assertEquals("museum of art", museum.query)
+        assertTrue(SearchWords.answers("North Carolina Museum of Art", museum.name))
+        assertEquals("nc art", plan("nc art").query)
     }
 
     @Test

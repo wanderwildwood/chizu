@@ -32,9 +32,16 @@ object SearchWords {
     )
 
     /** The chains: how they are typed, and their names. */
-    class Names(val typed: Map<String, String>, val whole: Set<String>, val parts: Map<String, Int>)
+    class Names(
+        val typed: Map<String, String>,
+        /** Names of several words. */
+        val whole: Set<String>,
+        /** Names of one word; many are everyday words too, so they count only before a street. */
+        val single: Set<String>,
+        val parts: Map<String, Int>,
+    )
 
-    val NONE = Names(emptyMap(), emptySet(), emptyMap())
+    val NONE = Names(emptyMap(), emptySet(), emptySet(), emptyMap())
 
     private val SHORT = mapOf(
         "street" to "st", "avenue" to "ave", "road" to "rd", "drive" to "dr", "lane" to "ln", "court" to "ct",
@@ -54,6 +61,26 @@ object SearchWords {
         "ev charging" to "charging station", "vet" to "veterinary", "place to eat" to "restaurant",
     )
 
+    private val CUISINES = setOf(
+        "american", "asian", "caribbean", "chinese", "cuban", "ethiopian", "french", "german", "greek", "indian", "italian",
+        "japanese", "korean", "lebanese", "mediterranean", "mexican", "pakistani", "spanish", "thai", "turkish", "vegan",
+        "vegetarian", "vietnamese",
+    )
+    private val MEALS = setOf("food", "restaurant", "restaurants", "place", "places", "takeout")
+
+    // Not the ones that are words of their own, such as "in", "or", "me" and "la".
+    private val STATES = mapOf(
+        "az" to "arizona", "ca" to "california", "ct" to "connecticut", "fl" to "florida", "ga" to "georgia",
+        "ky" to "kentucky", "md" to "maryland", "mn" to "minnesota", "nc" to "north carolina", "nh" to "new hampshire",
+        "nj" to "new jersey", "nm" to "new mexico", "nv" to "nevada", "ny" to "new york", "sc" to "south carolina",
+        "sd" to "south dakota", "tn" to "tennessee", "tx" to "texas", "ut" to "utah", "vt" to "vermont",
+        "wa" to "washington", "wv" to "west virginia",
+    )
+    private val STREETS = setOf(
+        "street", "st", "avenue", "ave", "road", "rd", "drive", "dr", "lane", "ln", "boulevard", "blvd", "highway", "hwy",
+        "parkway", "pkwy",
+    )
+
     private val HERE = Regex("""\s+(near( m(e)?| h(e(re?)?)?| by)?|nearby|close by|around here)\s*$""", RegexOption.IGNORE_CASE)
     private val NEAREST = Regex("""^\s*(the )?(nearest|closest)\s+""", RegexOption.IGNORE_CASE)
 
@@ -70,19 +97,24 @@ object SearchWords {
     fun read(lines: Sequence<String>): Names {
         val typed = HashMap<String, String>()
         val whole = HashSet<String>()
+        val single = HashSet<String>()
         val parts = HashMap<String, Int>()
         for (line in lines) {
             if (line.startsWith("#") || '\t' !in line) continue
             val form = line.substringBefore('\t')
             val name = line.substringAfter('\t')
             if (name.isEmpty()) {
+                if (' ' !in form) {
+                    single += form
+                    continue
+                }
                 whole += form
                 for (part in form.split(' ')) parts.merge(part, 1, Int::plus)
             } else {
                 typed[form] = name
             }
         }
-        return Names(typed, whole, parts)
+        return Names(typed, whole, single, parts)
     }
 
     /** Reads the names of chains, once. Takes a moment: off the main thread. */
@@ -103,7 +135,11 @@ object SearchWords {
         val key = words.joinToString(" ")
         if (words.isEmpty()) return Plan(typed, emptyList(), emptyList(), null)
 
-        if (english) KINDS[key]?.let { return Plan("$it ", emptyList(), emptyList(), null) }
+        if (english) {
+            KINDS[key]?.let { return Plan("$it ", emptyList(), emptyList(), null) }
+            if (words.size == 2 && words[0] in CUISINES && words[1] in MEALS)
+                return Plan(words[0] + " ", emptyList(), emptyList(), asked)
+        }
         names.typed[key]?.let { return Plan("$it ", words(it), emptyList(), typed) }
         if (key in names.whole) return Plan(asked.trim() + " ", words, emptyList(), null)
 
@@ -112,8 +148,14 @@ object SearchWords {
             val near = words.drop(count)
             if (near.sumOf { it.length } < 3) continue
             val first = words.take(count).joinToString(" ")
-            val name = names.typed[first] ?: first.takeIf { it in names.whole } ?: continue
+            val name = names.typed[first] ?: first.takeIf { it in names.whole }
+                ?: first.takeIf { it in names.single && near.size > 1 && near.last() in STREETS } ?: continue
             return Plan("$name ", words(name), near, asked)
+        }
+        // "nc museum of art": the long name of a state in a search takes the engine many seconds, and the museum is found
+        // without it.
+        if (words.size > 2) STATES[words.first()]?.let { state ->
+            return Plan(asked.trimStart().substringAfter(' '), words(state) + words.drop(1), emptyList(), asked)
         }
         return Plan(asked, words, emptyList(), apart(words, names))
     }
@@ -136,6 +178,21 @@ object SearchWords {
         if (asked.isEmpty()) return own.isNotEmpty()
         return asked.withIndex().all { (at, word) -> own.any { it == word || (at == asked.lastIndex && it.startsWith(word)) } } ||
             own.joinToString("") == asked.joinToString("")
+    }
+
+    /** As [answers], or with one letter wrong, missing or too many in a word, which the engine lets pass. */
+    @JvmStatic
+    fun answersNearly(name: String?, asked: List<String>): Boolean {
+        val own = words(name)
+        return answers(name, asked) || asked.isNotEmpty() &&
+            asked.all { word -> own.any { it == word || (word.length > 3 && isOneOff(it, word)) } }
+    }
+
+    private fun isOneOff(a: String, b: String): Boolean {
+        val (short, long) = if (a.length <= b.length) a to b else b to a
+        if (long.length - short.length > 1) return false
+        val same = short.commonPrefixWith(long).length
+        return if (short.length == long.length) short.drop(same + 1) == long.drop(same + 1) else short.drop(same) == long.drop(same + 1)
     }
 
     /** Whether [address] is on the street or in the town of [near]. */

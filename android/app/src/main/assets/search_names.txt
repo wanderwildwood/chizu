@@ -11136,6 +11136,7 @@ zweiradcenterstadler	zweirad center stadler
 123 pare brise	
 1825 interiors	
 1a autoservice	
+1o1o	
 1st franklin financial	
 1st heritage credit	
 1st security bank	
@@ -11145,11 +11146,16 @@ zweiradcenterstadler	zweirad center stadler
 24 hour fitness sport	
 24 hour fitness super sport	
 241 pizza	
+2degrees	
 2nd street	
 3 brasseurs	
 3 brewers	
 3 store	
 365 bank	
+365discount	
+3butiken	
+3coins	
+3hreesixty	
 47 street	
 49th parallel coffee roasters	
 4fingers crispy chicken	
@@ -11157,8 +11163,11 @@ zweiradcenterstadler	zweirad center stadler
 5 to go	
 54th street grill and bar	
 585 gold	
+5asec	
 5m2 bkt	
+5post	
 60 seconds to napoli	
+6ixty8ight	
 7 24 mix	
 7 eleven	
 7 for all mankind	
@@ -11171,6 +11180,8 @@ zweiradcenterstadler	zweirad center stadler
 99 cents only stores	
 99 ranch market	
 99 speedmart	
+99rent	
+9round	
 a 1 bakery	
 a 1 self storage	
 a c moore	
@@ -11184,15 +11195,22 @@ a padaria portuguesa
 a s adventure	
 a1 prodajno mesto	
 a1 serbia	
+a101	
 a3 sport	
 aaa insurance	
 aam aadmi party	
+aamco	
 aargauische kantonalbank	
 aarhus kommune	
 aaron brothers	
+aarons	
+abanca	
 abarrotes lupita	
 abarrotes monterrey	
+abarth	
+abbank	
 abbotts frozen custard	
+abbys	
 abbys pizza	
 abc lavpris	
 abc schuh center	
@@ -11200,12 +11218,17 @@ abc supply
 abc warehouse	
 abeille assurances	
 abele optik	
+abendzeitung	
+abenson	
 abercrombie fitch	
 abercrombie kids	
+abitab	
 ablaza pawnshop	
 abn amro	
 abn amro meespierson	
+abokado	
 abound credit union	
+absa	
 absa bank ghana limited	
 abu dhabi commercial bank	
 abu dhabi islamic bank	
@@ -11213,68 +11236,134 @@ ac hotel
 academy sports outdoors	
 acai concept	
 accent jobs	
+accenture	
 access bank	
 access self storage	
 access storage	
+accessorize	
 ace cash express	
 ace hardware	
 ace tate	
+ackermans	
+acme	
 acqua sapone	
+actel	
+action	
 activ fitness	
 active green ross	
+activexpertise	
+activobank	
+acuitis	
+acura	
 acustica medica	
 ad delhaize	
 ad lib	
+adac	
 adac geschaftsstelle	
+adagio	
+adairs	
 adairs kids	
+adam	
 adam eve	
 addiko bank	
 addition elle	
+adecco	
+adeg	
+adel	
+adfc	
+adidas	
 adidas originals	
 adina apartment hotel	
 adina hotels	
+adler	
+adlo	
+admiral	
 admiral sports	
 admiral sportwetten	
+adnams	
+adopt	
 advance america	
 advance auto parts	
 advance financial	
+advantage	
 advocate health care	
 adyar ananda bhavan	
+aegean	
+aegis	
 aegis huile company limited	
+aeon	
 aeon big	
 aeon supercenter	
+aerie	
+aeropostale	
 aesio mutuelle	
+aesop	
 affin bank	
 affinity credit union	
 afgri equipment	
+aflac	
 african bank	
+afriquia	
+afters	
 afters original	
+afuri	
 ag warehouse	
+agafarma	
+agapet	
 agapet limited	
 agata meble	
+agatha	
 age uk	
+agel	
 agencia ice	
 agencja rozwoju aglomeracji wroc awskiej	
 agent provocateur	
 agentur fur arbeit	
 agenzia delle entrate	
+agibank	
+agip	
+agla	
 agnes b	
 agram banka	
+agribank	
 agricultural development bank of ghana	
+agrobank	
+agrola	
 agvania pizza	
+ahepa	
 ahepa hall	
 ahern rentals	
+ahlens	
 ahmed al maghribi	
+ahorramas	
+aibe	
+aida	
+aiden	
+aigle	
+aigner	
 aik banka	
 aiko xxxl	
+aili	
 aim recyclage	
 aim recycling	
 aimo park	
 air bank	
 air liquide	
+airgas	
+airtel	
+aixam	
 ajuntament castello mobilitat	
+akademibokhandeln	
 akateeminen kirjakauppa	
+akbank	
+akena	
 akfinans bank	
+akhona	
+akshaya	
+aktia	
+aktivoptik	
+akvarel	
+akvazoo	
 akzent hotels	
 al ahli bank of kuwait	
 al ansari exchange	
@@ -11283,41 +11372,69 @@ aladdin bail bonds
 aladdins eatery	
 aladin foods	
 alain afflelou	
+alamo	
 alamo drafthouse cinema	
+aland	
+alandsbanken	
+albabici	
+albert	
 albert heijn	
 albert heijn to go	
 albert heijn xl	
+albertsons	
 albertsons market	
 albertsons pharmacy	
+albi	
+alcampo	
 alcohol tabakoff	
+alcott	
+aldi	
 aldi nord	
 aldi sud	
+aldo	
 ale hop	
+alepa	
+alex	
 alex and ani	
 alex fitness	
 alexander mcqueen	
+alexbank	
+alexela	
 alfa express	
 alfa romeo	
+alfamart	
+alfamidi	
 alh hotels	
 ali babas	
 alia n tanjay	
+alice	
 alice delice	
 alice olivia	
+aliexpress	
+alila	
+alimerka	
 alinco oil	
 alinco oil company limited	
 alior bank	
+alko	
 all bar one	
 all day	
 all day convenience store	
 all day supermarket	
 allahabad bank	
+allbirds	
+alldrink	
 allegro hotels	
 allegro one box	
 allen edmonds	
 allen harris	
 allen solly	
+allhome	
+alliance	
 alliance bank	
 alliance tire company	
+allianz	
+allied	
 allied bank	
 allied bank limited	
 allied company limited	
@@ -11325,48 +11442,84 @@ allied petroleum
 allied pharmacies	
 allied pharmacy	
 allied universal	
+allpoint	
+allsafe	
 allsafe mini opslag	
+allsaints	
+allstate	
+allsups	
+alltours	
+alltown	
 alltown fresh	
+alltoys	
+alltricks	
 ally fashion	
 alma gyogyszertar	
 almora urban cooperative bank limited	
+alnatura	
 alnatura super natur markt	
+aloft	
 aloha island mart	
 aloha petroleum	
 aloha poke	
 aloha poke co	
+alon	
+alpet	
 alpha bank	
 alpha buchhandlung	
 alpha pharm	
+alphagraphics	
+alphazoo	
 alphega pharmacy	
+alpine	
 alpine pro	
 als beef	
 alser kz	
+alsford	
+alstom	
 alt nbas	
 alta bike share	
 alta convenience	
 altard state	
 alterna savings	
 alternatif bank	
+altex	
 altima dental	
+altinnova	
+altitude	
 altorfer cat	
+alua	
 alua hotels resorts	
 alves bandeira	
+alvo	
+alza	
+alzabox	
+amac	
 amart furniture	
 amathole funerals	
+amatos	
+amavia	
+amavita	
 amazing intimate essentials	
 amazing lash studio	
 amazing red	
+amazon	
 amazon books	
 amazon fresh	
 amazon go	
 amazon hub	
 amazon locker	
+ambala	
 ambala foods	
+ambank	
+amber	
 amber taverns	
+ambici	
+amcal	
 amdaway oil	
 amegy bank	
 amegy bank of texas	
+amen	
 america first credit union	
 america today	
 american automobile association	
@@ -11388,49 +11541,89 @@ american swiss
 american tire depot	
 american tourister	
 american vintage	
+americanas	
 americas best contacts eyeglasses	
 americas best value inn	
 americas car mart	
+americinn	
+amerigas	
 ameriprise financial	
 ameris bank	
+amerisleep	
+ameristop	
 ametller origen	
+amic	
+amici	
+amigo	
+amigos	
 aminso energy	
 amiri salon	
+amoco	
+amorino	
+amplifon	
+ampm	
+ampol	
+amscot	
 amser oil	
+amslod	
 amslod experience center	
 amt coffee	
+amvets	
 amvets post	
 amvets thrift store	
 amys ice creams	
 an energeticos	
 an rothar nua	
 anabel arto	
+anaconda	
 anadolu eczanesi	
+anadolubank	
+anantara	
+anatomie	
+ancap	
+andaz	
 andhra pradesh grameena vikas bank	
+andoks	
+andre	
 androscoggin bank	
 andys frozen custard	
+anganvady	
+anganwadi	
+ange	
 angelo caputos fresh markets	
 angels burger	
 angling direct	
+angstrem	
 angus and coote	
+anicura	
 anika schuh	
+animalis	
+animates	
 animates vetcare	
+animax	
 anjappar chettinad restaurant	
+anker	
 ann summers	
 ann taylor	
 anna bella	
 anna van toor	
 anne max	
 anri pharm	
+ansons	
 antea bestattungen	
 anthony vince nail spa	
 anthonys coal fired pizza	
+anthropologie	
+antic	
 antik smartway	
 antik telecom	
 antoine et lili	
 anton willem	
+antonelle	
+anwb	
 anwb winkel	
 anytime fitness	
+anytyme	
 aok baden wurttemberg	
 aok bayern	
 aok bremen bremerhaven	
@@ -11442,23 +11635,37 @@ aok plus
 aok rheinland hamburg	
 aok rheinland pfalz saarland	
 aok sachsen anhalt	
+aoki	
 ap oil	
 apache pizza	
+apart	
 apec schools	
+apetta	
+apex	
+apga	
+aplus	
 apm monaco	
 apollo diagnostics	
 apollo optik	
 apollo pharmacy	
 apollo tyres	
+apollostation	
+aposto	
 apotek 1	
 apotek hjartat	
 apotek k 24	
+apoteket	
+apoteksgruppen	
+apotheka	
+appartcity	
 appel medical	
 appenzeller kantonalbank	
 appkomat inpost	
 apple bank	
 apple store	
+applebees	
 applebees neighborhood grill bar	
+applegreen	
 applegreen electric	
 appliance repair by asurion	
 applus bilsyn	
@@ -11466,56 +11673,99 @@ apteka rodzinna
 apteka ru	
 apteka s oneczna	
 aqua tots swim schools	
+aquamatic	
+aqvagold	
 ar workshop	
 arab african international bank	
+arabiata	
+arabica	
+arag	
+aral	
 aral pulse	
 aral superwash	
 arambagh foodmart	
+aramis	
+araz	
 arbeiter samariter bund	
+arbeiterwohlfahrt	
 arbeitsmarktservice osterreich	
 arboria bike	
+arbys	
 arc club	
 arc thrift store	
 arc thrift stores	
+arcaffe	
+arcaplanet	
+arcelik	
+arche	
+archies	
+archive	
+arco	
+arcteryx	
 arctic circle	
 ard discount	
+ardene	
 area blu	
 arei outdoor gear	
 arepa co	
+arezzo	
+argenta	
+argos	
+arhaus	
+arhelan	
+aristocrazy	
+aritzia	
 ark bokhandel	
 arken zoo	
+arko	
 arlt computer	
+armaguard	
 armand thiery	
 armani exchange	
 armazem paraiba	
+armbruster	
 armor lux	
+armtek	
+arnika	
 arnold clark	
 arnold clark car van rental	
 aroma espresso bar	
 aroma joes	
 aroma kava	
+aroogas	
 art 93	
+arthur	
 arthur murray dance center	
 arthus bertrand	
+artotel	
+aruma	
 arvest bank	
 arya home	
 as colour	
 asahi soft drinks	
 asb bank	
+asbank	
 ascend hotel collection	
+asda	
 asda cafe	
 asda express	
 asda living	
 asda on the move	
 asda opticians	
+asepeyo	
 ashley homestore	
 asia books	
 asia united bank	
+asiahung	
 asian paints	
+asics	
 ask italian	
 askari bank	
+asko	
 asko nabytek	
+askona	
 asn bank	
+asoba	
 asociatia green revolution	
 aspen dental	
 assai atacadista	
@@ -11523,34 +11773,54 @@ assam gramin vikash bank
 associacao atletica banco do brasil	
 associated bank	
 assu 2000	
+assupol	
+assuredpartners	
 aster pharmacy	
 aston martin	
+astro	
 astron energy	
 asurion tech repair solutions	
 at home	
+atacadao	
+atasay	
 atasun optik	
 atb bergamo	
 atb financial	
+atem	
+athleta	
 athletico physical therapy	
+athletics	
 ati physical therapy	
 atlantic union bank	
+atmosphere	
+atol	
+atom	
 ats euromaster	
+attendant	
 attic salt	
 attijariwafa bank	
 atura hotels	
+atwoods	
 au bon pain	
 au bureau	
 au pain de mon grand pere	
 au small finance bank	
 au vieux campeur	
+aubade	
+aubert	
 aubuchon hardware	
+auchan	
 auchan drive	
 auchan supermarche	
 auchan supermercado	
 auckland kindergarten association	
 audemars piguet	
+audi	
+audika	
+audilab	
 audition conseil	
 audition sante	
+augustin	
 auntie annes	
 aurelios pizza	
 auro domus	
@@ -11564,24 +11834,65 @@ auto depot
 auto plus	
 auto securite	
 auto value	
+autobarn	
+autofit	
 autograph collection	
+autogrill	
+autohopper	
+autolpgas	
+automat	
 automat skup	
 automatic centre	
+automester	
+autonation	
+autopartner	
+autoprimo	
+autosur	
+autotaalglas	
+autotrans	
 autour de bebe	
+autovision	
+autozone	
+auvasa	
 avani hotels resorts	
+avanti	
+avatacar	
+avatim	
+avec	
+aveda	
 aveda institute	
+avelo	
+avenue	
 averitt express	
+aveve	
+avia	
 avia xpress	
 avicenna pharmacy	
 avid hotel	
+avin	
+avis	
+aviva	
+avon	
 avondale food stores	
+avril	
 aw lab	
 awanui labs	
+away	
+awfis	
 awg modecenter	
+awiteks	
+axion	
 axis bank	
 ay yildiz	
+ayenda	
+aygaz	
 ayk sonnenstudio	
+aytemiz	
 ayuntamiento de getafe	
+azercell	
+azimut	
+azko	
+azpetrol	
 azzip pizza	
 b b hotel	
 b b hotels	
@@ -11593,14 +11904,19 @@ b m express
 b m home store	
 b m home store with garden centre	
 b petrol	
+b8ta	
 ba ecobici	
 babies r us	
+babilou	
 baby bunting	
 baby city	
 baby walz	
+babygap	
+babyone	
 bac credomatic	
 bach hoa xanh	
 bach to rock	
+bachmeier	
 bacio di latte	
 back factory	
 back yard burgers	
@@ -11617,35 +11933,60 @@ backhaus hackner
 backhaus hennig	
 backhaus nahrstedt	
 backstube wunsche	
+backwerk	
+badcock	
 badcock home furniture more	
+bademilj	
 badr banque	
+badrhino	
 bafang dumpling	
 bafra kebab	
 bagel corner	
 bagels beans	
 bageterie boulevard	
 baggins coffee	
+bagietka	
 bagshaws residential	
+baguette	
 baguette baguette	
 bahama breeze	
 bahart jegykiado automata	
 bahcesehir koleji	
+bahlsen	
 bahlsen outlet	
 bahn bkk	
+bahnhofsmission	
+bahnhofsozialdienst	
 bailey nelson	
 bairstow eves	
 baja fresh	
+bajaj	
 bakers baristas	
 bakers cottage	
 bakers delight	
 bakker bart	
 bakker van maanen	
+bakmaz	
 bakmi gm	
+balenciaga	
+baleno	
 balfes bikes	
+balfours	
+balikobox	
 balikovo box	
+baliwag	
+balladins	
+ballenoil	
+bally	
+baloise	
 baltic petroleum	
+balticbike	
+bama	
 bambi yatak	
+bambu	
+bambule	
 banahaw heals spa	
+banamex	
 banana moon	
 banana republic	
 banana tree	
@@ -11663,6 +12004,8 @@ banca popolare di sondrio
 banca popolare pugliese	
 banca sella	
 banca transilvania	
+bancaribe	
+bancastato	
 banco agrario	
 banco av villas	
 banco azteca	
@@ -11729,9 +12072,17 @@ banco santander
 banco sol	
 banco union	
 banco w	
+banco24horas	
+bancolombia	
+bancomeeva	
 bancontact cash	
 bandeira branca	
 bandhan bank	
+bandi	
+banesco	
+banese	
+banestes	
+banette	
 banfield pet hospital	
 bang olufsen	
 bangkok bank	
@@ -11780,12 +12131,19 @@ bank rakyat
 bank rbk	
 bank simpanan nasional	
 bank syariah indonesia	
+bank99	
 banka kombetare tregtare	
 banka kovanica	
 bankers life	
+bankfinancial	
 banking hub	
+bankinter	
+bankwest	
 bannatyne health club	
 banner bank	
+banorte	
+banpais	
+banpara	
 banque atlantique	
 banque cantonale de fribourg	
 banque cantonale de geneve	
@@ -11805,8 +12163,13 @@ banque palatine
 banque populaire	
 banque populaire grand ouest	
 banque scotia	
+banquet	
+banregio	
+banrisul	
+banrural	
 banter by piercing pagoda	
 banyan tree	
+bapco	
 bar b q plaza	
 bar block	
 bar harbor bank trust	
@@ -11815,44 +12178,80 @@ bar one racing
 barbarossa backerei	
 barbeque nation	
 barbeques galore	
+barberitos	
 barbershop by timpson	
+barbour	
+barburrito	
 barcelo hotels resorts	
+barclays	
+bareminerals	
 baren treff	
+barenland	
 barfoot thompson	
 bargain books	
 bargain booze	
 bargain booze select convenience	
 bargain buys	
 bargain chemist	
+barista	
+baristi	
 barko loans	
+barmenia	
+barmer	
 barnard marcus	
+barnardos	
+barnes	
 barnes noble	
 barnes noble college	
 barneys new york	
+barre3	
 barrhead travel	
+barrio	
+barrique	
 barros pizza	
+barrys	
+bartaco	
 bartell drugs	
 basellandschaftliche kantonalbank	
+bashas	
 basic fit	
 basil box	
 basilic co	
+basilico	
 baskin robbins	
 basler kantonalbank	
 bass pro shops	
 bassett furniture	
 bastard burgers	
+bastide	
 bastide le confort medical	
 bastion hotel	
+bata	
 bath body works	
 bath depot	
+batopin	
 batteries plus bulbs	
 battery world	
+bauhaus	
+bauking	
+baumax	
 baume mercier	
+bauspezi	
 bawag psk	
 bay wheels	
 bayad center	
+baybike	
+baydoner	
 bayerisches rotes kreuz	
+bayleys	
+baymont	
+baynes	
+baywa	
+bazaar	
 bb q chicken	
+bbbank	
+bbmp	
+bbva	
 bbva argentina	
 bbva mexico	
 bbva peru	
@@ -11861,53 +12260,97 @@ bc cannabis store
 bc liquor store	
 bcc roma	
 bcd tofu house	
+bcee	
+bcycle	
 bdm banca	
 bdo canada	
 bdo network bank	
 bds mongolian grill	
 be at one	
+beacon	
 beacon lighting	
+beales	
+bealls	
+beams	
 bear paddle swim school	
+beares	
 bears friends	
+beat81	
 beaumont tiles	
 beauty success	
 beauty supply outlet	
 beauty zone	
+beautyhairshop	
+beaverbrooks	
 bebe 9	
+bebeco	
 becker buttner held	
 becker floge	
+beckers	
 becks coffee shop	
+becu	
 bed bath beyond	
 bed bath n table	
+bedmart	
 beds r us	
+bedshed	
+bedsrus	
 beechworth bakery	
 beef obradys	
+beefeater	
+beeline	
+beep	
 beer market	
 beets roots	
+befed	
+befree	
 beggars pizza	
 beijer byggmaterial	
 beijing bites	
+beko	
 bel air	
 bel bo	
 belfast bikes	
 belfast city council	
+belfius	
 belhaven pubs	
+believ	
+belk	
+bell	
 bella italia	
+bellaflora	
 belle property	
 belle tire	
+bellona	
+belloo	
+bellstores	
+belmond	
+belros	
+beltone	
+belushis	
 belvaros lipotvaros parkolas	
+belvoir	
+belwest	
+bembos	
 ben bridge	
 ben jerrys	
 ben sherman	
 benab oil	
 benab oil company limited	
+benavides	
+bench	
 bench body	
 bench fix	
+benchmarx	
 bendigo bank	
+bene	
 benedettis pizza	
+benefit	
 benefit brow bar	
 benevolent and protective order of elks	
+bengkel	
 bengongs tea	
+benihana	
 benjamin moore	
 bennetts petroleum	
 benny co	
@@ -11915,20 +12358,36 @@ benoit audition
 bens cookies	
 benson auto parts	
 bensons for beds	
+bentley	
+bento	
 bento bowl	
 bento sushi	
+benu	
 benz wein und getrankemarkt	
+benzina	
 beo lab	
+beobank	
+beone	
+bepon	
 bereke bank	
+berel	
 bergen bysykkel	
+berkman	
 berkots super foods	
 berkshire bank	
 berkshire hathaway homeservices	
 berlin doner kebap	
 berliner volksbank	
+berlitz	
 berner kantonalbank	
+bershka	
+bertrand	
+bertuccis	
+beryl	
+besas	
 besikta bilprovning	
 besson chaussures	
+best	
 best brains	
 best buy	
 best buy express	
@@ -11941,14 +12400,30 @@ best one
 best western	
 best western plus	
 best western premier	
+bestdrive	
 beststart educare	
+bestway	
+beta	
+betboom	
+betcity	
 beter bed	
 beter horen	
+betfred	
+bethel	
+better	
 better buzz coffee	
+betts	
+betty	
 betty barclay	
 bettys burgers	
+bevco	
+bever	
 bevilles jewellers	
+bevmo	
+bexley	
+beyfin	
 beyond hello	
+beyosa	
 bf petroleum	
 bg petroleum	
 bgl bnp paribas	
@@ -11958,14 +12433,37 @@ bhartiya janta party
 bhat bhateni super market	
 bhf pawnshop jewelry store	
 bhima jewellers	
+bhpetrol	
 bi mart	
+biba	
+bibliocabina	
+bibliocabine	
+bicas	
 bici cuenca	
 bici las condes	
+bicialtea	
+bicicas	
+bicici	
+bicicletar	
+bicicoruna	
+bicikelj	
+bicilog	
+bicimad	
+bicimia	
+bicincitta	
+bicing	
+biciquito	
+bicirio	
+bicloo	
 bico de xeado	
+bicy	
 bicycle transit systems	
+bidv	
 bidvest bank	
 bieb bieb	
 bieb bieb aalst	
+biedronka	
+biesiadowo	
 big 4 holiday parks	
 big 5 sporting goods	
 big apple	
@@ -11993,7 +12491,9 @@ big save furniture
 big star	
 big yellow self storage	
 big4 holiday parks	
+bigbelly	
 biggby coffee	
+bigmat	
 bijou brigitte	
 bik bok	
 bike belem	
@@ -12009,38 +12509,91 @@ bike share pittsburgh
 bike share toronto	
 bike totaal	
 bike vitoria	
+bikebox	
+bikekia	
+bikemi	
+bikenhv	
+bikenow	
+biker	
+bikerio	
+bikesantiago	
+biketower	
+biketown	
+bikeu	
+biki	
 bikini village	
+bilbaobizi	
+bild	
 bilfen okullar	
+bilgro	
+bilka	
 bill miller bar b q	
+billa	
 billa marktkuche	
 billa now	
 billa plus	
 billa stop shop	
 billa unterwegs	
+billabong	
+billion	
+bills	
 billy tacos	
+biltema	
+bilxtra	
 bimba y lola	
 bin inn	
 binder optik	
 bing lee	
+bingo	
 binnys beverage depot	
 bio c bon	
 bio company	
 bio mundo	
 bio planet	
 bio val	
+bioaxiome	
+biobag	
+bioclinic	
+biocoop	
+biofutur	
+biogroup	
 biolab avenir	
+biolaris	
+bioliance	
+biomax	
+biomonde	
+bionext	
+biopath	
 biopath unilabs	
+bioped	
+biorylis	
+biosites	
+biotechusa	
+bipa	
+birds	
+birkenstock	
+biscuitville	
 bisquets obregon	
 bistro regent	
 bit mobility	
 bitcoin depot	
+bite	
+bits	
+bitstop	
 bivouac outdoor	
+bixi	
+bizi	
 bizim eczanesi	
+biziprest	
+bizkaibizi	
+bizzarro	
+bizzbee	
 bjs gas	
 bjs wholesale club	
 bkk jegy es berletkiado automata	
 bkk vbu	
 bks bank	
+black	
 black angus	
 black bar burger	
 black bear diner	
@@ -12048,21 +12601,36 @@ black canyon
 black red white	
 black rock coffee	
 black sheep coffee	
+blackberrys	
 blackjack pizza	
+blackout	
+blacks	
+blackstore	
 blains farm fleet	
 blakes lotaburger	
 blank street coffee	
 blanko oil	
 blast fitness	
 blaze pizza	
+blazek	
 blenz coffee	
 bleu libellule	
+blikle	
+blimpie	
 blinds to go	
+blink	
 blink fitness	
+blisk	
+bliska	
 block advisors	
 block house	
+blockbuster	
+blokker	
+blomsterlandet	
 bloom hotel	
+bloomingdales	
 blooms the chemist	
+bloomsyard	
 blue beacon	
 blue bike	
 blue bottle coffee	
@@ -12083,12 +12651,21 @@ blue rhino
 blue star donuts	
 blue tit	
 blue tomato	
+bluebikes	
+bluefit	
+bluemercury	
+bluenotes	
+bluepearl	
+bluespirit	
 bluff meat supply	
 blume 2000	
 blumen b b	
 blumen risse	
+bmart	
+bmci	
 bmn bouwmaterialen	
 bmv connect	
+bnda	
 bnp paribas	
 bnp paribas bank polska	
 bnp paribas el djazair	
@@ -12098,71 +12675,136 @@ bo rent
 board brew	
 boarders by cobblestone	
 boars head	
+boathouse	
 bob berts	
 bob evans	
 bob jane t marts	
 boba guys	
+bobablastic	
 bobbi brown	
+boboli	
+bobs	
 bobs discount furniture	
 bobs stores	
+bocage	
+boconcept	
 bodega aurrera	
 bodega aurrera express	
+bodimed	
 body attack	
 body details	
 body glove	
 body minute	
+bodycare	
+bodystreet	
+bodytech	
+bodzio	
+boekentil	
+boekenvoordeel	
+boels	
+boesner	
+boft	
 bog ide	
 boggi milano	
+bogner	
+bohus	
 boite a lire	
+bojangles	
+bolia	
 bolo da madre	
 bombay cutting chai	
+bomgaars	
 bon app	
+bonafide	
 bonanza steakhouse	
+bonarea	
 bonchon chicken	
+bonds	
 bone daddies	
 bonefish grill	
+boni	
 boni soir	
+bonita	
 bonita men	
+bonito	
+bonjour	
+bonmarche	
 bonne gueule	
+bonobo	
+bonobos	
+bonpreu	
+bonus	
+bonworth	
+boojum	
+bookcrossing	
 booker wholesale	
 books a million	
+booktrading	
 boons markt	
 boost juice	
 boost mobile	
 booster juice	
 boot barn	
+booths	
+bootlegger	
 bootlegger coffee company	
+boots	
 boots opticians	
+borek	
+bork	
 bos coffee	
+bosch	
 bosch car service	
 bosch ebike systems	
+bosco	
+boscovs	
+bose	
+boseh	
+boss	
+bossa	
+bossini	
 boston consulting group	
 boston market	
 boston pizza	
 boston tea party	
+botanic	
 boticas y salud	
 botika ng barangay	
 bottega veneta	
 bottega verde	
+botticelli	
+bottledrop	
 bottledrop express	
 bottledrop plus	
 bottledrop redemption center	
+bottlemart	
+bouclair	
 bouclair home	
 bouclair maison	
+boulanger	
 boulangerie ange	
 boulangerie feuillette	
 boulangerie louise	
 boulder b cycle	
 bounce inc	
+bounceinc	
 bourbon st grill	
+bouticycle	
 boutique grandes lignes	
 boutique orange monney	
 boux avenue	
 bouygues telecom	
+bowlero	
 box now	
+boxberry	
+boxer	
 boxer build	
 boxer liquors	
+boxlunch	
 boyd cat	
+boyes	
+boylesports	
+boyner	
 boys girls club	
 bp 2go	
 bp connect	
@@ -12170,99 +12812,182 @@ bp express
 bp pulse	
 bp shop	
 bper banca	
+bpost	
 br mania	
+bradesco	
 bradfords building supplies	
+bradleys	
+bradlows	
 braganza tea	
+brain	
+brainwash	
+brainwave	
 brakes plus	
 bram ladage	
 brandon hire station	
 brandy melville	
+brantano	
 bras n things	
+braums	
 braun mobel center	
+brava	
+bravo	
+brax	
 bread ahead	
+breadlife	
+breadtalk	
+breadtop	
 break wash	
+breal	
+bred	
 breeze bike share	
+breitling	
+breno	
 brescia mobilita	
+breuninger	
+brewdog	
+brewers	
 brewers fayre	
 brewhouse kitchen	
+brewingz	
+brezan	
+brezelkonig	
+brice	
 bricks minifigs	
+brico	
 brico cash	
 brico depot	
 brico io	
 brico ok	
+bricocenter	
+bricofer	
+bricoma	
+bricoman	
+bricomarche	
+bricopro	
+bricorama	
+bridgehead	
+bridgestone	
+bridgfords	
 briggs equipment	
 bright horizons	
 bright now dental	
 bright store	
+brighthouse	
 brighton collectibles	
 brik oven	
 brillen de	
 brillen rottler	
+brillux	
+brio	
 brioche doree	
+briscoes	
+bristol	
 brit hotel	
 britannia hotels	
 british heart foundation	
 british heart foundation home store	
 british legion	
 british red cross	
+brloh	
+brnenka	
 broadview federal credit union	
+brocard	
 brod salt	
+brokerlink	
+brom	
 brompton bike hire	
 bronsons burgers	
 brooks brothers	
+brooksfield	
 brookshire brothers	
 brookshire brothers pharmacy	
+brookshires	
 brookshires pharmacy	
+brookstone	
+brothaus	
+brothers	
 brow art 23	
 brow studio 7	
 brown bear car wash	
 brown merry	
+browns	
 browns chicken	
 brueggers bagels	
+brugsen	
 bruin bike share	
 brumbys bakeries	
+bruna	
 brunello cucinelli	
+brunet	
 bruno banani	
 brusters ice cream	
 brut butcher	
 bsb fashion	
 bss group	
+btnbikeshare	
+btpn	
 bubba gump shrimp company	
 bubbakoos burritos	
 bubbas 33	
 bubble waffle cafe	
+bubbles	
 bublr bikes	
 buc ees	
 buca di beppo	
+buccellati	
+buchbinder	
 bucher pustet	
+bucherhauschen	
 buchhandlung walther konig	
 buck mason	
 bucking bull	
+buckle	
+buco	
 budapest ii kerulet parkolas	
 budapest xiii kerulet parkolas	
 budavar parkolas	
+budbee	
 buddys pizza	
+budgens	
+budget	
 budget brake muffler auto centres	
 budget host inn	
 budget truck rental	
+budmil	
+budni	
 buenas migas	
 buffalo exchange	
 buffalo grill	
 buffalo wild wings	
 buffalo wings rings	
+buffetti	
+bufkes	
+bugatti	
+buick	
 build a bear workshop	
 build it	
+buildbase	
+builders	
 builders express	
 builders firstsource	
 builders superstore	
 builders trade depot	
 builders warehouse	
+bulgari	
 bulk barn	
+bulthaup	
 bumper to bumper auto parts	
+bumpers	
+bund	
 bundnis 90 die grunen	
 bunnings warehouse	
+bunnpris	
 buns from home	
+buona	
+bupa	
 bupa dental care	
+burberry	
 bureau en gros	
 bureau vallee	
 burger king	
@@ -12270,30 +12995,58 @@ burger lobster
 burger machine	
 burger street	
 burger urge	
+burgeranch	
+burgerfi	
+burgerfuel	
+burgerheart	
+burgerim	
+burgerme	
+burgermeister	
 burgers bar	
+burgerville	
 burgus burger bar	
+burlington	
 burn boot camp	
 burns the bread	
+burnsco	
 burrito boyz	
 burrito company	
 bursa halk ekmek	
 burson auto parts	
+burton	
+busaba	
+busch	
 busey bank	
+bushman	
 bushs chicken	
 busy bees	
+butchies	
 butera market	
 butler cat	
+butlers	
+buxton	
 buy buy baby	
 buzz bingo	
 buzz gym	
+bvlgari	
 bw bank	
 bw premier collection	
 bw signature collection	
+bwegt	
+bwoc	
 bwt aqua	
+bycyklen	
 bydgoski rower aglomeracyjny	
+byggern	
+byggmakker	
+byggmax	
+byggtorget	
 byline bank	
+byrider	
 byrne dairy	
 byrne dairy deli	
+byron	
+bytom	
 bytovy textil skodak	
 c a l ranch	
 c nar eczanesi	
@@ -12305,12 +13058,18 @@ c ur de ble
 c velo	
 c2 education	
 cabane a livres	
+cabelas	
 cabinet bedin	
 cabinets to go	
 cacau show	
 cache cache	
+cactus	
 cactus club cafe	
+caddys	
+cadeca	
 cadence bank	
+cadera	
+cadillac	
 cafe amazon	
 cafe bar celona	
 cafe cappuccino	
@@ -12335,6 +13094,10 @@ cafe zupas
 caffe nero	
 caffe pascucci	
 caffe spettacolo	
+caffebene	
+caffeine	
+cafpi	
+cainiao	
 caisse depargne	
 caixa altea	
 caixa callosa	
@@ -12342,14 +13105,20 @@ caixa economica federal
 caixa geral de depositos	
 caixa ontinyent	
 caixa popular	
+caixabank	
 caja arequipa	
 caja rural	
 caja rural de aragon	
 caja rural de jaen	
+cajamar	
+cajasur	
 cake box	
+calbank	
 calbank plc	
+cale	
 cali press	
 caliber collision	
+calida	
 california burrito	
 california check cashing stores	
 california closets	
@@ -12364,17 +13133,30 @@ california welcome center
 call a bike	
 call a pizza	
 call it spring	
+calliope	
+caltex	
 calvin klein	
+calypso	
+calzedonia	
+camaieu	
 cambria hotel	
 camden national bank	
 came parkare	
 camel active	
+camelia	
+camicado	
+camicissima	
 camille albane	
 camisaria colombo	
+camomilla	
 camp david	
+campaillette	
+campanile	
+camper	
 camping world	
 campus suite	
 can eczanesi	
+canac	
 canada computers	
 canada goose	
 canada post	
@@ -12383,49 +13165,93 @@ canadian red cross
 canadian tire	
 canadian tire auto centre	
 canadian western bank	
+canali	
 canandaigua national bank trust	
 canara bank	
 cancer research uk	
 candlewood suites	
 candy tyme	
+cannabist	
+canopy	
 cap markt	
 cape union mart	
+capi	
 capi electronics	
 capital bikeshare	
 capital electric	
 capital one	
 capital ria	
 capital small finance bank	
+capitalbank	
 capitec bank	
+capmetro	
 capmetro bikeshare	
+cappuccino	
+caprabo	
+caprinos	
 caprinos pizza	
+capriottis	
 captain ds	
+caravan	
 carbon health	
 card centre	
 card factory	
+cardenas	
 cards direct	
+cardtronics	
+cardzone	
+carenex	
 cargills food city	
+carglass	
+cargo	
+cargus	
 cargus ship go	
+carhartt	
 carhartt work in progress	
 caribbean cinemas	
 caribou coffee	
+caritas	
+carlance	
+carlin	
+carlings	
 carls jr	
 carlton cards	
+carluccios	
+carmax	
+caroll	
+carpeople	
 carpet court	
 carpet one floor home	
+carpetright	
 carphone warehouse	
+carpisa	
+carprice	
+carquest	
 carrabbas italian grill	
 carre blanc	
+carrefour	
 carrefour city	
 carrefour contact	
 carrefour express	
 carrefour market	
 carrefour montagne	
+carrefoursa	
+carroll	
 carroll motor fuels	
+carry	
 carry out	
+carshop	
+carstar	
+carters	
 carters oshkosh	
+cartier	
 cartridge world	
+carturesti	
+carulla	
+carvel	
+carvelo2go	
 caryl baker visage	
+casa	
 casa de bolos	
 casa del libro	
 casa do construtor	
@@ -12433,6 +13259,10 @@ casa do pao de queijo
 casa pariurilor	
 casas bahia	
 cascadia mobility	
+casden	
+caser	
+casetify	
+caseys	
 caseys general store	
 cash 4 you	
 cash america international	
@@ -12445,32 +13275,73 @@ cash generator
 cash money	
 cash oil	
 cash store	
+cashbuild	
 cashco financial	
+cashmax	
+cashterminal	
+cashzone	
+casino	
 casino shop	
+casper	
 cassanos pizza king	
+castano	
+castle	
 castle dental	
 castle rock	
+castorama	
+castro	
 cat scale	
+catalonia	
 catalonia hotels resorts	
+catena	
 cathay bank	
 cathay century insurance	
+catherines	
+catimini	
+cato	
 cats protection	
+cava	
+cavavin	
+cazoo	
 cb estrada pawnshop	
 cba bolero	
 cba klasiko	
 cba kome	
+cbao	
+cbre	
 cc hub	
+ccaa	
 cd one price cleaners	
 cdphp cycle	
 cebuana lhuillier	
 cec bank	
+cecil	
 cedibio unilabs	
+cedok	
 cef rm 36 6	
 cefa early learning	
+cefco	
+ceiba	
+celcom	
 celebrity fitness	
+celeiro	
+celine	
+celio	
 cell phone repair	
+cellairis	
+cellarbrations	
+cellaxs	
+cellys	
 cen cinai	
+cenex	
+centauro	
 centennial bank	
+centershop	
+centerstone	
+centex	
+centra	
+centrakor	
+central	
 central bank	
 central bank of india	
 central brent	
@@ -12482,6 +13353,7 @@ centre commercial e leclerc
 centre communal daction sociale	
 centre dauto canadian tire	
 centre des finances publiques	
+centrelink	
 centro hotel	
 centro hotels	
 centro in bici	
@@ -12489,29 +13361,51 @@ centrum fuel
 centrum zdrowia	
 century 21	
 century theatres	
+centurylink	
 ceqa foods beverages	
+cerballiance	
 cerise et potiron	
 cermak fresh market	
+certified	
+cervera	
+cesce	
 ceska podnikatelska pojistovna	
 ceska sporitelna	
 cesky cerveny kriz	
+ceypetco	
+cfdt	
 cfe cgc	
+cftc	
+cged	
 cgr cinemas	
 ch l3t	
 cha payom	
 chaabi bank	
+chaayos	
+chagee	
 chai point	
+chaiiwala	
+challenge	
 chamas tacos	
+champion	
 champion oil company limited	
 champs chicken	
 champs sports	
+chanel	
+change	
 change group	
 change lingerie	
 change please	
 channel islands co operative society	
 chao doi	
+chapters	
+chaqwa	
 char gy	
+charge365	
+chargepoint	
 charging the regions	
+chargy	
+chariots	
 charles clinkard	
 charles schwab	
 charles vogele	
@@ -12520,25 +13414,52 @@ charlotte russe
 charlotte tilbury	
 charm diamond centres	
 charmed aroma	
+charrua	
+charter	
+charuel	
+chase	
 chata polska	
 chateau dax	
+chateraise	
+chatime	
+chatr	
+chatramue	
+chatters	
+chaumet	
+chaussea	
+chaussexpo	
 chausson materiaux	
 check into cash	
 check n go	
+checkers	
 checkers hyper	
+checksmart	
+cheddars	
+chedraui	
 cheeburger cheeburger	
+cheers	
 cheesecake corner	
 cheezzy pizza	
 chef brewer	
+chefette	
+chefstore	
 chemeketa cooperative regional library service	
 chemist king discount pharmacy	
 chemist warehouse	
 chemmanur international jewellers	
+chery	
 chesterbrook academy	
+chesters	
+chestertons	
 chevaliers de colomb	
+chevignon	
+chevrolet	
+chevron	
+chevys	
 chevys fresh mex	
 chez ashton	
 chez lancien	
+chicco	
 chicha san chen	
 chick fil a	
 chicken cottage	
@@ -12550,36 +13471,74 @@ chicken shop
 chicken star	
 chicken street	
 chicken treat	
+chicor	
+chicoree	
+chicos	
 chicos off the rack	
 chigo x flip	
+chilango	
 childcare network	
 childrens hospice south west	
 childrens learning adventure	
+childtime	
+chilis	
 chilli beans	
+chimcking	
+chime	
 china bank savings	
 china construction bank	
 china in box	
 china unionpay	
 china wok	
+chinabank	
+chinita	
+chipo	
+chipotle	
 chiquinho sorvetes	
+chiquito	
 chisholm hunter	
+chloe	
 chocolate company	
 chocolates brasil cacau	
+chocozap	
 choices flooring	
 chooks to go	
+chopchop	
+chopo	
+choppies	
+chopsticks	
+chopstix	
+chopt	
+chorten	
+chowking	
+christ	
 christian brothers automotive	
 christian louboutin	
 christian science reading room	
 christine laure	
 christmas tree shops	
 christopher banks	
+chromek	
+chrysler	
 chuck e cheese	
 chucks roadhouse	
+chungchun	
 chungchun rice dog	
 churchs chicken	
+chuys	
 cib bank	
+cibalab	
+cibc	
 cibo espresso	
+cicar	
+cicis	
+ciclopi	
+ciela	
+cigkoftem	
+cignall	
+cigo	
 cigo energy	
+cigusto	
 cih bank	
 cimb bank	
 cimb niaga	
@@ -12589,17 +13548,37 @@ cine center
 cinema city	
 cinema nos	
 cinema xxi	
+cinemark	
 cinemas nos	
+cinemax	
+cinemaximum	
+cinemaxx	
+cinemex	
+cineplanet	
+cineplex	
+cineplexx	
+cinepolis	
+cinesa	
+cinestar	
+cineville	
+cineworld	
+cinnabon	
+cintas	
 circle k	
 circuit electrique	
 cisalfa sport	
+citadele	
 citadele bank	
+citgo	
 citi bike	
 citi trends	
+citibank	
+citizenm	
 citizens advice	
 citizens bank	
 citizens bank international	
 citrix cycle	
+citroen	
 citron vert	
 citta del sole	
 city beach	
@@ -12618,18 +13597,32 @@ city national bank
 city of vancouver	
 city plumbing	
 city union bank	
+city24	
 citybike global	
 citybike vantaa oy	
+cityfitness	
+citymall	
+citypaq	
+civibank	
 cj express	
 cj more	
 cj supermarket	
+cklass	
 cl lab	
 claim jumper	
+claires	
 clapton craft	
+clarel	
+clarion	
 clarion pointe	
+clark	
+clarks	
 clarks pump n shop	
 clarkson eyecare	
+claro	
 clas ohlson	
+classcroute	
+classic	
 classic all blacks	
 classic savory	
 claudia strater	
@@ -12639,11 +13632,16 @@ clean energy
 clean juice	
 clear channel	
 clear channel norge as	
+cleo	
+cleor	
 clever fit	
+clicks	
 clinica sante	
 clinical pathology laboratories	
+clintons	
 clockwork pharmacy	
 clore beauty supply	
+closed	
 clothing junction	
 cloud 9 smoke shop australia	
 club car wash	
@@ -12660,6 +13658,7 @@ cluj bike
 clydebank co operative	
 clydebank co operative society	
 cmg financial	
+cnep	
 cnn newsstand	
 co bikes	
 co creation hub	
@@ -12670,22 +13669,35 @@ co operative en route
 co operative grand marche	
 co operative locale	
 co operators	
+coach	
+coaliment	
 coast capital savings	
 coast to coast	
+coastals	
+cobasi	
 cobblestone hotel suites	
 cobblestone hotels	
 cobblestone inn suites	
 cobs bread	
 coca cola	
+coccimarket	
 coccimarket city	
+coccinelle	
 coccinelle express	
 coccinelle supermarche	
+coccodrillo	
+cockpit	
+coco	
 coco di mama	
 coco fresh tea juice	
 coco ichibanya	
 cocos bakery	
+codale	
 code ninjas	
+codere	
+codifrance	
 coen markets inc	
+cofefest	
 coffee 1	
 coffee berry	
 coffee company	
@@ -12697,68 +13709,122 @@ coffee lab
 coffee like	
 coffee republic	
 coffee time	
+coffeedream	
 coffeeshop company	
+cofidis	
+cofix	
+cofizz	
+cogo	
 cogo bike share	
 cohens chemist	
 cohens fashion optical	
 coiff co	
+coin	
 coin excelsior	
+coincasa	
+coinflip	
+coinhub	
+coinsource	
+coinstar	
+cojean	
 colcacchio pizzeria	
+colcci	
 cold rock ice creamery	
 cold stone creamery	
 coldwell banker	
 cole haan	
+coles	
 coles central	
 coles group	
 coles local	
 colette by colette hayman	
+colicci	
+colins	
+colloseum	
 color me mine	
+colora	
 colorado division of motor vehicles	
 colorado mv express	
+colorshop	
 colours beauty	
+colruyt	
+columbia	
 columbia bank	
 columbus cafe co	
+combi	
+comcave	
 comercial mexicana	
 comerica bank	
+comet	
+comex	
+comfort	
 comfort dental	
 comfort inn	
 comfort inn suites	
 comfort suites	
+comfy	
+cominbank	
+comma	
 commerce bank	
 commercial bank of ceylon	
 commercial bank of ethiopia	
 commercial international bank	
 commercial tire	
+commerzbank	
 common service centres	
 commonwealth bank	
 community bank	
 community first credit union	
 comparion insurance agency	
+compass	
 compass self storage	
 compro oro	
 comptoir des cotonniers	
+compucopias	
 comtesse du barry	
+conad	
 conad city	
 conad superstore	
+conbipel	
 concord oil	
+concordia	
 condado tacos	
+condis	
 confiance medicina diagnostica	
 confidence cambio	
+conforama	
+confortauto	
 connect hearing	
 connectone bank	
+connells	
+connor	
+conoco	
+conrad	
 conseil des chevaliers de colomb	
+consignaction	
 consolidated bank ghana	
 consolidated bank ghana limited	
+constance	
+consum	
+consume	
 consumers credit union	
 containers for change	
+contempo	
+continental	
 continental ag	
 continental currency exchange	
+continentale	
+continente	
 continente bom dia	
 continente modelo	
 convenient food mart	
+converse	
+cook	
 cook door	
 cook out	
 cookies by design	
+coolblue	
+coop	
 coop abc	
 coop atlantique	
 coop bau hobby	
@@ -12782,24 +13848,49 @@ coop tip
 coop tuty	
 coop vandaag	
 coop vitality	
+coopcompact	
 cooper electric	
 cooper tanner	
 cooper tire rubber company	
 cooperativa obrera	
 coopers hawk	
+cooplands	
+copec	
+copelands	
+copetrol	
+coppel	
 copy top	
+coqivoire	
+cora	
+coral	
 coral travel	
 corepower yoga	
+coricraft	
 corner bakery	
 corner house	
 cornish bakery	
+correios	
+correos	
+cort	
 cort furniture outlet	
 cort furniture rental	
+cortefiel	
+cortez	
 corys electrical	
+cosan	
+cosi	
+cosmedica	
+cosmo	
+cosmoparis	
+cosmoprof	
+cosmote	
 cost cutters	
+costa	
 costa drive thru	
 costa express	
 costa vida	
+costantin	
+costco	
 costco business center	
 costco com	
 costco food court	
@@ -12809,10 +13900,14 @@ costco optical
 costco pharmacy	
 costco tire center	
 costco tire centre	
+costcutter	
+cosway	
 cosy club	
 cote brasserie	
 cote nature	
 cote sushi	
+cotelac	
+coto	
 cotswold outdoor	
 cottage inn pizza	
 cotton club	
@@ -12821,6 +13916,7 @@ cotton on kids
 cotton patch cafe	
 cotton traders	
 couche tard	
+countdown	
 country financial	
 country inn suites	
 country kitchen	
@@ -12828,18 +13924,32 @@ country pride
 country road	
 country style	
 country waffles	
+countrymax	
+couplands	
+courir	
+courtepaille	
+courts	
+courtyard	
 cousins subs	
 coventry building society	
+coviran	
 coyote ugly	
 coyote ugly saloon	
 cp freshmart	
 cracker barrel	
 craft union	
+crai	
+cramo	
 crash champions	
 crate barrel	
+crawford	
 crazy plastics	
 crdb bank	
+creams	
 creche people baby	
+credem	
+credicoop	
+credissimo	
 credit agricole	
 credit cooperatif	
 credit maritime	
@@ -12848,50 +13958,92 @@ credit mutuel de bretagne
 credit suisse	
 credito agricola	
 creditwest bank	
+crefisa	
+crelan	
 crepes waffles	
+cresol	
+crevier	
 crew clothing company	
 cricket wireless	
+crisis	
 crispy king	
+crit	
 crit interim	
 crnogorska komercijalna banka	
 croatia banka	
+crocs	
+crodux	
 croix rouge de belgique	
 croix rouge francaise	
 croix rouge luxembourgeoise	
+croma	
+cropp	
 croque livres	
 crosscountry mortgage	
+crossfit	
+crosstown	
 crossword bookstores	
+crown	
 crown decorating centre	
 crown resorts	
 crowne plaza	
 cruise planners	
 crumbl cookies	
 crunch fitness	
+crust	
 cruz azul	
 cruz verde	
+cryptal	
+cryptobase	
 csb bank	
 csl plasma	
+csob	
 csob poistovna	
 ctd tiles	
 cub foods	
+cubesmart	
+cubitts	
+cubus	
 cuidado con el perro	
+cuisinella	
 cuk ubezpieczenia	
 cukiernia cieslikowski	
 cukiernia sowa	
 cult fit	
+cultura	
 cultura inglesa	
 culture velo	
+cultures	
+culvers	
 cum books	
 cumberland farms	
+cupet	
+cupra	
+cupslocker	
+curaleaf	
 curaprox smile shop	
 curio collection	
+currys	
+curves	
+curzon	
 cushman wakefield	
 custard insurance adjusters	
+cutters	
 cvs pharmacy	
+cyberport	
+cyclable	
 cycle gear	
 cycle lab	
+cyclebar	
+cyclehop	
 cycleme kft	
+cyclic	
+cyclocity	
 cyclocity inc	
+cyclon	
+cykleo	
+cyrillus	
+cyta	
 czas na herbate	
 czeladzki rower miejski	
 czestochowski rower miejski	
@@ -12900,36 +14052,61 @@ d parking
 d reizen	
 d w fresh market	
 da grasso	
+dacia	
+daffer	
+daglibrugsen	
+dagostino	
+dagwinkel	
+daihatsu	
 daily sushi	
 daily yamazaki	
 dairy queen	
+daiso	
 daiso japan	
 daisy mart	
+daisys	
 dak gesundheit	
+dali	
+dalioil	
 dallas bbq	
 dallmeyers backhus	
+daltile	
+damart	
+damira	
 damira dental studios	
 dammann freres	
 dan john	
 dan murphys	
 dangelo grilled sandwiches	
+dangerfield	
+daniels	
 daniels donuts	
 daniels jewelers	
 dansk r de kors genbrug	
 danske bank	
 danske m bler	
 daoudabougou sougouba	
+dapsa	
 dari mart	
+darixana	
+darjeeling	
+darner	
+darty	
 darwina pl	
 das futterhaus	
 das macht sinn	
 dash in	
 dat backhus	
+datacomp	
+datagroup	
+datart	
 date bike	
 dates mobile	
 dats 24	
 daunt books	
+davaindia	
 davaindia generic pharmacy	
+davannis	
 dave busters	
 daves hot chicken	
 davi nails	
@@ -12937,16 +14114,22 @@ david jones
 david lloyd clubs	
 david yurman	
 davids bridal	
+davidstea	
+davivienda	
 day by day	
 day lewis pharmacy	
 day today	
 day today express	
+daybreak	
+daycambio	
 daylight donuts	
 days inn	
 dayspring bank	
 db reisezentrum	
 db vertrieb gmbh	
 dbam o zdrowie	
+dbank	
+dbizi	
 dbs bank india	
 dds discounts	
 de beren	
@@ -12959,31 +14142,71 @@ de ijswinckel
 de kringwinkel	
 de neuville	
 de pizzabakkers	
+dealz	
 dean david	
+debeka	
+debenhams	
+debeukelaer	
 debeukelaer factory outlet	
 debonairs pizza	
+debra	
 debra charity shop	
+decathlon	
 decathlon radtour retter	
+decimas	
+deco	
+decodom	
+decokay	
+dedalus	
+dedeman	
 dee dees family cafe	
+defacto	
+dehner	
+deichmann	
+deinfach	
 deka lash	
+dekamarkt	
+dekra	
 del friscos double eagle steakhouse	
 del sol	
 del taco	
+delek	
+delhaize	
+delicia	
 delicious pho	
+delifrance	
+delikana	
+delikateso	
 delikatesy centrum	
 delikatesy premium	
 delikatesy sezam	
 delikatesy slawex	
+deliway	
+delko	
+deloitte	
+delta	
 delta hotels	
 delta sonic	
 delta sonic car wash	
+demmoksi	
+dendy	
 dendy cinemas	
 deniz eczanesi	
+denizbank	
+denmans	
+denner	
 denner express	
 dennree gmbh	
 denns biomarkt	
+dennys	
+dentalia	
+dentalpro	
+dentalworks	
+dentix	
+dentons	
 department of conservation	
 depil tech	
+depot	
 depot tela	
 depozita punkts	
 depyl action	
@@ -12991,16 +14214,25 @@ der backer eifler
 der backer ruetz	
 der beck	
 der mann	
+derimod	
+dermacol	
 derman eczanesi	
 derpart reiseburo	
 dertour reiseburo	
 des petits hauts	
+desa	
+descamps	
+deserres	
 design hotels	
 design offices	
 design within reach	
 designer sofas	
+desigual	
+desjardins	
 desjardins insurance	
+despar	
 despensa familiar	
+dessange	
 destination by hyatt	
 destination maternity	
 deutsche bahn	
@@ -13013,7 +14245,14 @@ deutscher kinderschutzbund
 deutsches jugendherbergswerk	
 deutsches rotes kreuz	
 deva eczanesi	
+devernois	
+devialet	
+devk	
+devlyn	
+devred	
 devry university	
+dexpress	
+dexters	
 dexy co	
 dhanlaxmi bank	
 dhl box 24 7	
@@ -13024,7 +14263,11 @@ dhl poststation
 di jones	
 dia go	
 dia market	
+diagnostyka	
+diakonie	
 dial a bed	
+dialprix	
+diamant	
 diamond bank	
 diamond resorts	
 diamond shamrock	
@@ -13033,129 +14276,229 @@ dickeys barbecue pit
 dicks house of sport	
 dicks sporting goods	
 did electrical	
+didi	
 die grenze	
 die linke	
 die lohners	
 die post	
+diego	
+dierbergs	
+diesel	
+digi	
 digi store	
+digicel	
 digital federal credit union	
+dignity	
+dillards	
 dille kamille	
+dillons	
 dim coffee	
+dimmeys	
 din bilpartner	
 din sko	
 din tai fung	
 dindigul thalappakatti restaurant	
 ding tea	
 dinh van	
+dini	
+dino	
+dinosol	
+diona	
+dior	
 dippin dots	
+diptyque	
 dirck iii	
 direct auto insurance	
 direct factory outlets	
+direkten	
+dirk	
 dirt cheap	
 dis chem	
+disa	
 disc replay	
+disco	
 discount drug mart	
 discount tire	
 discovery clothing company	
 discovery expedition	
+dish	
+dishoom	
+diska	
 disney store	
+distinxion	
+districenter	
 district taco	
+distriktstandvarden	
+dito	
+ditsch	
 ditt apotek	
 divan ru	
+diverse	
+diviavelodi	
+divvy	
 dixy chicken	
+dkny	
+dkvelo	
+dlrg	
+dmart	
 dmv now	
 dnipro m	
 dns technopoint	
 do bro coffee	
 do it best	
+dobbe	
+dobbies	
 dobra zalozna	
 doc visitor centre	
 doctors of physical therapy	
+dodge	
+dodos	
 dog haus	
 dog station	
 doga eczanesi	
 doga koleji	
 doggie walk bags	
+doggis	
+dogipot	
+dogman	
 dogs trust	
+dogtopia	
 dolce gabbana	
+dolcezza	
 dollar bank	
 dollar car rental	
 dollar general	
 dollar general market	
 dollar tree	
+dollarama	
+dollarcity	
+dollarstore	
 dom lekow	
+domayne	
+dome	
+dominos	
+domo	
 don benitos	
 don don donki	
 don pollo	
 don roberto jewelers	
 donatos pizza	
 donkey republic	
+donofrio	
 donut king	
 dooney bourke	
+doppelganger	
 doppio espresso	
 doppio malto	
 doppio zero	
+dorint	
+dormimundo	
+dornseifer	
 dornseifers frischemarkt	
+doro	
 dorotheum juwelier	
 dorothy perkins	
+dosenbach	
+dotti	
 doubledaves pizzaworks	
 doubledragon properties	
+doubletree	
 dough zone	
 doughnut time	
+douglas	
 douglass hanly moir	
+douka	
+dovera	
 doz apotek	
+dpaschoal	
 dpd latvia	
 dpd pickup station	
+dpiu	
 dq grill chill	
 dr kong	
 dr lal path labs	
 dr martens	
 dr max	
 dr max box	
+dracik	
 drake morgan	
+drakes	
 drammen bysykler	
 dream dinners	
 dream doors	
 dream sport	
+dreambaby	
+dreamland	
+dreams	
+drei	
 drei ig	
 dress barn	
+dressmann	
+driv	
+drivecafe	
 driver center	
 driver hire	
+drivetime	
 droga quinze	
 droga raia	
 drogaria araujo	
 drogaria globo	
 drogaria sao paulo	
 drogarias farmaxima	
+drogas	
+drogasil	
 drogeria natura	
 drogerie polskie	
 drop in	
+dropa	
+droptop	
+druni	
 drury inn suites	
+drybar	
 dryclean usa	
 ds automobiles	
 dsv locker	
+dtlr	
 du bruit dans la cuisine	
 du pareil au meme	
 duane reade	
 dubai islamic bank	
+dublinbikes	
+ducati	
+duchess	
 duck donuts	
 duckbill cookies coffee	
 dufoux chocolats	
+dufry	
+duka	
+dukaten	
 duluth trading company	
 dulux decorator centre	
 dulux paints	
+duna	
 duna house	
+duncans	
 dune london	
+dunelm	
 dunhams sports	
+dunhill	
+dunkin	
 dunkin coffee	
+dunlop	
 dunlop super dealer	
 dunn brothers coffee	
 dunn edwards paints	
 dunn tire	
 dunnes stores	
+dunns	
+durex	
 dutch bros coffee	
 duzy ben	
 dxl mens apparel	
+dymocks	
+dynacare	
+dynamite	
+dyneff	
 dyomedea neolab	
 e center	
 e cig city	
@@ -13173,11 +14516,14 @@ e motion
 e on drive	
 e wald	
 e5 mode	
+eaglerider	
 eagles lodge	
+earls	
 early learning centre	
 early settler	
 earthbound trading company	
 earthwise pet	
+eason	
 east of chicago pizza	
 east of england co op	
 east of england co operative society	
@@ -13186,49 +14532,97 @@ east west bank
 eastern bank	
 eastern mountain sports	
 eastwest unibank	
+easy	
 easy bathrooms	
+easyapotheke	
+easybike	
+easybox	
+easycash	
+easycredit	
+easyfinancial	
+easyfitness	
+easyhome	
+easyhotel	
+easypay	
 eat happy	
+eataly	
 eatn park	
+eazie	
 eb games	
+ebebek	
+ebiz	
 ebl naturkost	
+ecco	
+echemi	
 echo electric	
+eclipse	
 eco express	
 eco petrol	
 eco shop	
+ecoatm	
+ecobank	
 ecobank ghana plc	
+ecobici	
+ecobike	
+ecoco	
+ecomiam	
 econo foods	
 econo lodge	
+econofitness	
+economclass	
 economy cash	
+econsave	
+ecooil	
+ecoplatform	
 ecouter voir	
+ecovis	
 ecovis international	
 ecpi university	
+ecru	
 eddie bauer	
 eddie rockets	
 eddys pizza	
+edeka	
 edeka aktiv markt	
 edeka c c gro markt	
 edeka foodservice	
 edeka getrankemarkt	
 edeka xpress	
 eden park	
+edgars	
 edge clothing	
 edible arrangements	
 edina realty	
+edition	
 edmundson electrical	
 edo japan	
 educators credit union	
 edward jones	
+edwin	
+eegees	
+efbet	
 eg australia	
+eggdrop	
 eggs up grill	
+eggslut	
+eggsmart	
 ego mediterranean	
+egon	
 eh smith	
 ehpad du ch	
 ehrhardt reifen autoservice	
+ehrle	
+eiger	
 eileen fisher	
+eilles	
 einstein bros bagels	
 einstein kaffee	
 eko hotels	
 eko hotels and suites	
+ekom	
+ekomini	
+ekoplaza	
+ekosport	
 el corral	
 el corte ingles	
 el ezaby pharmacy	
@@ -13240,55 +14634,99 @@ el rincon
 el rincon coffee	
 el rinconsito	
 el super	
+elan	
+elbenwald	
+elders	
+eldi	
+eldorado	
+electra	
 electrify america	
 electro depot	
+electrocharge	
+electroplanet	
 elefante azul	
+elektra	
+element	
 elements massage	
 elena miro	
 elephant bar	
 elephant bleu	
 eletro show	
 elevation burger	
+elgiganten	
 elif eczanesi	
 elikatni products	
 elisabetta franchi	
 elkj p	
 elks lodge	
+elli	
+elody	
+elon	
+elvi	
 emack bolios	
+emarat	
 embassy suites	
 ember inns	
 embrace financial services	
+emel	
 emil reimann	
 emilio adani	
 emirates nbd	
 emler swim school	
+emmaus	
+empik	
+empire	
 empire beauty school	
 empire beauty schools	
 empire cat	
 emporio armani	
 empresa brasileira de correios e telegrafos	
 empresa municipal de transportes de madrid	
+emvsa	
+enchilada	
+encicla	
 endlich ohne	
+enel	
 enel x	
+eneos	
 eneos frontier	
+enercoop	
+energas	
 energie fitness	
+enerpetroli	
+engbers	
 engel volkers	
+engen	
 english home	
 eni shop	
 eni wash	
+enilive	
 enjoy a book	
+enmarket	
+ensa	
+entel	
+entendre	
+enterprise	
 enterprise car sales	
 enterprise go	
 enza home	
 epi service	
+epic	
 epic wings n things	
+equador	
 equatorial coffee	
+equinox	
 equipment depot	
 equitas small finance bank	
 equity bank	
+equiva	
+equivalenza	
 era immobilier	
 era real estate	
+eram	
 erbert gerberts	
+erewhon	
+ergo	
 ergo hestia	
 eric bompard	
 eric kayser	
@@ -13296,6 +14734,7 @@ erie insurance
 eriks delicafe	
 ernest jones	
 ernstings family	
+eroski	
 eroski city	
 erotic store venus	
 erste bank	
@@ -13304,22 +14743,43 @@ es teler 77
 esaf small finance bank	
 esb ecars	
 esb group	
+escada	
+escapology	
+esclatoil	
 ese o ese	
+eskulap	
 esl federal credit union	
+esotiq	
 espace montagne	
+espacolaser	
 esporta fitness	
 espresso house	
+espressolab	
+esprit	
+essanelle	
+essar	
+esselunga	
 essentiel antwerp	
+esso	
 esso express	
 esso snack shop	
 esso tigerwash	
+estafeta	
+estel	
+estetica	
 estetica unisex	
 esthetic center	
 estrella insurance	
+etam	
 etb autocentres	
 etc venues	
+etecsa	
+eterna	
 ethan allen	
 etib parfum	
+etos	
+etro	
+etsan	
 etude house	
 eu yan sang	
 eurasian bank	
@@ -13327,31 +14787,83 @@ eureka street furniture
 euro cafe	
 euro car parts	
 euro sklep	
+euroapteek	
+euroaptieka	
+eurobank	
+eurobet	
+eurobic	
+eurocell	
+eurochange	
 eurofins biolab	
+eurogiant	
+euroil	
+euromaster	
+euromobil	
+euronet	
+euronics	
+eurooil	
+europabank	
+europam	
+europcar	
 european wax center	
+europharma	
+europris	
+europtica	
+euroshop	
+eurosko	
+eurospar	
+eurospin	
+eurostars	
 eurostars hotel company	
+eurotyre	
+eurovaistine	
 ev connect	
+evans	
 evans cycles	
+evapo	
 even hotel	
 even hotels	
 event cinemas	
+ever	
 ever new	
+everards	
+everbowl	
+everest	
+evereve	
+everfuel	
 evergreen healthfoods	
+evergreens	
 everlast gyms	
+everyman	
 everyman cinemas	
 everyone active	
 everything but water	
+evgo	
+eviny	
+evofarm	
+evos	
+evri	
+evyve	
+ewigo	
+exact	
+exchange	
 exclusive books	
 exclusive change	
 exe centro cambiario	
 exe hotels	
 executive residency	
 exim banca romaneasca	
+eximbank	
+exisport	
 exist ru	
 exist ua	
+exito	
+exki	
 exp realty	
 expedia cruises	
+expert	
 explore bike share	
+express	
 express employment professionals	
 express market	
 express men	
@@ -13359,11 +14871,16 @@ express oil change tire engineers
 express one	
 express union	
 extended stay america	
+extra	
 extra leker	
 extra space storage	
+extrafarma	
+extramile	
+extrawurst	
 extreme intimo	
 extreme pita	
 extreme pizza	
+exxon	
 eye wish	
 eyebrow plus	
 eyemart express	
@@ -13373,22 +14890,45 @@ ez living furniture
 ez tab	
 ezells chicken	
 ezitis migla	
+ezpawn	
+ezymart	
 f hinds	
 f tex delikatesse	
 f tex slagter	
 f w webb company	
 f45 training	
 fabb furniture	
+faberlic	
+fabhotels	
+fabiani	
 fabick cat	
+fabindia	
 fabio salsa	
+fabletics	
+faborit	
+fabricland	
+fabrique	
+fabutan	
 fagm bler	
+faguo	
 fahrrad xxl	
 fair play casino	
 fairfield inn	
 fairfield inn suites	
+fairmont	
 fairstone financial	
+fairweather	
 fajn zoo	
+fakta	
+falabella	
 falc immobilien	
+falconeri	
+falke	
+falomat	
+famila	
+familia	
+familijna	
+familiprix	
 family cash	
 family dollar	
 family express	
@@ -13396,18 +14936,26 @@ family fare
 family market	
 family shopper	
 family video	
+familymart	
 famous daves	
 famous footwear	
+famsa	
+fanbox	
+fann	
 fannie may	
 fantasias miguel	
 fantastic furniture	
 fantastic sams	
+fareway	
+fargerike	
 farm boy	
 farm bureau financial services	
 farm bureau insurance	
 farm bureau insurance of tennessee	
 farm stores	
 farma conde	
+farmacenter	
+farmacia	
 farmacia chavez	
 farmacia do trabalhador	
 farmacia dona	
@@ -13430,65 +14978,122 @@ farmacias roma
 farmacias similares	
 farmacias union	
 farmacias yza	
+farmacity	
+farmacorp	
+farmaelias	
+farmahorro	
+farmani	
+farmatodo	
 farmer boys	
 farmer j	
+farmers	
 farmers home furniture	
 farmers insurance	
 farmers national bank	
+farmfoods	
 farmhouse inns	
 farrow ball	
+farsh	
 fas gas	
 fas mart	
 fast fix	
 fast shop	
 fast stop	
+fastbreak	
+fastenal	
+fasthotel	
+fastkey	
+fastned	
+fastpay	
+fastrac	
 fastrac cafe	
+fastrack	
+fastrak	
+fastsigns	
 fat bastard burrito	
 fat face	
 fat phills	
+fatburger	
 fathers sons	
 fatih eczanesi	
 fatto a mano	
+fatz	
+faunatar	
 favorite chicken ribs	
+faxcopy	
 faysal bank	
+fazolis	
 fbnbank ghana limited	
 fcb coffee	
 fdm bilsyn	
+febo	
 federal bank	
 federated co operatives	
+fedex	
 fedex office	
 fedex ship center	
+feel	
+felbermayr	
+felicia	
 felicity j lord	
 felleskj pet	
+fendi	
+feneberg	
+ferber	
 ferencvarosi parkolas	
+ferguson	
 ferguson plarres bakehouse	
 fernwood fitness	
+ferrari	
+ferrellgas	
 festival des pains	
 feu vert	
+fiat	
 fiat professional	
+fibabanka	
+fibank	
+ficohsa	
+fidelidade	
 fidelity bank	
 fidelity bank ghana limited	
 fidelity bank trust	
 fidelity investments	
+fideuram	
+fido	
 fido house	
+fielmann	
 fiesta mart	
 fieten olie	
 fiets service	
 fietsenwinkel nl	
+fietswereld	
 fifth third bank	
+figaret	
+figaro	
 figaros pizza	
 fiiz drinks	
+fila	
+fina	
 financijska agencija	
+findig	
+findomestic	
 fine country	
 fine wine good spirits	
+fineco	
+finetwork	
 finish line	
+finkbeiner	
 finn flare	
 finning cat	
+fintro	
 fio banka	
 fiorella rubino	
+fireaway	
 fireaway pizza	
 fired earth	
 firehouse subs	
+firestone	
+firezone	
 first abu dhabi bank	
 first atlantic bank	
 first atlantic bank ghana limited	
@@ -13530,11 +15135,21 @@ first west credit union
 firstbank ghana	
 firstontario credit union	
 fischer homes	
+fishaways	
+fishbowl	
 fisher phillips	
+fisk	
+fisker	
 fisker inc	
+fissler	
+fissman	
 fit care depot	
 fit express	
 fit service	
+fit4less	
+fitactive	
+fitbox	
+fitinn	
 fitness 19	
 fitness court	
 fitness first	
@@ -13542,37 +15157,62 @@ fitness first ladies
 fitness house	
 fitness park	
 fitness together	
+fitness24seven	
+fitseveneleven	
+fitshop	
+fitx	
 five below	
 five guys	
 five oclock	
 five star chicken	
 fix price	
+fjallraven	
 flagstar bank	
 flair hotel	
+flamengo	
 flamingo casino	
+flanco	
+flannels	
+flash	
 flash coffee	
 flat iron	
 flavour vapour	
 fleet farm	
 fleet feet	
+fleetpride	
 fleischerei richter	
+flemings	
 fletcher hotel	
+fletchers	
+flexi	
 flight centre	
 flight club	
 flip out	
 flippin pizza	
 floor decor	
+floorworld	
 florida department of highway safety and motor vehicles	
 florida mv express	
+flotte	
 flower burger	
 floyds 99 barbershop	
+flunch	
+flyers	
 flying horse coffee	
 flying j	
 flying tiger copenhagen	
 flying v	
 fm conway	
+fnac	
+fnbo	
+foani	
 fogo de chao	
+fokus	
+folder	
+foley	
 foli fillarit	
+folktandvarden	
+foncia	
 food 4 less	
 food basics	
 food city	
@@ -13581,21 +15221,42 @@ food lovers market
 food market	
 food plus	
 food solutions	
+foodary	
+foodland	
+foodmaker	
+foodmaster	
+foodmaxx	
 foods co	
+foodtown	
+foodworks	
 foot locker	
 foot solutions	
+footaction	
+footgear	
+ford	
 fore coffee	
+forenom	
 forenom hostel	
 forever 21	
 forever new	
+forevers	
 forman mills	
 formula one autocentres	
+fornetti	
+forstinger	
 fort atacadista	
+fortebank	
+fortinos	
+fortuna	
 fortunoff backyard store	
 forty winks	
+foschini	
 foss swim school	
+fossil	
 fosters freeze	
 fosters hollywood	
+fotofix	
+fotoprix	
 fountain tire	
 four points by sheraton	
 four quarters	
@@ -13603,16 +15264,27 @@ four seasons
 four square	
 four star pizza	
 fournos bakery	
+foussier	
 fox home	
 fox sons	
+foxpost	
 foxs pizza den	
+foxtons	
+foyer	
+foyles	
+fozzy	
+frac	
 fraga oil	
 fraga oil company limited	
+fraiche	
+fram	
+frame	
 france literie	
 france loisirs	
 france pare brise	
 france services	
 france travail	
+francescas	
 franck provost	
 franco manca	
 frank ross pharmacy	
@@ -13620,136 +15292,279 @@ frank webb home
 frankie bennys	
 franks n burgers	
 franky getrankemarkt	
+franprix	
 frans cafe	
+franz	
 fraser hart	
+frasers	
+frasses	
+fratelli	
 fraternal order of eagles	
 fraternal order of police	
 fraternal order orioles	
+fravega	
 fred astaire dance studios	
 fred loya insurance	
 fred meyer	
 fred meyer jewelers	
 fred meyer pharmacy	
+freddo	
 freddy fresh	
+freddys	
 frederic moreno	
+free	
 free lance	
 free people	
+freebirds	
+freedom	
 freedom bank	
 freedom mobile	
 freedom mobile world	
+freenet	
 freeway insurance	
 freie tankstelle	
+freightliner	
+frelo	
 frelsens h r genbrug	
+fremap	
 french connection	
+fresh	
 fresh corner	
 fresh corner restaurant	
 fresh mart	
 fresh options	
 fresh plus	
 fresh thyme	
+freshchoice	
+freshco	
+freshens	
+freshii	
 freshly squeezed	
+freshmart	
 freshslice pizza	
+freshstop	
+fresko	
+fressnapf	
 fri bikeshop	
 friendly express	
 friendly grocer	
+friendlys	
+frimps	
 frimps oil company limited	
+frisby	
 frischs big boy	
 friskis svettis	
+fristo	
+frittenwerk	
 fritz berger	
+froiz	
+froo	
+froots	
 frost bank	
 frys food and drug	
 frys marketplace	
+fuddruckers	
+fuego	
+fuelrod	
+fuji	
+full	
 full lineup value	
+fullers	
 fulton bank	
 fun town rv	
 fundacion donde	
+funside	
 furniture village	
+furnmart	
+fusakle	
+fusalp	
+fusion	
+fuso	
+fussl	
+fust	
 fuzzys taco shop	
+fybeca	
+fyidoctors	
 g h bass co	
 g la dalle	
 g point	
 g star raw	
 g w gezondheidswinkel	
+g2000	
+g500	
+gaba	
+gabes	
+gabetti	
+gabor	
 gabriel pizza	
+gabriels	
+gadis	
+gaes	
+gagawa	
+gaggenau	
+gaik	
+gails	
 gails bakery	
+gala	
+galadari	
+galana	
 galen pharm	
 galeri indosat	
 galeri smartfren	
+galeria	
 galeria wypiekow lubaszka	
 galeries lafayette	
 galerija podova	
+galicia	
 galicia mas	
+galitos	
 gall gall	
+galp	
+gama	
+game	
 game mania	
 game nation	
+gamestop	
 gamm vert	
+gamma	
 gander outdoors	
+gandhi	
+gant	
 gap body	
 gap factory	
 gap kids	
+gapco	
+garage	
 garanti bankas	
+garbarino	
+garentaday	
 gas plus	
+gasenergy	
+gate	
 gate express car wash	
 gateway newstands	
 gato preto	
 gators dockside	
+gatta	
 gattis pizza	
+gaucho	
+gautier	
+gavranovic	
+gaylord	
+gazel	
+gazoil	
+gazprom	
+gbarbosa	
+gbici	
 gcb bank	
 gcb bank limited	
 geant casino	
+geco	
+gedimat	
 geek squad	
+geely	
+geers	
 gega oil	
+geico	
 gelateria di berna	
+gelatissimo	
 gelato borelli	
+geldmaat	
+gelsons	
+gemini	
+gemo	
 gen korean bbq	
 general optica	
 general pants co	
 generale des services	
 generale doptique	
+generali	
 generali tranquilidade	
+generika	
+genesis	
 genesis health and fitness	
 genghis grill	
+geniepoint	
 genki sushi	
+genol	
 gentle dental	
 geochang public bike system	
+george	
 george richards	
 georges rech	
 georgia department of revenue	
 georgia mv express	
+geovelo	
 geovelo opole	
+geox	
 gerber collision glass	
 german american	
 german doner kebab	
 gerry weber	
 gertrude hawk chocolates	
+getgo	
 getranke arena	
 getranke city	
 getranke hoffmann	
 getranke quelle	
+getrankeland	
+getrankewelt	
+getxobizi	
+ghanda	
+giant	
 giant eagle	
 giant hypermarket	
 giant mini	
 giant pharmacy	
 giant tiger	
+giap	
+gidor	
+gifi	
+gigaboks	
+gigantti	
+gigasport	
+gigasports	
+gigatron	
 giggling squid	
 gigis cupcakes	
+gilgens	
 gina laura	
 gina tricot	
+ginos	
 ginos east	
 ginos pizza	
 ginos pizza spaghetti house	
 gintarine vaistine	
+giocheria	
 gioninos pizzeria	
+giordano	
 giordanos pizzeria	
 giorgio armani	
+gipfel	
+gira	
+giraffas	
+giraffe	
 giraffe stop	
+girocleta	
+gitem	
 giunti al punto	
+givenchy	
 glacier water	
 glarner kantonalbank	
+glasfit	
 glass doctor	
+glassons	
+glitter	
+global	
 global credit union	
 global oil	
 global pet foods	
+globales	
+globe	
+globetrotter	
+globi	
+globo	
+globus	
 globus baumarkt	
 glocken backerei	
 gloria jeans	
@@ -13766,12 +15581,19 @@ go local
 go outdoors	
 go outdoors express	
 go sport	
+goals	
 goddard veterinary group	
 godfathers pizza	
+godfreys	
+godiva	
 godot fils	
+goed	
 goeken backen	
+gogoro	
 gohealth urgent care	
+goil	
 gold star chili	
+goldbet	
 golden 1 credit union	
 golden chick	
 golden corral	
@@ -13782,12 +15604,20 @@ golden krust caribbean bakery grill
 golden nozzle car wash	
 golden screen cinemas	
 golden tulip	
+goldenpoint	
 goldfish swim school	
+goldilocks	
+goldmark	
 golds gym	
+goldsmiths	
 golf co	
 golf galaxy	
 golf town	
+golftec	
 goli vada pav	
+gollo	
+gomart	
+gomex	
 gong cha	
 good 2 go	
 good beer	
@@ -13798,29 +15628,55 @@ good times
 good vape	
 goodbike padova	
 goodlife fitness	
+goodyear	
+goodys	
+google	
+goon	
 goosehead insurance	
+goossens	
 goraco polecam	
+gordmans	
 gordon food service store	
 gordons chemists	
+gorg	
+gorjana	
+gortz	
 gortz 17	
 gosch sylt	
 gotcha bikes	
+gothaer	
+goudwisselkantoor	
 gouiran beaute	
 gourmet burger kitchen	
 gpt group	
 grace pharmacy	
 gradska ljekarna zagreb	
+graduate	
+graeters	
+grafika	
 grain de malice	
+grainger	
+gramedia	
+granado	
 grand frais	
 grand hyatt	
 grand litier	
 grand optics	
+grandoptical	
+grandvision	
+grandys	
 grange co op	
 grange insurance	
+granier	
+granit	
+granngarden	
 grao espresso	
 grapari telkomsel	
 grape tree	
+gratis	
 graubundner kantonalbank	
+grawe	
+graybar	
 grease monkey	
 great american cookies	
 great canadian dollar store	
@@ -13835,41 +15691,81 @@ green oil
 greenbike slc bikeshare	
 greencross vets	
 greene king	
+greenhalghs	
+greenpeace	
+greenpoint	
 greenslade taylor hunt	
 greenstate credit union	
+greenwich	
 greenwich leisure limited	
+greet	
+greggs	
+grene	
+grid	
+grido	
+gridserve	
 grieneisen bestattungen	
+grilld	
 grimaldis pizzeria	
+grind	
 gringos mexican kitchen	
+griya	
 gro hamburger bestattungsinstitut	
 grocery outlet	
+grochola	
 grodziski rower miejski	
+groenrijk	
+grom	
+gromulski	
+gross	
+groszek	
 grotto pizza	
+groupama	
 growing communities	
 grupo barcelo	
+grupotel	
 grupotel hotels resorts	
 gruppo nord petroli s r l	
+grycan	
+grzybki	
+gs25	
+gsbikeshare	
 gsf car parts	
 gsk stockmann	
 gt bank	
 guac mexi grill	
 guaranteed rate	
+guardian	
+gucci	
 gudrun sjoden	
+guess	
 guess accessories	
 guichet transilien	
 guidepost montessori	
 guild mortgage company	
+guinot	
 guitar center	
 gul eczanesi	
+guldfynd	
+gulf	
 gulf coast bank trust	
 gulf express	
+gull	
+gulliver	
 gunes eczanesi	
+gusto	
 gut gebucht	
+guthries	
+gutkauf	
+gutteridge	
 guven eczanesi	
 guy degrenne	
 guy hoquet	
 guzman y gomez	
+gymboree	
+gyorbike	
 gyu kaku	
+gzella	
 h e b car wash	
 h e b fuel	
 h e b pharmacy	
@@ -13884,44 +15780,76 @@ h stern
 h t pawnbrokers	
 h10 hotels	
 haagen dazs	
+haan	
+haart	
 habibi falafel	
+habibs	
 habit burger grill	
+habitat	
 habitat for humanity restore	
 hachiban ramen	
 hackett london	
+hada	
+haffners	
 hagard hal	
+hagebaumarkt	
+hageland	
+haggar	
 haidilao hot pot	
 hair cuttery	
 hair express	
 haircut express	
+hairhouse	
+hairkiller	
 hakim optical	
+hakmar	
 hakmar express	
 halal fried chicken	
 halcon viajes	
+haldirams	
 half price books	
+halfords	
 halfords autocentre	
+halfprice	
 halibut house	
+halifax	
 halk eczanesi	
+halkbank	
 hall tabakwaren	
 hall woodhouse	
 hallenstein brothers	
+hallensteins	
+hallhuber	
+hallmark	
 hallo pizza	
+halpahalli	
 halyk bank	
 hamburger sparkasse	
 hamilton bike share	
 hamilton bike share inc	
+hamkorbank	
+hamleys	
+hammer	
+hampton	
 hampton inn suites	
 hamptons international	
 hancock whitney	
 hand stone massage and facial spa	
 handels homemade ice cream	
+handelsbanken	
+handelshof	
+handlarn	
 handmade burger co	
+hanesbrands	
 hangry joes hot chicken	
 hanmi bank	
+hannaford	
 hannaford pharmacy	
 hannoush jewelers	
 hans anders	
 hans im gluck	
+hansaton	
+hansemerkur	
 happy bar grill	
 happy casa	
 happy fish swim school	
@@ -13934,14 +15862,19 @@ happy socks
 happys pizza	
 harald nyborg	
 harbor freight tools	
+harcourts	
 hard rock cafe	
 hard rock hotel	
+hardeck	
+hardees	
 harkins theatres	
 harley davidson	
 harman kardon	
 harmonie mutuelle	
 harmont blaine	
+harnois	
 harolds chicken shack	
+harps	
 harris farm markets	
 harris hoole	
 harris market farms	
@@ -13952,83 +15885,157 @@ harry david
 harry ramsdens	
 harry ritchies	
 harry rosen	
+hartlauer	
 harvest energy	
+harvester	
 harvey norman	
+harveys	
 hasty market	
 hatton national bank	
+haubis	
+haus	
 haus des doners	
 haut et court	
+havaianas	
+haval	
+havan	
+havanna	
 havas voyages	
 haven house childrens hospice	
 havens hospices	
+havertys	
 havlikova apoteka	
 hawaii dmv now	
 hawaiian first bank	
 hawkins bazaar	
+hawksmoor	
 hawthorn suites	
 hayat eczanesi	
 hays travel	
 hbl bank	
 hd iskender	
+hdbank	
 hdfc bank	
 hdfc life	
+head	
+headmasters	
 heads up for tails	
 health mart	
 healthsource americas chiropractor	
 healthy planet	
 hearing solutions	
+hearinglife	
 heartland b cycle	
 heartland bank	
+hearusa	
 heating plumbing supplies	
+hebe	
+hecht	
+hectronic	
 hectronic kienzle	
 hegyvideki parkolas	
+helbing	
+hele	
+helios	
+hell	
 hell pizza	
 hella service partner	
 hellenic bank	
 hellenic duty free shops	
 hello cycling	
 helloworld travel	
+hellweg	
 helly hansen	
 help net	
+helvetia	
 helvetic motion ag	
 helzberg diamonds	
+hema	
+hemkop	
+hemmakvall	
+hemtex	
+henderson	
 henry laden	
+henrys	
 herc rentals	
 hercs nutrition	
+hering	
 hering kids	
 heritage bank	
 herkules bau garten	
 herkules ecenter	
 herman miller	
 hermanos colombian coffee roasters	
+hermes	
+hero	
 hero certified burgers	
 hero supermarket	
 heron foods	
+hert	
+hertz	
 hertz car sales	
+hervis	
 herzog brauer	
+hesburger	
+hess	
 het goed	
+heytea	
+heytens	
 hf hotels	
 hibbett sports	
 hickory farms	
+hicksgas	
 hidden hearing	
+hidesign	
+hidrosina	
+hificorp	
+higginbothams	
+high5	
 highlands coffee	
+highs	
 hijos de luis rodriguez s a	
+hilti	
+hilton	
 hilton garden inn	
 hilton grand vacations	
 hindustan petroleum	
+hinnerbacker	
 hino motors	
+hiperber	
+hipercor	
+hiperdino	
 hiperdino express	
+hipermaxi	
 hippo press	
+hippocrates	
+hippopotamus	
 hiq tyres autocare	
+hirebase	
+hirebikelincoln	
+hirepool	
 histoire dor	
+hitachi	
+hitmax	
 hive pubs	
 hizi hair	
 hkk krankenkasse	
+hmarket	
 hoa phat	
+hobbs	
 hobby lobby	
+hobbycraft	
+hofer	
 hofer diskont	
+hoffmann	
+hoffner	
+hofpfisterei	
 hogs breath cafe	
+hoka	
+hokben	
+holab	
+holden	
 holey moley	
+holiday	
 holiday hair	
 holiday inn	
 holiday inn club vacations	
@@ -14039,11 +16046,15 @@ holland bakery
 holland barrett	
 holland blumen mark	
 holland casino	
+hollister	
+hollys	
 hollywood bakery	
 hollywood bowl	
 holmes place	
 holt cat	
 holy greens	
+holzleitner	
+home	
 home along	
 home bargains	
 home building centre	
@@ -14061,23 +16072,42 @@ home store more
 home timber hardware	
 home you	
 home2 suites	
+home24	
+homebase	
+homeco	
+homegoods	
+homemax	
+homeplus	
 homes villas	
+homesense	
+homeslice	
 homestreet bank	
 hometowne studios	
 homewood suites	
+honda	
 honest burgers	
 honest greens	
 honey baked ham	
 honey dew	
 honey dew donuts	
 honeymoon dessert	
+honeys	
 hong leong bank	
+hoodies	
+hoogvliet	
+hooks	
+hooters	
 hop go	
 hop hey	
+hopcoms	
 hopdoddy burger bar	
+hope	
 hopper coffee	
 horgerate seifert	
 horizon credit union	
+horl	
+hornbach	
+hosselmann	
 hosss steak sea house	
 hostelling international	
 hostelling scotland	
@@ -14090,7 +16120,13 @@ hotel indigo
 hotel seri malaysia	
 hotel sunroute	
 hoteles one	
+hotelf1	
+hotelplan	
 hotshots sports bar and grill	
+hotter	
+hotworx	
+houlihans	
+house	
 house bed bath	
 house home	
 house of blues	
@@ -14099,77 +16135,128 @@ house of hoops
 house of travel	
 housing and development bank	
 houston b cycle	
+houtbrox	
 howard hanna	
 howard johnson	
 howards storage world	
 howarth timber	
+howden	
 howdens joinery	
+hoyer	
+hoyts	
+hruska	
 hrvatska posta	
 hrvatska postanska banka	
+hsbc	
 hsbc uk	
 hss hire	
 hti gruppe	
+huawei	
+hubbox	
 huber shop	
+hubo	
 hucks food fuel	
 huddle house	
+hudson	
 hudson booksellers	
 hudson news	
 hudsons bay	
 hudsons coffee	
+huffer	
+hugendubel	
 hugo boss	
+huhot	
 hui lau shan	
 huis hypotheek	
+huizitoluca	
 huk coburg	
 human immobilier	
+humana	
+humanic	
+humans	
 hungry horse	
 hungry howies	
 hungry jacks	
 hungry lion	
+hunkemoller	
 hunt brothers pizza	
 hunter douglas	
 hunter douglas gallery	
+hunters	
 huntington bank	
 huntington learning center	
+hurley	
+hursts	
 hush puppies	
+husky	
 husky house	
+husqvarna	
+hussel	
 hussel confiserie	
 hustler hollywood	
 huws gray	
+hwy55	
 hy vee	
 hy vee gas	
 hy vee pharmacy	
+hyatt	
 hyatt centric	
 hyatt house	
 hyatt place	
 hyatt regency	
 hyatt vacation club	
+hydrotour	
+hypco	
 hyper u	
+hypercacher	
+hypovereinsbank	
+hyundai	
 i g brokers	
 i site	
 ibc bank	
+ibercaja	
+iberdoex	
 iberostar hotels resorts	
 ibersegur systems	
+ibis	
 ibis budget	
 ibis styles	
+ibyte	
 ic norte	
 ica kvantum	
 ica nara	
 ica supermarket	
+icbc	
 icebolethu funerals	
+iceland	
 ici paris xl	
 icici bank	
+icing	
+idas	
 idbi bank	
+idea	
 idea bank	
 idea organic	
 idea super	
 ideal audition	
 ideal food basket	
+idecycle	
+identity	
+idexe	
 idfc first bank	
+iduna	
+ifly	
 ig bau	
 ig bce	
 ig metall	
+igas	
+igorance	
 ih hotel	
+ihle	
+ihop	
 ihr landbacker	
+iittala	
+ikea	
 ikea bistro	
 ikea cafe	
 ikea planning studio	
@@ -14181,14 +16268,22 @@ ikk classic
 ikk die innovationskasse	
 ikk gesund plus	
 ikk sudwest	
+ikks	
+iktisatbank	
 il fornaio	
 il forno	
 il makiage	
 il pane quotidiano	
+iliad	
+ilovekickboxing	
+ilusion	
 image studios	
+imaginarium	
 imagine schools	
 imd berlin	
+imerco	
 imex banka	
+immergrun	
 imo car wash	
 imos pizza	
 impact hub	
@@ -14196,6 +16291,11 @@ imperial hearing
 import parfumerie	
 impursa s a	
 in n out burger	
+inbet	
+inbursa	
+incoop	
+incredible	
+indego	
 independent electric	
 independent order of odd fellows	
 india post payments bank	
@@ -14209,54 +16309,148 @@ indian overseas bank
 indiana beareau of motor vehicles	
 indiana cafe	
 indiana pacers bikeshare	
+indigo	
 indigo sun	
 indira canteen	
+indiska	
+indochino	
+indomaret	
+indosat	
 indosat ooredoo	
+indra	
 indusind bank	
+industrie	
+infiniti	
+informa	
 ing bank slaski	
+ingles	
 ingles gas express	
+inglot	
+ingo	
+injoy	
 injoy fitness	
+inkafarma	
+inmedio	
+inmotion	
+innisfree	
 innkeepers collection	
+inno	
+innogy	
 innogy bucherschrank	
 innside by melia	
+inovine	
 inox leisure	
+inpost	
+inps	
 ins market	
 ins mercato	
+insaoil	
+inside	
+insomnia	
 insomnia cookies	
+instabox	
+instacoin	
 instituto de prevision social	
+instrumentarium	
+instyle	
 insurance navy brokers	
 inter cars	
 inter rapidisimo	
+interaction	
+interbank	
+interceramic	
+intercityhotel	
+intercontinental	
+interdiscount	
+interflora	
+intermarche	
 intermarche contact	
 intermarche drive	
 intermarche express	
 intermarche hyper	
 intermarche super	
+international	
 international asset bank	
 international clothiers	
+interspar	
 interspar restaurant	
+intersport	
 intersport elverys	
 interstate batteries	
+intertop	
+intertoys	
 intesa sanpaolo	
+intime	
+intimissimi	
 intimissimi uomo	
+intratuin	
+inver	
+invia	
+invivo	
+inwi	
+inxpress	
+ionity	
+iparquestreet	
+ipeople	
+iper	
+iperal	
+ipercoop	
 ipic theaters	
+ipiranga	
+iplace	
+ippudo	
 iq laser vision	
+iqos	
+irbis	
+irby	
+iris	
 irish multiplex cinemas	
 iron mountain	
 iron skillet	
+irving	
+isbank	
+isbike	
+isei	
+ishavsveien	
 ishop mixup	
+isku	
+iskur	
 islamic relief	
 island poke	
+islands	
+ismash	
 istanbul halk ekmek	
 istarska kreditna banka umag	
+istikbal	
+istorage	
+istores	
+istudio	
+istyle	
+isuzu	
+itaka	
+italiannis	
+italmark	
+italtile	
+itau	
 itau corpbanca	
 itau unibanco	
 itcard s a	
+itella	
 its boba time	
 its fashion	
 its fashion metro	
 its skin	
+itstyle	
+itsu	
 itsy by treebo	
+iveco	
+ivelo	
+ivory	
+ixina	
+izac	
+izod	
+izycoffee	
+izzi	
 izzos illegal burrito	
 j a russel	
 j alexanders	
@@ -14268,19 +16462,26 @@ j m weston
 j mclaughlin	
 j t banka	
 j w lees	
+jacadi	
 jack astors	
 jack in the box	
 jack jones	
 jack stack barbecue	
 jack wills	
 jack wolfskin	
+jacks	
 jacks casino	
 jackson hewitt	
+jacksons	
 jacques wein depot	
 jacqui e	
 jaeger lecoultre	
+jaguar	
+jaloucity	
 jamaica blue	
+jamba	
 james avery jewelry	
+jamin	
 jammu and kashmir bank	
 jan aushadhi	
 jan linders	
@@ -14288,16 +16489,25 @@ jana small finance bank
 janie jack	
 janji jiwa	
 jannys eis	
+jardiland	
+jared	
 jaro pawnshop	
+jasmil	
 jasons deli	
 java house	
+jawa	
 jawahar navodaya vidyalaya	
+jawoll	
 jax tyres auto	
 jay jays	
 jaya grocer	
+jaycar	
 jazen tea	
+jazzercise	
 jb hi fi	
 jb martin	
+jcdecaux	
+jcpenney	
 jcpenney optical	
 jd gyms	
 jd sports	
@@ -14306,23 +16516,35 @@ jean coutu
 jean louis david	
 jeans centre	
 jeans fritz	
+jeanswest	
+jeep	
 jeff de bruges	
 jellis craig	
 jem fix	
 jenis splendid ice creams	
+jenningsbet	
 jenny craig	
+jennyfer	
 jenos pizza	
 jeremiahs italian ice	
+jernia	
 jeromes furniture	
 jersey mikes subs	
 jesolo ambient bike	
+jessops	
+jetoil	
 jets pizza	
+jetti	
 jetts fitness	
 jewel cafe	
 jewel osco	
+jewson	
 jhoots pharmacy	
+jiffy	
 jiffy lube	
 jiffy mart	
+jigsaw	
+jijonenca	
 jil sander	
 jim n nicks	
 jimboys tacos	
@@ -14330,19 +16552,24 @@ jimmy choo
 jimmy fairly	
 jimmy johns	
 jimmy the greek	
+jins	
 jinya ramen bar	
 jio bp	
 jj bean	
 jo joe	
 jo malone	
 joann fabrics and crafts	
+jobcenter	
 jobcentre plus	
+jockey	
 joe fresh	
 joe jennings	
 joe the juice	
 joes crab shack	
 joes kwik marts	
 joes pizza	
+joey	
+johanniter	
 johanniter unfall hilfe	
 john deere	
 john dorys	
@@ -14357,29 +16584,55 @@ johnny was
 johnnys burger company	
 johns incredible pizza	
 johnson fitness wellness	
+johnsons	
 johnston murphy	
 johnstone supply	
+johnstones	
 johnstones decorating centre	
 jojo maman bebe	
+joker	
+jokers	
+jollibee	
+jollyes	
+jonak	
 jones bootmaker	
 jones chapman	
 jos a bank	
 jos alukkas	
 josco jewellers	
+jotun	
+joueclub	
+joules	
+journeys	
 journeys kidz	
+joyalukkas	
 joys tacos	
 jozsefvaros parkolas	
+jtaca	
 juan fornes fornes s a	
 juan pollo	
 juan valdez cafe	
+jucy	
 jugo juice	
+juguettos	
 juice it up	
 juice press	
+juiceland	
+jula	
+jules	
+julias	
 julien dorcel	
+julies	
 julius meinl	
+jumbo	
 jumbo king	
 jump juice	
+junge	
 junited autoglas	
+jureskogs	
+jurki	
+jurlique	
+jusan	
 just bake	
 just cuts	
 just eat cycles	
@@ -14388,8 +16641,11 @@ just over the top
 just salad	
 just sports	
 just watches	
+justice	
+justpark	
 juwelier kraemer	
 jw marriott	
+jysk	
 jyske bank	
 k citymarket	
 k h bank	
@@ -14404,77 +16660,150 @@ k supermarket
 k u backerei	
 k1 speed	
 kaady car wash	
+kaatizone	
+kadoil	
+kaes	
+kahoots	
 kahve dunyas	
+kaisercraft	
 kaisers gute backstube	
 kakadu zoo	
+kakto	
 kal tire	
 kaliski rower miejski	
+kalunga	
 kalyan jewellers	
+kamax	
 kamera express	
 kamp k9	
+kamps	
 kangaroo express	
 kangourou kids	
+kanizsabike	
 kannam chicken	
 kanti sweets	
+kantor	
+kanzelsberger	
+kanzler	
+kaoil	
+kaporal	
+kappahl	
+karcher	
 karen millen	
+kari	
 kari kids	
 karl lagerfeld	
 karl marc john	
 karlovacka banka	
 karlsruher verkehrsverbund	
+karma	
 karma automotive	
 karnataka bank	
 karnataka gramin bank	
 karnataka vikas grameena bank	
+kartell	
 karur vysya bank	
+karwei	
 kasa stefczyka	
+kasanova	
+kaspas	
 kaspi kz	
 kassir ru	
+kastrati	
 kate spade new york	
+kathmandu	
+katies	
+kauai	
 kaufhaus stolz	
+kaufland	
 kawartha credit union	
+kawasaki	
 kay jewelers	
+kazanexpress	
+kbtr	
 kbz bank	
+kcell	
+kearney	
+keatons	
 kebab king	
+kebhouze	
+keedo	
+keepcool	
+keim	
+kekale	
 kekes breakfast cafe	
+kelebek	
 keller williams realty	
 kelly moore paints	
 kelly services	
 kellys cajun grill	
+kelseys	
+kempinski	
 kendra scott	
 kendriya vidyalaya	
 kennards hire	
 kennards storage	
 kenny rogers roasters	
 kent kwik	
+kentbank	
+kenzo	
 kerala co operative milk marketing federation	
 kerala financial corporation	
 kerala gramin bank	
 kerala state financial enterprises	
 kerama marazzi	
 kernels popcorn	
+keropetrol	
 keshet teamim	
 keszthely parkolas	
+ketal	
+ketterthill	
 keuken kampioen	
+keurslager	
 key food	
+keybank	
+keyline	
+keyme	
+keystore	
 keystore express	
 keystore more	
 keywest inn	
 kfl supermarkets	
+khadim	
+khadims	
 ki re i	
+kiabi	
+kibek	
+kicks	
 kid interi r	
+kidango	
+kido	
 kids empire	
 kids first swim school	
 kids first swim schools	
 kids foot locker	
 kids r kids	
+kidsfirst	
 kidsfirst kindergartens	
+kidstrong	
+kidstuff	
+kiehls	
 kielecki rower miejski	
 kieser training	
 kiko milano	
+kilimanjaro	
+kiloutou	
+kilwins	
 kimia farma	
+kimpton	
+kims	
 kims convenience store	
 kind horgerate	
+kindercare	
+kinderzwerfboek	
+kinderzwerfboekstation	
+kinekus	
+kinepolis	
 king jouet	
 king kebab	
 king of donair	
@@ -14482,22 +16811,45 @@ king pie
 king soopers	
 king soopers marketplace	
 king taco	
+kings	
 kinki kappers	
 kinney drugs	
 kino za rogiem	
+kinokuniya	
+kiosk	
 kiosque lonase	
+kipa	
+kipling	
+kipp	
+kippie	
 kirana pasal	
+kirin	
 kirkens korsh r genbrug	
+kirklands	
+kitanda	
 kitchen collection	
 kitchen connection	
 kitchen stuff plus	
 kitchen warehouse	
+kitchn	
+kitea	
+kiwi	
+kiwibank	
+kiwoko	
 kjell company	
 kk super mart	
+klara	
+klas	
+klass	
 kleider bauer	
 kleins backstube	
+klier	
 klier hair world	
+klipp	
+kluswijs	
 km prona	
+kmart	
+knappschaft	
 knight frank	
 knights inn	
 knights of columbus	
@@ -14509,57 +16861,131 @@ koa kampground
 koa resort	
 koala tours	
 koberce trend	
+kobil	
+kocca	
+kochloffel	
+koctas	
 kodak express	
+kodi	
 kodin terra	
+koenigsegg	
 kofteci yusuf	
 koh i noor	
+kohler	
+kohls	
 koi auto parts	
+kokoriko	
+kokoro	
+kolesce	
 kolle zoo	
+kolls	
+kolpingwerk	
+kolporter	
+komagene	
 komenda powiatowa panstwowej strazy pozarnej	
 komercni banka	
+komfort	
+komilfo	
+komputronik	
 komunalna poistovna	
 komunikacja miejska w szczecinku	
 kona grill	
 koninski rower miejski	
+konrad	
+konsum	
 konsum dresden	
 konsum leipzig	
+konzum	
+koodo	
+kookai	
 kool smiles	
+koopbank	
+kooperativa	
+koops	
 kop kande	
+kopenhagen	
 kopi kenangan	
+kople	
+kormanyablak	
+koroshi	
+korperformen	
+korzinka	
 kosan gas	
 koszalinski rower miejski	
 kotak mahindra bank	
+kotipizza	
+koton	
+kotsovolos	
+kpmg	
 krakowski bank spo dzielczy	
+kralupol	
 kramer pferdesport	
+krasplat	
 krass optik	
 kreation organic	
+kreatos	
+kredobank	
+krefel	
+kremmerhuset	
 krishi bhavan	
 krispy kreme	
 krispy krunchy chicken	
+krist	
+kroger	
 kroger marketplace	
 kroger pharmacy	
+kronan	
 kronans apotek	
+kropka	
+krotower	
+krowarzywa	
+krskolesom	
+kruidvat	
+krumet	
+krys	
+krystal	
+ksfe	
 kta super stores	
+kubenz	
 kuchen aktuell	
 kuchen schaffrath	
+kuchenland	
+kuchentreff	
 kuda bank	
 kuda microfinance bank	
+kuhn	
+kujten	
+kulikov	
+kult	
 kum go	
+kumon	
 kung fu tea	
 kuntokeskus liikku	
 kunz pressing	
+kuoni	
 kura sushi	
 kurt geiger	
+kurtosh	
 kusmi tea	
+kutchenhaus	
+kutxabank	
+kuups	
 kuups design international sl	
 kuveyt turk	
+kuzina	
 kvety victor	
+kvickly	
+kvik	
 kvv nextbike	
+kwalitaria	
+kwantum	
 kwik fill	
 kwik fit	
 kwik shop	
 kwik star	
 kwik trip	
+kwikspar	
+kyriad	
 l l bean	
 l l drive inn	
 l l hawaiian barbecue	
@@ -14621,58 +17047,104 @@ la talemelerie
 la vie claire	
 la vie en rose	
 la z boy	
+labcorp	
+labici	
+labigi	
+laboo	
 laboral kutxa	
 laboratoire de biologie medicale	
 laboratoires reunis	
 laborizon maine anjou	
 laborizon maine anjous	
+labouest	
+labquest	
+lacolada	
+lacoste	
+lada	
+ladbrokes	
+laderach	
 ladoga wine	
 lady foot locker	
 lady stretch	
+lafayette	
 lafleur restaurant	
+laforet	
 lagence automobiliere	
 lager 157	
+lagerbox	
+lagerhaus	
+lagkagehuset	
+lagler	
 lake michigan credit union	
 lake oil	
+lakeland	
+lakme	
+laline	
+lalux	
+lamborghini	
+lamoda	
 lamps plus	
+lancia	
 land rover	
 landbackerei schmidt	
+landbank	
+landi	
 landmark cinemas	
 landmark credit union	
 landmark theatres	
 lane bryant	
 langham hotels resorts	
+lanidor	
 lanka ioc	
+lantana	
+laparet	
+lapeyre	
 lappart fitness	
+lapperre	
 lara bags	
 laredo taco company	
 larosas pizzeria	
 larrys giant subs	
+lartigiano	
 las iguanas	
 las palmas food centre	
 laser eletro	
 laser game evolution	
 laser love	
+laseraway	
 lasik md	
+lasikplus	
 last minute tour	
+latelier	
 latelier papilles	
+lats	
 latvijas nafta	
 latvijas pasts	
 latvijas propana gaze	
+laugfs	
 laugfs petroleum	
 laughing planet	
+laura	
 laura ashley	
 laura ashley home	
 laura secord	
 laurier optical	
 lavanderia 60 minutos	
+lavazza	
+laverap	
 laverty pathology	
+lavomatic	
+lawson	
 lawson 108	
 lawson store 100	
 lawson toks	
+lazurit	
 lazy dog	
 lb bulgaricum	
 lc waikiki	
+lcbo	
+lcnb	
+ldlc	
 le biscuit	
 le chateau	
 le chocolat alain ducasse	
@@ -14694,9 +17166,13 @@ le tacos de lyon
 le temps des cerises	
 le velo	
 le velo par tbm	
+leader	
 leader price	
+leaders	
 leau vive	
+lebenshilfe	
 lecar store	
+lecot	
 ledo pizza	
 lee cooper	
 lee valley	
@@ -14707,20 +17183,42 @@ leen bakker
 lees famous recipe chicken	
 lees sandwiches	
 lefkosa turk belediyesi	
+lefties	
 legal sea foods	
+legalwise	
+legend	
 legends barber	
 legible london	
 legion co	
+legit	
 legnicki rower miejski	
+lego	
 lego discovery center	
+legoland	
 legoland discovery center	
 legoland discovery centre	
+leguano	
+leica	
+leifert	
+leightons	
+leiser	
+leitura	
+lekia	
 lemonshark poke	
 lendmark financial services	
+lensa	
+lenscrafters	
+lenskart	
+leon	
 leon de bruxelles	
 leonardo boutique	
 leonardo hotels	
 leonardo royal hotel	
+leonidas	
+leons	
+leos	
+lequipeur	
+lerbolario	
 leroy merlin	
 les burgers de papa	
 les comptoirs de la bio	
@@ -14731,9 +17229,17 @@ les fournils de france
 les petites cantines	
 les petits chaperons rouges	
 les schwab tire center	
+lesekiosk	
 leslies pool supplies	
+levaduramadre	
+levis	
+lewiatan	
+lewis	
 lewis stores	
+lexus	
 leyland sdm	
+libelo	
+liberty	
 liberty bank	
 liberty exclusive showroom	
 liberty group limited	
@@ -14743,11 +17249,18 @@ liberty seguros
 liberty tax	
 liberty travel	
 liberty woman	
+libertyx	
 libraries in clackamas county	
 libraries of eastern oregon	
 library of things	
+libris	
+libro	
 libros libres	
+liconsa	
+lider	
 lider express	
+lidl	
+lids	
 liebeskind berlin	
 lietuvos spauda	
 life care centers of america	
@@ -14757,33 +17270,52 @@ life style sports
 life time	
 life time work	
 life vivara	
+lifecell	
+lifelabs	
+lifeline	
 lifeline shop	
 lifemark physiotherapy	
+lifestyle	
 lifestyle express	
 lighthouse credit union	
 ligier store	
 ligne roset	
 lila backer	
+lili	
 lille vinkel sko	
 lilliput libraries	
 lilliput library	
+lilly	
 lilly pulitzer	
 limasol turk kooperatif bankas	
+limburgia	
+lime	
 lina stores	
+linbike	
+lincoln	
 lincolnshire co op	
+lincraft	
+linde	
 linde welding gas equipment center	
+lindex	
+lindt	
 line x	
 linea directa	
+linella	
 linen chest	
+linvosges	
 lions choice	
 lions clubs international	
 lipoti pekseg	
+liquimax	
 liquor city	
 liquor depot	
 liquor mart	
+liquorland	
 liquorshop checkers	
 liquorshop shoprite	
 lisola dei tesori	
+lissac	
 little big burger	
 little burgundy	
 little caesars	
@@ -14795,29 +17327,52 @@ little sheep
 little short stop	
 little waitrose	
 liu jo	
+live	
+livera	
+liverpool	
+livio	
+livique	
+lizarran	
 lj hooker	
 ljekarna jadran	
 ljekarna joukhadar	
 ljekarna pablo	
+llaollao	
+lloyd	
 lloyds bank	
 lloyds pharmacy	
 loaf n jug	
+loandepot	
 loblaw pharmacy	
+loblaws	
+localiza	
+locatel	
+loccitane	
+locke	
 locker ge	
+lockerpost	
 loco burrito	
+loding	
 lody bonano	
+loetje	
+loft	
 logans roadhouse	
 logis hotels	
+logo	
 logo getranke fachmarkt	
+lohbs	
 lohnsteuerhilfe baden wurttemberg	
 lohnsteuerhilfe bayern	
 lojas americanas	
 lojas colombo	
+loknstore	
 lola nenas	
+lolaliza	
 lolas cupcakes	
 lolli and pops	
 lollipops educare	
 lollipops playland	
+londis	
 london camera exchange	
 london drugs	
 lone star texas grill	
@@ -14825,17 +17380,28 @@ long foster
 long foster real estate	
 long john silvers	
 long mcquade	
+longchamp	
+longdan	
 longhorn steakhouse	
+longines	
+longos	
 longs drugs	
+lonia	
+loombard	
 loop fitness	
+loplabbet	
 lorange bleue	
 lord of the fries	
 lordco auto parts	
+lorena	
 lorna jane	
+loro	
 loro piana	
+losteria	
 loteria la neuquina	
 loterias caixa	
 loterias y apuestas del estado	
+lotos	
 lotos optima	
 lotsa pizza	
 lotte department store	
@@ -14843,7 +17409,11 @@ lotte duty free
 lotte hotel	
 lotte hotels resorts	
 lotte mart	
+lotteria	
+lotto	
+lotus	
 lotus five star	
+lotuss	
 lotuss go fresh	
 lou malnatis pizzeria	
 louis copeland and sons	
@@ -14853,32 +17423,64 @@ louis pion
 louis vuitton	
 louisiana cat	
 louisiana famous fried chicken	
+lounges	
 lova yatak	
+lovable	
 love republic	
+loves	
 loves truck care	
+lovesac	
 loving hut	
+lovisa	
 lowen play	
 lowenbacker schaper	
+lowes	
 lowes foods	
 lowes market	
+loxam	
+loxion	
 loyal order of moose	
 lp express	
+lpbank	
 lpg biomarkt	
+ltur	
 lubelski rower miejski	
+lubika	
+lubys	
+luca	
+lucardi	
+luciano	
+lucid	
 lucid motors	
 lucilles smokehouse bbq	
+luckia	
 luckin coffee	
+lucky	
 lucky brand	
 lucky sushi	
 luis pina s a	
 luisa spagnoli	
+lukoil	
+lukullus	
 lulu hypermarket	
+lululemon	
+lumas	
 lumber liquidators	
+lumen	
+lumimart	
 luminor bank	
+luna	
 lunch garden	
+lundahoj	
+lupa	
+lupo	
+lush	
+luthy	
 luthy balmer stocker	
+luxgen	
 luzerner kantonalbank	
 lviv croissants	
+lyft	
 lyft bike	
 lynk co	
 lynx optique	
@@ -14896,31 +17498,59 @@ m stand
 m t bank	
 ma ferme en ville	
 ma pka express	
+maaco	
+maaf	
+maag	
 mac cosmetics	
 mac geiz	
 mac oil	
 macallister cat	
 macdonald hotels	
+mace	
+macewen	
+macfit	
 machi machi	
+macif	
+mackage	
+macpac	
+macro	
+macrocenter	
 macs sushi	
+macstore	
+macu	
 macu tea	
+macys	
 macys backstage	
 mad butcher	
 mad mex fresh mexican grill	
 mad science	
 madame coco	
 madame frigo	
+madeiramadeira	
+madero	
+madewell	
 madhyanchal gramin bank	
 madison reed	
+mado	
+madura	
+maes	
 mag presse	
 magasin vert	
 magazine luiza	
+magenta	
 maggianos little italy	
 magic form	
+magicuts	
+magnet	
+magnum	
+mago	
 maharashtra gramin bank	
 maharishi vidya mandir	
+mahogany	
 maid rite	
+maidenform	
 maidenhead aquatics	
+maif	
 mail boxes etc	
 main event	
 mainstay suites	
@@ -14937,32 +17567,60 @@ maison margiela
 maison planchot	
 maisons du monde	
 maisto prekes	
+maje	
+majestic	
 major cineplex	
 mak by	
 mako cake and bakery	
+makovec	
+makro	
 malabar gold and diamonds	
+malanka	
 malcolm barnecutt	
 malin goetz	
+malitel	
+malmaison	
+maloa	
 malteser hilfsdienst	
+malvon	
+malwee	
+malzers	
 mama roma	
 mama shelter	
 mamas papas	
+mana	
+manaco	
 manappuram general finance and leasing	
 manchu wok	
 mandarin oriental hotel	
+mandee	
 mandis pharm	
 manege a bijoux	
+manfield	
 mang inasal	
 mangeons frais	
+mango	
 mango mango dessert	
 manhattan bagel	
+mani	
+mania	
 mania print	
 manitoba liquor lotteries corporation	
+manix	
 manner coffee	
 manners harrison	
 manolo bakes	
+manor	
+manpower	
+manufactum	
+manufaktura	
+manyavar	
+mapco	
+mapfre	
 maple bear	
 maple street biscuit company	
+maquinitas	
+marathon	
 marathon sports	
 marble slab creamery	
 marc cain	
@@ -14972,19 +17630,31 @@ marc orian
 marche adonis	
 marco aldany	
 marcos pizza	
+marcs	
 marcs pharmacy	
 marcus cinema	
+mardens	
+maredo	
+marella	
+margaritas	
 margherita conad	
 margin free market	
 marianos fresh market	
 marie blachere	
 marie callenders	
 marie curie	
+mariette	
+marimekko	
 marina rinaldi	
 marine credit union	
 marine layer	
+marinemax	
 mariner finance	
+marionnaud	
+marisa	
+marjane	
 mark formelle	
+markant	
 market basket	
 market in	
 market liquors	
@@ -14995,12 +17665,23 @@ market street
 market x rdalan	
 marketplace fresh	
 markgrafen getrankemarkt	
+markham	
+marko	
+marks	
 marks pizzeria	
 marks spencer	
 markt backerei	
+marktkauf	
+marmalato	
 marquardt kuchen	
+marriott	
 marriott executive apartments	
 marriott vacation club	
+marrybrown	
+marshal	
+marshalls	
+marskramer	
+marstons	
 martes sport	
 martin auer	
 martin co	
@@ -15009,24 +17690,41 @@ martinizing dry cleaning
 martins bbq	
 martins hotels	
 martins super markets	
+martinus	
 marugame seimen	
 marugame udon	
 maruti suzuki	
 mary browns	
 mary grace	
 maryland fried chicken	
+marypaz	
+mascotte	
+maserati	
+mashreq	
 masiarstvo u byka	
+masqmenos	
 massage addict	
 massage envy	
 massage heights	
 massimo dutti	
 master mechanic	
+mastercuts	
+mastermate	
 mastermind toys	
+masterzoo	
+masymas	
 masymas basic	
 mat star	
+matalan	
+matas	
+match	
 matcha cafe maiko	
 materiel velo com	
 mateus supermercados	
+mathnasium	
+matkroken	
+matmut	
+matoppet	
 matratzen concord	
 matt optik	
 matto espresso	
@@ -15035,8 +17733,13 @@ mattress firm
 mattress firm clearance	
 mattress warehouse	
 mattress world northwest	
+maty	
+mauboussin	
+maurices	
 mav jegy es berletkiado automata	
 maveli store	
+maverik	
+mavi	
 mavis discount tire	
 mavis tires brakes	
 max brenner	
@@ -15048,61 +17751,142 @@ max mara
 max mart	
 max spielmann	
 max stock	
+maxbet	
+maxbo	
+maxcolchon	
+maxi	
 maxi bazar	
 maxi dia	
 maxi ica stormarknad	
 maxi kiosco	
 maxi zoo	
+maxikiosco	
+maxilivres	
 maxim crane works	
+maxima	
 maxima x	
 maxima xx	
 maxima xxx	
+maximarkt	
+maxis	
+maxmarket	
+maxol	
 maxs restaurant	
+maxvalu	
 maxx coffee	
+maxxmart	
+maybank	
 mayers markenschuhe	
+mayersche	
 mayfair town country	
+mayoral	
+mazda	
+mazzios	
+mbank	
 mbh bank	
 mbo cinemas	
 mcalisters deli	
+mcarthurglen	
 mcarthurglen designer outlet	
+mccafe	
 mccormick schmicks	
+mccoys	
+mcdonalds	
 mcdonalds playplace	
+mcfit	
+mcgrath	
+mckeown	
 mckeown cardfuel 24 7	
 mckinsey company	
+mclaren	
+mcmakler	
+mcmenamins	
+mcoptic	
+mcpaper	
+mctrek	
 md now urgent care	
 me by melia	
 me spa	
 mealtime malatang	
 meat liquor	
 mec mountain equipment company	
+meca	
 mecca bingo	
 mechta kz	
+mecklenburgische	
 meda kuchenfachmarkt	
+medco	
 media expert	
 media home	
+mediamarkt	
+mediaworld	
+medibank	
 medicap pharmacy	
+medicine	
+medimax	
+mediprix	
+mediq	
+medirite	
+mediterraneo	
+medivet	
 medor et compagnie	
+medplus	
+meest	
 meet fresh	
 meezan bank	
+meffert	
+mega	
 mega device	
 mega image	
 mega maxi	
 mega soriana	
+megacable	
+megamatte	
+megarama	
+megasave	
+megasport	
+megatone	
+megatop	
+megazoo	
+mego	
+meijer	
 meijer express	
 meijer pharmacy	
+meindentist	
+meineke	
+meininger	
+meiob	
 meizhou dongpo	
+mekonomen	
 melanie lyne	
 melbourne bike share	
+melcom	
+melia	
+melissa	
 mellow mushroom	
+memphis	
+menards	
+mencap	
+menchies	
 mendocino farms	
 meness aptieka	
+menkind	
 mens wearhouse	
+meny	
+mephisto	
+meps	
 mercado extra	
+mercadona	
+mercantil	
+mercator	
 mercator bucherschrank	
 mercedes benz	
+merchants	
+mercure	
 mercury drug	
 meridian credit union	
 meridian energy	
+meridianbet	
 merit dental	
 merkez eczanesi	
 merkur slots	
@@ -15111,16 +17895,30 @@ merle norman
 merle norman cosmetics	
 merlin cinemas	
 merlin entertainments	
+meroil	
+merrell	
+merrill	
 merrill lynch wealth management	
 merry maids	
 merryhill preschool	
 merryhill school	
 merve eczanesi	
+merzenich	
 mes demoiselles paris	
 meson sandwiches	
+mesopotamia	
+mesra	
+messer	
+messika	
+messina	
 mester gr nn	
 mesto trnava	
+meta	
 metairie bank	
+metalac	
+metan	
+metano	
+metro	
 metro bank	
 metro bike share	
 metro by t mobile	
@@ -15131,53 +17929,98 @@ metro mattress
 metro petroleum	
 metro self storage	
 metro supermarket	
+metrobank	
+metromart	
+metropolitan	
+metropolradruhr	
+metrorower	
+metrovelo	
+metss	
 meu super	
 meubles gautier	
 meubles leon	
 meuh restaurant	
+mevo	
+mexx	
+mezeh	
 mezeh mediterranean grill	
 mfo matratzen	
+mgallery	
 mi bici tu bici	
 mi bodega aurrera	
 miami grill	
+mibanco	
+mibici	
+mica	
 mica hardware	
 michael hill	
 michael kors	
+michaels	
 michels patisserie	
 michigan cat	
 michigan secretary of state	
 michigan self service station	
 micro center	
+micromania	
+microtel	
 microtel inn suites	
+midas	
 midcounties co operative	
+middys	
 midfirst bank	
 midwest dental	
 midwest title loans	
 mie gacoan	
 miejski zak ad komunikacji	
+miele	
+mifarma	
 mighty quinns	
 mighty taco	
+migrol	
 migrol car wash	
+migrolino	
+migros	
 migros bank	
 migros jet	
 migros restaurant	
 migros take away	
+mika	
+mikel	
+mikes	
+mikona	
+mikucha	
+miladys	
 milan laser hair removal	
+milano	
 milano pizzeria	
+milar	
+milavitsa	
+mildreds	
 miles morgan travel	
+milestones	
+milios	
 milk agro	
+milkau	
 milky lane	
 milky moo	
+millennium	
 millennium bank	
 millennium bcp	
 miller carter	
 miller paint	
+millers	
 millers ale house	
+millets	
 millies cookies	
+milma	
 milos hamburgers	
 mimaru apartment hotel	
+mimco	
 mimis cafe	
 min k bmand	
+mind	
+minelli	
+mini	
 mini cite	
 mini extra	
 mini mall storage	
@@ -15186,17 +18029,30 @@ mini melts
 mini mix	
 mini storage depot	
 mini top	
+minibib	
 minibib torhout	
+minibieb	
+minim	
+minimart	
+minimax	
+minipreco	
+miniso	
+ministop	
+minit	
 minit mart	
 mint velvet	
 minute burger	
 minute key	
+minuteclinic	
 minuteman press	
 mio amore	
 miracle ear	
+mirialis	
+misako	
 mise au green	
 misr petroleum	
 miss millies	
+missha	
 mission bbq	
 mission federal credit union	
 missouri farm bureau insurance	
@@ -15206,71 +18062,143 @@ mister lady
 mister minit	
 mister spex	
 mister transmission	
+mitra	
 mitre 10	
 mitre 10 mega	
+mitsubishi	
+mitsukoshi	
 mitsuwa marketplace	
 mittelbrandenburgische sparkasse	
 mix markt	
 mix mateus	
+mixit	
+mixue	
 mixue ice cream tea	
+mixxo	
 mizoram rural bank	
 mizzonis pizza	
 mk restaurants	
 mleczarnia jerozolimska	
 mlin i pekare	
+mlinar	
 mm migros	
+mmartan	
 mo kranj	
 mo mo paradise	
 mo velenje	
+mobalpa	
 mobel boss	
 mobel kraft	
 mobel martin	
+mobelix	
+mobexpert	
+mobi	
+mobibike	
+mobicascais	
+mobil	
 mobil 1	
 mobil 1 lube express	
 mobil mart	
 mobile klinik	
 mobile mini	
+mobilezone	
 mobilier de france	
+mobiliti	
 mobility center gmbh	
+mobilonline	
+mobit	
+mobo	
+mochachos	
+mochinut	
 mod pizza	
+modatelas	
 modells sporting goods	
+modelorama	
 modepark rother	
+modis	
+modwash	
 moes italian sandwiches	
 moes southwest grill	
+moeve	
+mogo	
+mohawk	
+mohito	
+moil	
 moj obchod	
+mokpol	
 mol bubi	
 mol plugee	
 mol shop	
+moldcell	
+moldindconbank	
 moldova agroindbank	
 mole valley farmers	
 molly maid	
 molton brown	
+momax	
+momen	
+momentea	
+momento	
+momoni	
 momotaro jeans	
 monarch dental	
 monceau fleurs	
+moncler	
+mondadori	
+mondi	
 mondial pare brise	
 mondial relay	
 mondial tissus	
 mondo convenienza	
+mondou	
+mondovelo	
 mondovi dental	
 moneta money bank	
 money mart	
+moneyget	
+moneygram	
+moneypass	
+moneytree	
+monge	
+monginis	
 monicals pizza	
+monki	
+monnari	
+monop	
 monopattini elettrici bit mobility la spezia	
+monoprix	
 monro muffler brake	
 monsieur meuble	
 monsieur store	
+monsoon	
+montanas	
+montblanc	
 monte dei paschi di siena	
+montepio	
+monter	
 montres and co	
 moo moo	
 moo moo meet whine	
+mooboo	
+mooch	
+moores	
 moose lodge	
+moov	
+moovo	
+mooyah	
 mor furniture	
+morawa	
+more	
+moreboards	
+morgan	
 morgan jewelers	
 morgan lewis bockius	
 morgan morgan	
 morgan services	
 morgan stanley	
+morleys	
+morphe	
+morrisons	
 morrisons cafe	
 morrisons daily	
 morrisons pharmacy	
@@ -15278,23 +18206,46 @@ morton williams
 mortons grille	
 mortons the steakhouse	
 moser trachtenwelt	
+moses	
+moshulu	
 moss bros	
+mostaza	
 motel 6	
 motel one	
 mother dairy	
+mothercare	
 motherhood maternity	
 motion industries	
+motivi	
 motor parts direct	
+motorstar	
+motortrade	
+motrio	
+motto	
 mountain america credit union	
 mountain mikes	
 mountain warehouse	
+mountfield	
 mouvement emmaus	
+movado	
 move yourself	
+movenpick	
 movenpick cafe	
+movida	
 movie tavern	
+moviecom	
 movilidad urbana sostenible sl	
+movistar	
+movix	
+mowgli	
 mowgli street food	
+moxies	
+moxy	
+moya	
+moyo	
+mozzart	
 mpk lublin	
+mpreis	
 mr almond	
 mr big tall	
 mr biggs	
@@ -15319,6 +18270,7 @@ mr sub
 mr tire	
 mr wash	
 mr wish	
+mrmax	
 mrs fields	
 mrs sporty	
 ms mode	
@@ -15330,25 +18282,44 @@ muebles dico
 muffin break	
 mugg bean	
 muj obchod	
+muji	
+mulberry	
+muller	
 muller egerer	
+multicine	
+multikino	
+multiopticas	
+multipharma	
+multipolster	
+multivlaai	
 munchner merkur	
 munchner verkehrsgesellschaft	
 munchs supply	
 mundo verde	
+munich	
 municipalidad de rosario	
 murat eczanesi	
+murco	
 murphy express	
 murphy usa	
 music arts	
+musimundo	
+musmanni	
+mustang	
 mustang cat	
+musterring	
 musti ja mirri	
 muthoot finance	
 mutt mitt	
 mutua madrilena	
 mutual of omaha	
 mutuelle de poitiers assurances	
+muybici	
+muziker	
 muzz buzz	
+mvbike	
 mvg rad	
+mvgmeinrad	
 my auchan	
 my dentist	
 my eyelab	
@@ -15360,8 +18331,15 @@ my place hotel
 my place hotels	
 my post 24	
 mycar tyre auto	
+mydentist	
+mydin	
+myer	
+myeyedr	
+myflexbox	
 mynews com	
 myplace selfstorage	
+myrorna	
+myshoes	
 myungrang hotdog	
 n c machinery	
 n family club	
@@ -15369,21 +18347,40 @@ n kolay
 n rbutikken	
 n sport	
 na hoku	
+nabibajk	
+nabu	
+nacex	
 nacional monte de piedad	
 naf naf	
 naf naf grill	
+naftal	
+nafte	
 nah frisch	
 nah und gut	
+naheva	
+nahkauf	
 nails for you	
+naima	
 nainital bank	
+naivas	
 nam a bank	
+namco	
 name it	
+namur	
+nandini	
+nandos	
 nanu nana	
 napa auto parts	
 napa autocare center	
+napapijri	
+narvesen	
 nasa federal credit union	
+nasona	
 nasona oil	
 nasz sklep	
+natalys	
+nathans	
+national	
 national bank	
 national bank of egypt	
 national bank of kuwait	
@@ -15400,31 +18397,59 @@ national tiles
 national tyres and autocare	
 national windscreens	
 nations giant hamburgers	
+nationwide	
 native grill wings	
 natur house	
+natura	
 natural grocers	
 natural lawson	
+naturalia	
+naturalizer	
+naturals	
+naturasi	
 nature decouvertes	
 nature republic	
 natures basket	
+naturkompaniet	
+natuzzi	
+natwest	
+nautica	
 navy federal credit union	
+nayara	
 nb serwis	
 nbt bank	
 ncf living	
 near east bank	
+neat	
+nectar	
+nedbank	
 nederlandse spoorwegen	
+needs	
 neethi medical store	
 neiman marcus	
 nekter juice bar	
 nelson alexander	
 nelson schoenen	
 nemzeti dohanybolt	
+neoness	
+neonet	
+neopunkt	
+neos	
 nero express	
+nespresso	
 nest bank	
+neste	
 neste k	
+nestenn	
+neto	
+netonnet	
+netto	
 netto city	
 netto getranke discount	
 netto marken discount	
+nettorama	
+neuhaus	
+neuroth	
 nevada department of motor vehicles	
 nevada dmv now	
 new balance	
@@ -15450,9 +18475,15 @@ new york pizza
 new york state department of motor vehicles	
 new york state dmv now	
 new yorker	
+neway	
+newdays	
+newspower	
+nexity	
+next	
 next home	
 next level	
 next level burger	
+nextbike	
 nextbike cy ltd	
 nextbike gzm	
 nextbike niederosterreich	
@@ -15462,28 +18493,43 @@ nh collection hotels
 nh hotel	
 nh hotels	
 nh lottery	
+nhow	
 nicci boutiques	
 nice to meet you hot pot	
+nicholsons	
 nick scali	
 nick the greek	
+nicolas	
 nicolet national bank	
 nidwaldner kantonalbank	
 nieruchomosci i op aty lokalne	
 night n day	
+nightowl	
+nike	
 nike clearance store	
 nike community store	
 nike factory store	
 nike well collective	
 niko and	
+nikolab	
+nilgiris	
+nille	
 ninety nine restaurant pub	
+ninkasi	
+ninso	
 nio house	
 nio power	
 nio power charger	
 nio power destination	
 nio power swap	
 nio space	
+nisa	
 nisa extra	
 nisa local	
+nissan	
+nissei	
+nissen	
+nitori	
 nl international	
 nlb banka podgorica	
 nm money	
@@ -15492,16 +18538,35 @@ nmc cat
 no frills	
 no1 currency	
 noahs bagels	
+nobis	
+nobu	
+nocibe	
 noel leeming	
+nomago	
+nomi	
+nonsolosport	
 noodle box	
 noodle canteen	
 noodle king	
 noodles company	
+norah	
+norauto	
 norbys farm fleet	
 nord ostsee sparkasse	
+nordea	
 nordic wellness	
+nordoel	
+nordsee	
+nordstrom	
 nordstrom rack	
 norfa xl	
+norgesgruppen	
+noriel	
+norisko	
+norkys	
+norli	
+norma	
+normal	
 north coast	
 north dakota department of transportation	
 north dakota mv express	
@@ -15517,63 +18582,117 @@ northwest self storage
 northwestern medicine	
 northwestern mutual	
 notebooksbilliger de	
+notemachine	
+notes	
 nothing bundt cakes	
+nouria	
 nous anti gaspi	
 nouvelles frontieres	
+nova	
 nova poshta	
+novabank	
+novo	
 novo banco	
+novotel	
+novus	
 novus glass	
 novus home mortgage	
+nowa	
 nowodworski rower miejski	
+nravizza	
 nravizza pizza	
 nsk trade city	
+nslc	
 ntt docomo	
 ntuc fairprice	
 nu health food	
 nu metro	
 nu metro cinemas	
+nuance	
 nudie jeans	
 nuffield health fitness wellbeing	
 num pang	
+numark	
 number one shoes	
 nuna lie	
 nur eczanesi	
 nur hier	
+nurbank	
+nurnberger	
+nusenda	
+nutrisa	
 nutrition house	
+nuttea	
+nuvolari	
+nvision	
 nvision eye centers	
+nybolig	
 o boticario	
 o k serwis	
 o save	
 o store	
 oak furnitureland	
 oakberry acai bowls	
+oakley	
 oakley vault	
 oaks hotels resorts suites	
+oamtc	
+oasis	
 oba market	
+obcz	
+oberbank	
+oberweis	
+obriens	
 obs bygg	
 obwaldner kantonalbank	
+ocaso	
+ocbc	
 ocbc bank	
+occident	
+occidental	
 occidental de descuento	
+occu	
 ocean basket	
 ocean state job lot	
+ocharleys	
+ochaya	
+ochnik	
 ochsner sport	
+octa	
 odd fellows hall	
+odeabank	
+odeon	
+odido	
+odin	
 odisha gramya bank	
+odstore	
 odzki rower publiczny	
+oebel	
+oechsle	
 off white	
 offentlicher bucherschrank	
+offertissima	
+office	
 office 1	
 office angels	
 office depot	
 office of the senior citizen affairs	
 office shoes	
+officemax	
+officeworks	
+oficina	
+ofiprix	
+ofotert	
 oggi sorvetes	
 ogi berri	
+ohara	
 ohio bmv express	
 ohio bureau of motor vehicles	
 ohio cat	
 oil changers	
 oil vinegar	
+oilcom	
+oilibya	
 oishi ramen	
 ojos locos sports cantina	
 ok bike	
@@ -15584,9 +18703,15 @@ ok liquor
 ok market	
 ok minimark	
 ok tire	
+okaidi	
+okay	
 okay compact	
+oker	
+okq8	
+okwine	
 okyanus koleji	
 ola energy	
+olbike	
 old chang kee	
 old chicago	
 old country buffet	
@@ -15598,82 +18723,156 @@ old navy
 old second national bank	
 old time pottery	
 old wild west	
+oldboy	
 oldenburgische landesbank	
 oldtown white coffee	
 ole steen	
+olerex	
 oleski rower miejski	
+olijslager	
+olimpica	
+olis	
 olive garden	
 olive young	
 oliver bonas	
 oliver grant	
 oliver peoples	
 olivers super sandwiches	
+olkop	
 ollies bargain outlet	
 olsztynski rower miejski	
+oltre	
+olymp	
 olymp hades	
+olympia	
 olympic casino	
 omaha steaks	
 oman post	
 omar effendi	
+omega	
 omnibsic bank	
 omnibsic bank ghana limited	
+omniplex	
 omniplex cinemas	
+omniva	
+omoda	
 on the border	
 on the run	
+once	
 once upon a child	
 one nz	
 one o one	
 one price coffee	
 one stop	
+one9	
+onebeyond	
+oneill	
+oneills	
 onemain financial	
+onesource	
+onet	
 onezo tapioca	
+only	
 only sons	
 ono hawaiian bbq	
+onpoint	
+onroll	
 onur eczanesi	
 onur market	
+ooba	
+oodji	
+oogwereld	
+ooredoo	
 oowee vegan	
+opel	
 opel rent	
+open32	
+openloop	
+openstreet	
+opet	
+opmar	
+oporto	
+oppo	
+opsm	
+optiblu	
 optic 2000	
 optical center	
 optical express	
 optical superstore	
+opticalia	
+opticlasa	
+opticris	
+optie1	
 optiker bode	
 optikos pasaulis	
+optima	
+optimum	
+optiplaza	
+optus	
+optymo	
 oqtepa lavash	
 or en cash	
+orabank	
+orange	
 orange julius	
 orange leaf frozen yogurt	
 orange mali	
 orange money	
 orangetheory fitness	
+orcanta	
+orchestra	
+oreck	
 oregon beverage recycling cooperative	
 oregon state credit union	
 oreilly auto parts	
 orell fussli	
+oresi	
 oriade noviale	
+orient	
+oriental	
+oriflame	
 origin bank	
 original joes	
 original marines	
 original mattress factory	
 original roadhouse grill	
 original tommys	
+origins	
 orioles nest	
+orion	
+orkan	
+orkin	
+orlen	
 orlen express	
 orlen paczka	
+ormatek	
 oro negro	
+orocash	
+orovivo	
+orpi	
+orsay	
 orscheln farm home	
 orterer getrankemarkt	
 orto smart	
+ortobom	
 osama sushi	
 oscar wylee	
 osher ad	
 oshkosh bgosh	
+osiander	
+osim	
+oskroba	
 oslo bysykkel	
+osmows	
+osprey	
 ostello bello	
+ostermann	
 osterreichische post	
 osterreichisches rotes kreuz	
 ostro bike	
 ostrowski rower miejski	
+osuuspankki	
+otacos	
 other stories	
 otica chilli beans	
 oticas carol	
@@ -15681,68 +18880,112 @@ oticas diniz
 otp bank	
 otp banka	
 otter garden centres	
+otto	
 otto pizza	
+ottos	
 outback steakhouse	
 outdoor supply hardware	
 outdoor warehouse	
+outfit	
 ov fiets	
 ovb holding	
 ovo bikes	
 ovs kids	
+owndays	
+oxalis	
+oxfam	
 oxfam books music	
 oxfam bookshop	
 oxford bookstore	
 oxford learning	
+oxonbikes	
+oxxo	
 oxy med	
+oysho	
 oz design furniture	
+ozeta	
 ozlem eczanesi	
+ozon	
 ozon box	
 ozon rocket	
 ozone bg	
+ozsut	
 p c richard son	
 p f changs	
 p nar eczanesi	
 p ocki rower miejski	
 p terrys	
+paas	
+pablo	
 pac group	
+pace	
+pacheco	
+pacific	
 pacific oil ghana ltd	
 pacific pride	
+packeta	
+packup	
+pacsun	
 paczkomat inpost	
 paddy power	
 paga todo	
 pagliacci pizza	
 pago facil	
+pagro	
 pague menos	
 pak mail	
+paket24	
+paketbox	
+pakkeboksen	
+paknsave	
 paknsave fuel	
+palace	
 palace cinemas	
 palace inn	
 palacio de hierro	
 palais des thes	
 palawan pawnshop	
+pali	
+palink	
 palm beach tan	
 palmer snell	
+palmers	
 palmers brewery	
 palmers gardenworld	
 palms bet	
+pals	
 pam golding properties	
 pam local	
+pami	
 pan de manila	
 pan materac	
 pan pa ya	
 pan pacific	
 pan pek	
+panaceum	
+panago	
+panamericana	
+panarottis	
+pancheros	
 pancheros mexican grill	
 panda express	
 pandayan bookshop	
+pandora	
+panduro	
 panera bread	
+panerai	
 panier sympa	
 panin bank	
+panishop	
 panku streetfood	
+panobianco	
+panos	
 pans company	
 panta rhei	
 pantai timor	
 pantai timor mart	
+pantaloons	
+panvel	
 pao de acucar	
 papa ginos	
 papa johns	
@@ -15756,100 +18999,171 @@ pape machinery construction forestry
 paper kisses	
 paper plus	
 paper source	
+papparich	
+pappert	
+paprika	
+paquetexpress	
 par mar stores	
+paradores	
 parafarmacia conad	
+parallel	
 parc de vaccination betail	
 parcel pending	
 parcours gc	
 pardos chicken	
+parfois	
 parfumerie becker	
 parfumerie pieper	
 paribu cineverse	
+paris	
 paris baguette	
 paris panini	
+parisina	
 park hyatt	
 park inn	
 park plaza	
 park plaza hotels	
 parkdean resorts	
+parkeon	
+parkers	
 parking kitty	
+parkplus	
+parkroyal	
+parkson	
 parr lumber	
 parti communiste francais	
 partner banka	
+partsource	
 party city	
 pasaport pizza	
 pasar ekonomi econsave	
 pascal coste	
+pasibus	
+passaro	
 pasteleria artesanal manolo	
+pastini	
+patagonia	
 patanjali ayurved	
 patanjali store	
+pataugas	
 patek philippe	
 patel brothers	
+pathe	
 pathe gaumont	
+pathward	
 patisserie limburgia	
 patisserie valerie	
 patrizia pepe	
+patroni	
 patty bun	
+paul	
 paul mitchell	
 paul mitchell the school	
 paul smith	
+pausa	
 pavers shoes	
+pavilions	
 paw owicz	
+paydens	
+payless	
 payless shoesource	
+paynet	
+payomatic	
+payten	
 pb poulet braise	
 pb tech	
+pbcom	
+pbike	
+pbteen	
 pc financial	
 pc jeweller	
 pcc community market	
 pcc community markets	
+pcexpres	
 pcso lotto	
+pdsa	
 peacehealth rides	
+peaceminusone	
 peaches cream	
+peachwave	
 peacock store	
+peacocks	
 peak pharmacy	
+pearle	
 pearle studio	
 pearle vision	
 peavey mart	
+pecsa	
 pedalem barcelona	
+pedros	
 peek cloppenburg	
 peets coffee	
+pegadaian	
 pei wei	
+pekara	
+pelayo	
+pelicana	
 pelicana chicken	
+pellini	
+peloton	
 peluqueria low cost	
+pemex	
+pendleton	
 penfed credit union	
 penguin box	
 penn station	
+penneys	
+penningtons	
+penny	
 penovy raj	
+penshoppe	
 penske truck rental	
 penta hospitals	
+penti	
 penzeys spices	
+peopleready	
 peoples bank	
 peoples jewellers	
 pep boys	
 pep cell	
 pep co	
 pep home	
+pepco	
 pepe jeans	
+pepes	
 pepper lunch	
+pepperonis	
 peppes pizza	
+pepsi	
 perfect brows nyc	
 perfect look hair salon	
 perfect look salons	
+perfumania	
+perkins	
 perky blenders	
 permanent tsb	
+pernambucanas	
+perodua	
 perry ellis	
+personal	
+persu	
+pertamina	
+perusahaan	
 pet center	
 pet food express	
 pet planet	
 pet supermarket	
 pet supplies plus	
 pet valu	
+petbarn	
+petco	
 peter alexander	
 peter england	
 peter hahn	
 peter millar	
 peter pane	
 peter piper pizza	
+peterbilt	
 peters gute backstube	
 peterson cat	
 petes market	
@@ -15857,39 +19171,86 @@ petit bateau
 petit palace	
 petit palace hotelity	
 petit pret	
+petland	
+petmall	
+petmania	
+petmark	
+petpeople	
+petro	
 petro canada	
 petro gazz	
 petro seven	
 petro t	
+petrobras	
+petrocat	
+petrocity	
+petroecuador	
+petrol	
 petrol ofisi	
+petrolimex	
+petrolina	
+petrom	
+petromil	
+petromin	
+petron	
 petron gasul	
+petronas	
+petronor	
+petropar	
+petroperu	
+petroprix	
+petrosol	
 pets at home	
 pets corner	
 pets place	
 pets place boerenbond	
 petshop ru	
 petshop science	
+petshotel	
+petsmart	
+petstock	
+petstop	
+petsuites	
+petworld	
+petz	
+peugeot	
+peut	
+pfennigpfeiffer	
+pfister	
 pg glass	
 pga tour superstore	
 phantom fireworks	
+pharmabox	
+pharmaca	
+pharmachoice	
 pharmacie du chateau	
 pharmacie du soleil	
 pharmacie populaire	
 pharmacie principale	
+pharmacity	
 pharmacy 4 less	
 pharmacy at spar	
+pharmaprix	
+pharmasave	
 phase eight	
+phildar	
 philippine business bank	
 phillips 66	
 philly pretzel factory	
 philz coffee	
+phoenix	
 phone house	
 photo me	
 photo signature	
+photomaton	
 piada italian street food	
+piaget	
 piana vyshnia	
 piaseczynski rower miejski	
 piazza italia	
+picard	
+piccadilly	
+pick	
 pick n pay	
 pick n pay clothing	
 pick n pay express	
@@ -15899,31 +19260,54 @@ pick n save
 pick network	
 pick up stix	
 picken doheem	
+pickpoint	
 pickup station	
 picturehouse cinemas	
 pie city	
 pie face	
 pie five	
 pie five pizza co	
+piekarenka	
 piekarnia szwajcarska	
+pieminister	
 pieology pizzeria	
+pieprzyk	
 pierre cardin	
 piggly wiggly	
 pijalnia wodki i piwa	
 pijana wisnia	
+pikeride	
+pilares	
+pillin	
 pillow talk	
+pilot	
+pilulka	
 pilulka box	
+pimkie	
+pinalli	
 pinch a penny	
+pinchos	
 pingo doce	
 pingvin patika	
+pink	
 pink woman	
+pinkberry	
+pinko	
 pinky club	
 pinnacle bank	
+pinulito	
+pioneer	
 piotrkowski rower miejski	
+pipoos	
 piraeus bank	
 pita land	
 pita pit	
+pitaya	
 pitcher piano	
+piticas	
+pitstop	
+pittarosso	
+pizza	
 pizza 73	
 pizza bolis	
 pizza capers	
@@ -15953,11 +19337,16 @@ pizza schmizza
 pizza tutto	
 pizza union	
 pizza vito	
+pizzabakeren	
+pizzaexpress	
 pizzaman chickenman	
+pizzaville	
 pizzeria 105	
 pjs coffee of new orleans	
 pko bp	
+placemakers	
 plaid pantry	
+plaisio	
 plana kuchenland	
 planeo elektro	
 planet aid	
@@ -15966,72 +19355,137 @@ planet fitness
 planet organic	
 planet smoothie	
 planeta sport	
+plantagen	
+plantasjen	
 plastics depot	
 plato coffee	
 platos closet	
 platte valley bank	
+play	
 play it again sports	
 playa bowls	
+playgosmart	
 plaza vea	
+pldt	
+plenergy	
+pletzsch	
+plodine	
 pls financial services	
+plugit	
+plumbase	
+plus	
 plus bank	
 plus fitness	
 plus lekaren	
+plusfresc	
+plush	
+plusone	
 pme legend	
 pnc bank	
+pneuhage	
 pobiedziski rower gminny	
+pocketchange	
+poco	
 poczta polska	
+pocztex	
 pod point	
 pod telegrafem	
 podravska banka	
+pods	
 pofam poznan	
+poggenpohl	
+pogoh	
+poiesz	
 point coffee	
 point p	
 point s	
 point vert	
 point vision	
+pointcode	
 poivre rouge	
+pokawa	
 poke bros	
 poke house	
 polar bear	
+polaris	
 polarn o pyret	
+polestar	
 poliesportiu municipal	
+polishop	
 pollo campero	
 pollo feliz	
 pollo granjero	
 pollo tropical	
+pollolandia	
 polo motorrad	
 polo ralph lauren	
+polomarket	
 poltrona frau	
+poltronesofa	
 pom dapi	
 pomme de pain	
+pommesfreunde	
+pomodoro	
 pompe bianche	
+pompea	
+pompo	
 ponderosa steakhouse	
 pop mart	
+popeyes	
 popeyes supplements	
 poppy bank	
+pops	
+popshelf	
+popstation	
+popsy	
+popular	
+porcelanosa	
+porrua	
+porsche	
 porsche design	
 port of subs	
+porta	
 porta kuchenwelt	
+portillos	
 portland bureau of transportation	
 portland glass	
+portmans	
 post abholstation	
 post luxembourg	
 post office	
 posta kenya	
 posta slovenije	
+postamat	
+postbank	
 poste italiane	
+posten	
+postenborse	
 postes canada	
+postfinance	
+postie	
+postnet	
+postnl	
 postnl pakketautomaat	
+postnord	
 postnord danmark	
+postomat	
 postova banka	
 potato corner	
+potbelly	
+potsdamrad	
 pottery barn	
 pottery barn kids	
+potzollcalli	
+poundbakery	
+poundland	
+poundstretcher	
 pousadas de portugal	
+poutineville	
+power	
 power buy	
 power fashion	
 powerbox one	
+powerdot	
 powerhouse gym	
 powiatowa stacja sanitarno epidemiologiczna	
 powiatowy inspektorat nadzoru budowlanego	
@@ -16042,156 +19496,302 @@ poznanski rower miejski
 ppg paints	
 ppl cz	
 ppl parcelbox	
+practical	
+prada	
 pradhan mantri bharatiya janaushadhi pariyojana kendra	
 pragathi krishna gramin bank	
 pragathi krishna gramina bank	
+praktiker	
+praktis	
+praxis	
 precision tune auto care	
+precisium	
 preco popular	
+precolandia	
+preem	
 prefeitura municipal de fortaleza	
+premier	
 premier bank	
 premier express	
 premier inn	
 premier martial arts	
 premiere classe	
+premio	
+premista	
 premium country pubs	
+prenatal	
+prespanok	
 press books	
 press shop	
+pressbyran	
+pressed	
 pressed juicery	
+pressing	
+presto	
+prestons	
 prestons liquor stores	
 pret a manger	
+pretzelmaker	
 previdencia social	
 prevoir assurances	
+prezzo	
 price attack	
 price chopper	
 price rite	
 priceline pharmacy	
+prim	
+prima	
 prima banka	
 prima pharme	
+primadonna	
 primanti bros	
+primaprix	
 primaria municipiul cluj napoca	
+primark	
+primax	
+prime	
 prime storage	
+primera	
+primerica	
+primigi	
 primigi store	
 primo water	
+primohoagies	
+primor	
 primrose school	
 prince hypermart	
 princess auto	
 princesse tam tam	
+prink	
+printemps	
+prio	
+prisma	
+privat	
 privat max	
+privatbanka	
 privredna banka zagreb	
+prix	
 pro cie	
 pro hockey life	
 pro image sports	
 pro optik	
 pro physio	
+proactiv	
 procolor collision	
+procook	
 procredit bank	
 procredit banka	
+produbanco	
 produce junction	
 producers bank	
+profi	
 profi city	
 profi go	
 profi loco	
 profi super	
+profile	
+profilo	
+profistore	
+progressive	
+prolicor	
+proman	
+promart	
+promerica	
+promod	
+promovacances	
+pronto	
 pronto wonen	
+prontophot	
+propan	
 proper job	
+prospanek	
 prosperity bank	
+prostor	
 protea hotel	
+proton	
+protyre	
+prouds	
+provenchalles	
 provident bank	
+provigo	
 provincia autonoma di trento	
 provincial home living	
+provinzial	
+proxi	
 proxi super	
+proxim	
+proximus	
 proximus shop	
 proxy delhaize	
+prudential	
 prudential bank	
 prudential bank limited	
 prudential financial	
 prva stavebna sporitelna	
+przyjazna	
 przystanek piekarnia	
 ps fashion	
 ps paketomat	
 psb mrowka	
+psbank	
+psecu	
 psycho bunny	
+psycle	
+publibike	
+public	
 public bank	
 public distribution system	
 public storage	
+publix	
+puccinos	
 puckett cat	
+pudo	
 puduvai bharathiar grama bank	
+pueblo	
 pull bear	
+pullman	
 pullman go	
+pulse	
 pulse and cocktails	
+puma	
 puma outlet	
+pumpkin	
 punjab grill	
 punjab national bank	
 punjab sind bank	
 punt roma	
+punto	
 punto farma	
+puntoposte	
 pupa milano	
 pur simple	
 purdys chocolatier	
+pure	
 pure barre	
 pure electric	
 pure fitness	
 pure pharmacy	
+puregold	
+puregym	
+puremart	
+purezza	
+purolator	
+purple	
+puspakom	
+putka	
+puuilo	
 pv automotive	
 pv oil	
+pvcombank	
 pvr cinemas	
+pyur	
 q pets	
 q store	
 q8 easy	
+qaryzzaim	
 qazaq oil	
 qb house	
 qbd books	
+qburger	
+qdoba	
 qe home	
 qik n ez	
+qipao	
+qiwi	
+qstar	
+quadient	
 quaker steak lube	
+qualipet	
 quality inn	
 quality inn suites	
 quality mart	
 quality rv resorts	
+qubus	
 quem disse berenice	
+querol	
+quesada	
 quest diagnostics	
+quick	
 quick quack car wash	
 quick reifendiscount	
 quick schuh	
 quick tag	
+quickchek	
+quickie	
+quickly	
+quickmart	
+quickpoint	
+quickshop	
 quik stop	
+quiksilver	
+quiktrip	
 quinn cat	
+quiosque	
+quiz	
+quiznos	
 r a t t	
 r kioski	
 r m williams	
 r v versicherung	
 ra sushi	
 raab karcher	
+rabat	
 rabat detal	
+rabba	
+rabobank	
+racetrac	
+raceway	
 rack room shoes	
+racq	
+racv	
 rad power bikes	
 radio popular	
+radioshack	
 radiowealth finance	
+radisson	
 radisson blu	
 radisson collection	
 radisson red	
 radley london	
 radomski rower miejski	
+raffles	
+rage	
 raging bull	
+raiffeisen	
 raiffeisen bank	
 raiffeisen bank polska	
 raiffeisen banka	
 raiffeisen baucenter	
 raiffeisen markt	
+raiffeisenbank	
+rainbow	
 rainforest cafe	
 raising canes	
+rakbank	
 rakuten mobile	
+raleys	
 ralf ringer	
+rallys	
+ralphs	
 ralphs italian ices	
 ralse mart	
+ramada	
+ramirent	
 ramraj cotton	
+ramsdens	
+randstad	
 randstad digital	
+rapha	
 rapid pare brise	
+rapipago	
 rasmussen university	
+rataplan	
 ration shop	
+rattaringlus	
 rawson property group	
 ray ban	
 ray white	
+raymond	
 raymond james	
 raymour flanigan	
 rays food place	
@@ -16200,6 +19800,7 @@ rbc royal bank
 rbc wealth management	
 rbl bank	
 rcb bank	
+rcbc	
 rd electronics	
 rd pawnshop	
 rd petroleum	
@@ -16208,10 +19809,16 @@ re ra ku
 re store	
 reading cinemas	
 ready pizza	
+real	
 real canadian superstore	
 real fruit bubble tea	
+reale	
+realk	
 realty executives	
+rebel	
 rebel sport	
+recharge	
+recolight	
 red apple	
 red apple food mart	
 red bike	
@@ -16225,11 +19832,16 @@ red roof inn
 red rooster	
 red wing	
 red zac	
+redbox	
+reddoorz	
 reddy express	
 reddy ice	
 reddy kuchen	
 redemption roasters	
+rediclinic	
+redners	
 redspot car rentals	
+reebok	
 reece actrol	
 reece bathroom life	
 reece civil	
@@ -16243,121 +19855,229 @@ reece viadux
 reeds rains	
 reel cinema	
 reel cinemas	
+refinery	
+refinor	
 reformhaus bacher	
 reformhaus engelhardt	
 reformstark martin	
+refuel	
 regal cinemas	
 regal nails	
 regatta great outdoors	
+regiobank	
+regiomat	
 regional finance	
 regions bank	
 regiorad stuttgart	
+regis	
 regis salons	
+regma	
+regus	
 rei do mate	
 reifen com	
+reisebank	
+reiseland	
+reiss	
+reitmans	
 relais chateaux	
+relay	
 relay bike share	
 relay jeans	
+reliance	
 reliance digital	
 reliance fresh	
 reliance trends	
 rema 1000	
+remedysrx	
+removery	
 remzi kitabevi	
+renaissance	
+renault	
 renault trucks	
+rendichicas	
 renegade fashion outlet	
+renmans	
+renner	
 rennie grove peace	
+reno	
+renoir	
 rent a car	
 rent a center	
+rentas	
+renuar	
 repair cafe	
+repco	
 repco bank	
+rephil	
+replay	
+repont	
+repsol	
 republic bank	
 republic bank ghana limited	
+republica	
 reseau de transport de la capitale	
+resene	
+reserva	
+reserved	
 residence inn	
+respect	
 restoration hardware	
 restore hyper wellness	
 retail apparel group	
+retitalia	
 retro fitness	
 revive herbal health	
+revoil	
 revolucion de cuba	
+revolution	
+rewe	
 rewe city	
 rewe getrankemarkt	
 rewe to go	
+rexall	
+rexel	
 rgb building supplies	
 rhb bank	
 rheinhessen sparkasse	
 rhg bau garten	
 rhg baustoffe	
+rhodes	
 ri happy	
 ri happy brinquedos	
+riachuelo	
+ribcrib	
+ribola	
 richeese factory	
 richer sounds	
 richter erzgebirge	
 richters altstadt backerei	
+rickis	
+rieker	
 rightspace storage	
+rimac	
+rimi	
 rimi express	
 rimi hyper	
 rimi mini	
 rimi super	
+rimowa	
+rinascimento	
 rindchens weinkontor	
+ringhotels	
 rip curl	
+ripley	
 risa chicken	
+rischart	
+rise	
 risparmio casa	
 ristorante del arte	
 ritas italian ice	
+ritchies	
 rite aid	
+rituals	
 riu paris	
 river island	
+rivers	
+rivian	
 rivian adventure network	
 rivian service center	
 rivian waypoints	
+rixos	
 rixos hotels	
 rnli shop	
 road ranger	
 road runner sports	
+roadhouse	
+roady	
+robeks	
+robel	
 robert dyas	
 robert graham	
 robert harris	
 roberto cavalli	
 robertos taco shop	
+robidog	
 robins donuts	
 robinson department store	
+robinsons	
 robinsons easymart	
 robinsons supermarket	
+roblot	
 roc eclerc	
 roche bobois	
+rochester	
 rochester regional health	
 rochester regional health laboratories	
 rochester regional health urgent care	
+rocket	
 rocket barber shop	
 rocket fizz	
+rockitcoin	
 rockland trust	
+rockmans	
+rockport	
+rockwear	
 rocky mountain chocolate factory	
 rocky rococo	
+rocomamas	
+roda	
 rodd gunn	
 rodda paint	
 rodeway inn	
+rodilla	
+rodoil	
+rodzinna	
 rofu kinderland	
 roger dubuis	
 roger platt	
+rogers	
 rogue credit union	
+rois	
+rokys	
+rolex	
 rolf benz	
+rolld	
+roller	
+rolls	
 rolls royce	
+roma	
+roman	
 roman originals	
 romanos macaroni grill	
+romans	
 romans pizza	
 romantik hotel	
 romantik hotels restaurants	
 romantik restaurant	
+rompetrol	
+rona	
 ronde des pains	
+rontec	
 room mate	
 rooms to go	
 rooms to go kids	
+roots	
+roovee	
 rosas thai cafe	
+rosatis	
+rosauers	
 rose pharmacy	
+roses	
+rosewood	
+roshen	
+ross	
+rosslyn	
+rossmann	
 rossmann express	
+rossopomodoro	
+rostics	
+rotiboy	
+rotio	
 rotten robbie	
+rougegorge	
 round table pizza	
+round1	
+rouses	
 rowerowe odzkie	
 rowlands pharmacy	
 roy rogers	
@@ -16371,28 +20091,52 @@ royal hideaway
 royal kebab	
 royal lepage	
 royal mail	
+royaltea	
+rozetka	
 rp lumber	
+rspca	
 rtc bike share	
+rtcr	
+rttb	
 rtv euro agd	
+rubios	
+rubis	
 ruby tuesday	
 rubys diner	
+ruch	
 rudys barbershop	
 rudys country store and bar b q	
 rudys pizza napoletana	
+rue21	
 ruedi russel	
+ruedu	
+ruefa	
+ruffians	
 ruler foods	
 runners need	
 running room	
+runnings	
+runza	
+rupprecht	
 rural king	
 rural kutxa	
+rusalut	
 rush bowls	
 rush hair	
 rush truck centers	
+rusi	
+russells	
 russian school of mathematics	
+rusta	
 rustpunt nu	
+rutar	
 ruths chris steak house	
+rutters	
 rva bike share	
 rwe bucherschrank	
+ryanhair	
+ryder	
+ryman	
 s h health foods	
 s market	
 s mart	
@@ -16403,15 +20147,30 @@ s pankki
 s parfum cosmetics	
 s r membership shopping	
 s strene grene	
+sabag	
+sabin	
+sabon	
+sabushi	
+sacha	
+sacombank	
 sadaharu aoki	
 sae institute	
 safari kid	
+safaricom	
 safelite autoglass	
 safesplash swim school	
+safestore	
+safeway	
 safeway fuel station	
+safia	
 saga cosmetics	
+sagasser	
 sageview advisory group	
 sagl k eczanesi	
+saib	
+saigonbank	
+saime	
+sainsburys	
 sainsburys bank	
 sainsburys bank travel money	
 sainsburys local	
@@ -16423,27 +20182,44 @@ saint joseph drug
 saint laurent	
 saint vincent de paul	
 saint vincent de paul thrift store	
+saizeriya	
+saje	
 saks fifth avenue	
 saks off 5th	
 salad and go	
+saladworks	
+salamander	
+salcobrand	
+sale	
 salem five bank	
+salenbici	
+salesforce	
 sally beauty	
 salmoiraghi vigano	
+salomon	
+saloncentric	
 sals pizza	
+salsa	
 salsaritas fresh mexican grill	
+salt	
 salt straw	
 saltgrass steak house	
+saltrock	
 salud digna	
 salvador artesano	
 salvatore ferragamo	
 salvatores old fashioned pizzeria	
+salvos	
 sam 73	
+samaritans	
 samba transportes sustentaveis	
 samoborska banka	
 sampath bank	
 sams chicken	
 sams club	
 sams e sams e	
+samsonite	
+samsung	
 samuel smith	
 san diego blood bank	
 san diego county credit union	
@@ -16451,71 +20227,134 @@ san marco petroli
 san marina	
 san paolo gelato cafe	
 sana sana	
+sanborns	
 sanders backstube	
+sandpiperci	
+sandro	
 sandwich qbano	
 sanel napa	
 sani dump	
+sanidirect	
+sankalp	
 santa fe	
 santa isabel	
 santa lolla	
 santa lucia	
+santagloria	
+santander	
 santander consumer bank	
 santander cycles	
 santander cycles mk	
 santander rio	
 santander totta	
+santandreu	
 santika indonesia hotels resorts	
+santory	
 sao joao	
 saq express	
 saq selection	
+sarar	
 saravanaa bhavan	
+sargadelos	
+sarita	
 sarku japan	
 sarpinos pizzeria	
+sasol	
 sasol delight	
 sassoon salon	
+sathosa	
+satoriz	
+sats	
+satur	
+saturn	
 sausage saloon	
+sausalitos	
+savage	
 save a lot	
 save mart	
 save on foods	
 save the children	
 savegnago supermercados	
+savemor	
+savemore	
 savemore market	
+savers	
 savers appliances	
+savills	
+sayer	
 sb tank	
+sbarro	
+sberbank	
 sbi general insurance	
 sbs bank	
 scandic hotels	
+scania	
+scanquilt	
+scapino	
 scarpe scarpe	
 scentre group	
 schaap en citroen	
 schafer dein backer	
+schafers	
 schaffhauser kantonalbank	
+schaffrath	
 scheck in	
 scheck in center	
 scheduled outreach	
+schiesser	
+schlotzskys	
+schlumberger	
+schmidt	
 schmizza pub grub	
 schmizza public house	
+schneider	
+schnitz	
+schnucks	
 schoenen torfs	
 school of rock	
+schoonenberg	
+schuback	
+schuh	
 schuh mann	
+schuhkay	
+schuhpark	
+schulerhilfe	
+schwalbe	
 schwalmer brotladen	
+schweinske	
+schwerdtner	
 schwyzer kantonalbank	
 scinawski rower miejski	
 sconto mobel sofort	
 scooters coffee	
+scope	
+scores	
+scorett	
 scotch soda	
 scotia wealth management	
+scotiabank	
+scotmid	
 scott cinemas	
+screwfix	
+scribbler	
+scrivens	
 scrubs beyond	
 sdi broker	
+seabank	
 seafood city	
 seagull book	
+seaoil	
+sears	
 sears auto center	
 sears hometown	
+seasalt	
+seaside	
 seasons 52	
+seat	
 seats and sofas	
 seattle coffee company	
 seattles best coffee	
+sebago	
 second cup	
 second home	
 secret recipe	
@@ -16523,12 +20362,22 @@ secretaria municipal de educacao
 secretaria municipal de saude	
 securcare self storage	
 securespace self storage	
+securitas	
+securitest	
 security bank	
 security public storage	
 security service federal credit union	
+sedal	
 seed heritage	
 sees candies	
+segafredo	
+segmuller	
 sehen wutscher	
+sehne	
+seicomart	
+seidensticker	
+seiko	
+sekerbank	
 sekretariat rw 01	
 sekretariat rw 02	
 sekretariat rw 03	
@@ -16537,52 +20386,106 @@ sekretariat rw 05
 sekretariat rw 06	
 sekretariat rw 07	
 sekretariat rw 08	
+sela	
 selco builders warehouse	
+select	
+selecta	
+selectair	
+selected	
 selecto chedraui	
+selectour	
 self help credit union	
 self help federal credit union	
+selfast	
+selfit	
+selgros	
+selina	
+selver	
+semichem	
 seneca tours	
+senheng	
+senqu	
+sense	
 sense bank	
 sense scotland	
+sentara	
+sephora	
+serco	
+sercotel	
 serena hotels	
 serge blanco	
 sergent major	
+serttel	
 service apotheek	
 service auto	
 service credit union	
 service graphics	
 service king	
+servicemaster	
 servicestore db	
+servicompras	
+servpro	
 servus credit union	
+sesl	
 seva beauty	
+sevici	
+sevt	
 seylan bank	
+sezane	
+sezon	
 sf supermarket	
+sfera	
 shabu to go	
+shabushi	
+shagovita	
 shake shack	
+shakeaway	
+shakes	
+shakespeare	
 shakespeare coffee bistro	
+shakeys	
+shamrock	
 shane co	
 shane english school	
 shanghai 360	
 shapland swim school	
 shapland swim schools	
+sharetea	
+sharis	
 sharjah islamic bank	
+sharps	
 shaver shop	
 shaw trust	
+shaws	
 sheet street	
+sheetz	
+sheike	
+shell	
 shell express	
 shell select	
 shell shop	
+shelter	
 shelter insurance	
 sheng siong	
 shepherd neame	
+sheraton	
 sherry fitzgerald	
 sherwin williams	
 shi miao dao yunnan rice noodle	
+shiekh	
+shilav	
 shilo inns	
 shine lawyers	
 shingle inn	
+shinsegae	
+shinybud	
 ship go	
 shipley do nuts	
+shiploads	
+shiptech	
+shipways	
+shiseido	
+shiva	
 shoe carnival	
 shoe city	
 shoe dept	
@@ -16592,39 +20495,71 @@ shoe sensation
 shoe show	
 shoe show mega	
 shoe zone	
+shoe4you	
+shoeby	
+shoeday	
 shoeless joes	
+shoneys	
 shoo loong kan	
 shop go	
+shopko	
 shopko optical	
 shopn drive	
+shoppers	
 shoppers drug mart	
 shoppers food pharmacy	
 shoppers stop	
+shoprite	
 shoprite mini	
+shopwise	
 shore united bank	
 short edition	
+shoryu	
+showcase	
 showcase cinemas	
+showmars	
 shred nations	
+shufersal	
 shufersal express	
 shufersal sheli	
+shurgard	
 shurgard self storage	
 shuyi tealicious	
 shuyi tealicious canada	
+shwapno	
 shymkent bike	
 si con te	
 sia tamrex	
+sibylla	
 sic insurance	
+sicoob	
+sicredi	
 side step	
+sidestep	
 siebougouni sugu	
+siematic	
+siemens	
 siemes schuhcenter	
+sierra	
 sifa eczanesi	
 sig roofing	
 sigaretnet by	
+sigikid	
+sigma	
 signal iduna	
+signarama	
 signature cosmetics fragrances	
+signia	
+signorizza	
+sigo	
+siko	
+silken	
 silken hoteles	
+silkoil	
+silmaasema	
 silver diner	
 simit saray	
+simmons	
 simmons bank	
 simmons bars	
 simon levelt	
@@ -16634,61 +20569,127 @@ simply basic
 simply city	
 simply mac	
 simply store	
+simplyfresh	
+simpo	
+sinag	
 sinag pawnshop	
+sinclair	
+sinequanone	
 singapore post	
+sinooil	
+sinsay	
+sipedala	
+sipl	
 sir speedy	
+sirens	
+sisa	
+sisley	
 sisters aroma	
+sitac	
 site for sore eyes	
+sitycleta	
 six flags	
 six senses	
+sixt	
+sizeer	
 sizzle pie	
+sizzler	
 sizzling pubs	
 skb banka	
+skechers	
+skeidar	
 skin laundry	
+skinfood	
+skippers	
 skipton building society	
 sklep miesny lenarcik	
 sklep polski	
+skoda	
 skok slask	
+skopunkten	
+skoringen	
+skuba	
 skuratov coffee	
 sky optic	
 sky zone	
+skyfit	
+skyline	
 skyline chili	
+slapfish	
+slaters	
 slatinska banka	
+slawex	
 sleep country	
 sleep experts	
 sleep inn	
 sleep inn suites	
 sleep number	
 sleep outfitters	
+sleepmasters	
+sligro	
 slim chickens	
 slovenska sporitelna	
+slovnaft	
 slovnaft bajk	
 slovnaft mobility services s r o	
 slug and lettuce	
+smaland	
+small	
+smallcakes	
+smart	
 smart cafe	
 smart charge	
 smart final	
 smart final extra	
 smart fit	
 smarte carte	
+smartfren	
+smartfuels	
+smartpost	
+smartposti	
+smartshop	
+smartstyle	
+smashburger	
+smatch	
+smiggle	
+smilekeepers	
+smileys	
 smithfields chicken n bar b q	
+smiths	
 smiths city	
+smittys	
+smoke	
 smokes poutinerie	
 smokey bones	
 smokin joes	
 smoothie king	
+smooy	
+smovengo	
+smtc	
+smuggler	
+smullers	
+smyk	
+smyths	
+snai	
 snap fitness	
 snappy snaps	
 snappy tomato pizza	
 snarfs sandwiches	
 snarkj p	
 sneaker factory	
+sneakerbox	
+sneaknfresh	
 sneaky petes	
+snipes	
+snooze	
 snow rock	
 sns bank	
 soapy noble	
+sobeys	
 sobeys liquor	
 sobeys pharmacy	
+sobi	
+socar	
 social bicycles inc	
 socialna poistovna	
 societe generale	
@@ -16696,32 +20697,66 @@ societe generale cote divoire
 societe generale ghana limited	
 societe marseillaise de credit	
 societe quebecoise du cannabis	
+socooc	
 sodie doces	
+sodimac	
 sodo pizza	
+soeder	
+soeur	
+sofia	
+sofitel	
+sofly	
+sofology	
 soft moc	
 soft surroundings	
+softbank	
 sok mini	
+sokimex	
 soko ow	
+sokolov	
 sola salons	
+solaria	
+solaris	
+solato	
+solidaires	
+solidcore	
+solow	
 solstice sunglasses	
+soltam	
+solva	
+soma	
 somerset bakehouse	
+somisomi	
 somos movilidad	
 sonance audition	
+sonangol	
+sonder	
 sonderpreis baumarkt	
+sonepar	
+sonesta	
 sonesta es suites	
 sonesta select	
 sonesta simply suites	
+sonic	
+sonnentor	
 sonnys bbq	
+sony	
 sony centre	
+sopharmacy	
 sophie lebreuilly	
+soriana	
 soriana hiper	
 soriana mercado	
 soriana super	
 sorli discau	
+sosweet	
 sotetsu fresa inn	
+sotka	
+sottotono	
 sougou courani	
 soul origin	
 soul pattinson chemist	
+soulcycle	
 source for sports	
 source london	
 south dakota dmv now	
@@ -16738,6 +20773,11 @@ southstar drug
 southstate bank	
 space nk	
 space shop self storage	
+spaces	
+spangles	
+spanx	
+spao	
+spar	
 spar city	
 spar express	
 spar gourmet	
@@ -16748,24 +20788,46 @@ sparda bank hamburg
 sparda bank hessen	
 sparda bank sudwest	
 spare rib express	
+spark	
 spark new zealand	
+sparkasse	
 sparkasse cassa di risparmio	
+sparkassen	
 spazio conad	
 spbu pertamina	
+specialized	
+specs	
+specsavers	
+spectrum	
 speed queen	
+speedco	
+speedee	
+speedpro	
+speedway	
+speedy	
 speedy auto service	
 speedy cafe	
 speedy glass	
 speedy hire centre	
 speedy wash	
 spencer gifts	
+spencers	
 spendless shoes	
+sperry	
+spherion	
 spherion staffing recruiting	
+sphinx	
 spiele max	
+spinneys	
+spinx	
 spirit halloween	
+spiritleaf	
 spitalfields crypt trust	
+spitz	
+spizzico	
 splendidi e splendenti	
 spo em	
+spoleto	
 spor istanbul	
 sport 1	
 sport 2000	
@@ -16775,16 +20837,36 @@ sport life
 sport outlet	
 sport vision	
 sport zone	
+sportclub	
 sporting life	
+sportisimo	
+sportler	
+sportlife	
+sportmaster	
 sports authority	
 sports direct	
 sports toto	
+sportscene	
+sportscheck	
+sportscraft	
+sportsgirl	
 sportsmans warehouse	
+sportspower	
+spot	
+spotlight	
+springfield	
 springhill suites	
+sprint	
+sprinter	
+sprottenflotte	
 sprouts farmers market	
+spudbar	
+spur	
+sqdc	
 square habitat	
 sri krishna sweets	
 srm jasko ka	
+ssangyong	
 ssm comune di udine	
 st austell brewery	
 st christophers inn	
@@ -16799,7 +20881,10 @@ st margarets hospice care
 st pierres sushi	
 st regis	
 sta travel	
+stabilita	
+stadium	
 stadtbackerei kamp	
+stadtmobil	
 stadtmobil berlin gmbh	
 stadtmobil carsharing ag	
 stadtmobil carsharing gmbh co kg	
@@ -16813,6 +20898,7 @@ stadtmobil trier
 stadtrad hamburg	
 stadtwerke konstanz	
 stag shop	
+stags	
 stanbic bank	
 stanbic bank ghana limited	
 standaard boekhandel	
@@ -16821,14 +20907,21 @@ standard chartered
 standard chartered ghana	
 stangengruner muhlenbackerei	
 stanley steemer	
+stanleybet	
 stans donuts coffee	
 stanton optical	
+staples	
+star	
 star bazaar	
 star mart	
 star oil	
 star rentals	
+starbucks	
 starbucks reserve	
+starcar	
 starke backer	
+starline	
+staroil	
 staroil company limited	
 stars coffee	
 start people	
@@ -16844,34 +20937,71 @@ stater bros
 station 24	
 station service e leclerc	
 station u	
+stationswerk	
+statoil	
 stavmat epitoanyag kereskedelem	
 stavmat stavebniny	
 staybridge suites	
+staycity	
+stayokay	
+stde	
 steak escape	
 steak n shake	
+steers	
+stefanel	
+steiff	
 stein mart	
+steinecke	
+steiner	
+steiskal	
+stella	
 stella mccartney	
 stephane plaza immobilier	
+steps	
 ster kinekor	
+steren	
+sternenback	
+sterns	
+steuerring	
 steve madden	
+stewarts	
 stewarts shops	
+sticksnsushi	
+stihl	
+stinges	
+stinker	
+stinson	
 stirling ackroyd	
 stitch it	
+stitches	
 stockholm city bikes	
+stockmann	
+stokes	
+stokomani	
+stokrotka	
 stokrotka express	
 stokrotka market	
 stokrotka optima	
+stone	
 stonehouse pizza carvery	
 stoney river	
 stop cafe	
 stop shop	
 storage king	
 storage rentals of america	
+storagemart	
+storamerica	
+storck	
 storck welt outlet	
 store space	
 store street espresso	
+storebox	
+storquest	
 storquest self storage	
+story	
 strack van til	
+stradivarius	
+strandbags	
 strasbourg mobilites	
 strayer university	
 streamer coffee company	
@@ -16885,39 +21015,72 @@ street shoes
 stretch zone	
 stride rite	
 strike bowling bar	
+stripes	
+strock	
 stroili oro	
+structube	
 strutt parker	
 stuart weitzman	
+stuckeys	
+studenac	
+studienkreis	
 studio 88	
 stumptown coffee roasters	
+style	
+styleboxx	
+stylenanda	
 styr stall	
+suavinex	
 sub zero	
+subaru	
+subra	
 suburban propane	
 suburban studios	
+suburbia	
+subway	
 success academy	
 sud express	
+sudameapteek	
 suddeutsche zeitung	
 sudtirol rad	
 sue ryder	
+sugar	
+suitsupply	
 suki hana	
+sulbing	
 sullivan tire	
+suma	
+sumesa	
 summit bank	
 summit credit union	
+sumo	
 sun auto service	
 sun life financial	
 sun loan	
 sun store	
 sun tan city	
+sunarp	
 sunbelt rentals	
 suncoast credit union	
+suncorp	
+sundance	
 sundance catalog	
 sunglass hut	
+sunlight	
+sunnyside	
+sunoco	
+sunpet	
+sunpoint	
+sunrise	
 sunrise records	
 sunset grill	
 sunstate equipment	
 suomalainen kirjakauppa	
 supa quick	
 supa roof	
+supabarn	
+supeco	
+super	
 super 1 foods	
 super 8	
 super arcs	
@@ -16945,26 +21108,50 @@ super u
 super vero	
 super wash	
 super zoo	
+superama	
+superbet	
+superbiomarkt	
+superbrugsen	
 superbrugsen slagter	
 supercheap auto	
 supercito chedraui	
+superconti	
+supercor	
+supercuts	
+superdino	
+superdrug	
+superdry	
 superior grocers	
+superissste	
+superkeukens	
+supermacs	
+supermarket	
 supermarket slawex	
 supermercado covabra	
 supermercado covrabra	
 supermercados bh	
 supermercados mas	
 supermercati zazzeron	
+supersol	
+superspar	
+supervalu	
+supervalue	
+superverd	
+supervielle	
 supplyco medical store	
 supplyco super market	
+supre	
 sur la table	
 sure hotel	
 sure hotel collection	
 sure hotel studio	
+surecharge	
+surestay	
 surestay collection	
 surestay plus	
 surestay studio	
 surf coffee	
+susco	
 sushi express	
 sushi king	
 sushi moji	
@@ -16973,38 +21160,71 @@ sushi shop
 sushi story	
 sushi sushi	
 sushi yama	
+sushidog	
+sushiko	
+sushipoint	
+sussan	
 susu sons	
 sutter health	
 sutter surgery center	
 sutter walk in care	
+sutterluty	
+suwer	
 suzanne grae	
+suzuki	
 suzy shier	
 sv sparkassenversicherung	
 svs vision	
+swapfiets	
+swarovski	
+swatch	
 sweaty betty	
+swedbank	
 sweet chariot	
+sweetfrog	
+sweetgreen	
 sweethoney dessert	
 swell cycle	
+swensens	
+swetenhams	
 swiat alkoholi	
 swiat ksiazki	
 swiat prasy	
+swiezyzna	
+swift	
 swimlabs swim school	
 swing kitchen	
+swinton	
+swiss	
 swiss belhotel	
 swiss belinn	
 swiss chalet	
 swiss life	
 swiss life select	
 swiss sense	
+swisscom	
 swisslion takovo	
+swissotel	
+sydbank	
 sydney tools	
+sykkeli	
+sylvan	
 symonds sampson	
+synaxon	
 syndicate bank	
+synergie	
 synergy hair	
+synevo	
+synlab	
+synoptik	
+synovus	
+synsam	
 system fala	
+systembolaget	
 systeme u	
 sytner select	
 szczecinecka wypozyczalnia rowerow miejskich	
+szimpatika	
 szolnok parkolas	
 t m lewin	
 t mobile	
@@ -17014,7 +21234,9 @@ t zone
 t zusje	
 t4 tea for u	
 tabac presse	
+tabacs	
 tabak press	
+tabaktrafik	
 table table	
 taco bar	
 taco bell	
@@ -17028,7 +21250,10 @@ taco mayo
 taco mundo	
 taco palenque	
 taco time	
+tacombi	
 tacos avenue	
+tacotote	
+tafel	
 tag heuer	
 taipei city government	
 taito station	
@@ -17037,74 +21262,160 @@ take 5 car wash
 take 5 oil change	
 takko fashion	
 takos king	
+talbots	
 talisman hire	
 tally weijl	
+talwalkars	
 tam autohof	
+tamaris	
+tambo	
+tambunting	
+tamburi	
 tamil nadu grama bank	
 tamilnad mercantile bank limited	
+tamoil	
 tamoil express	
+tamrex	
 tan republic	
 tanger outlets	
+tangerine	
+tango	
+tanishq	
 tank ono	
 tank s	
+tanka	
+tanker	
+tankpool24	
 tanning shop	
+tanqyou	
+tantalizers	
 tape a l il	
 tapestry collection	
 tapi carpets	
 tapioca express	
 taquieria los comales	
 tar heel bikes	
+target	
 target optical	
+targobank	
 tarnowski rower miejski	
+taro	
+tarocash	
 tartine et chocolat	
 tashir pizza	
+tashu	
+taste	
+tastea	
 tastee fried chicken	
 tasty poke	
+tata	
+tati	
 tatra banka	
 tatte bakery cafe	
+tatuum	
+taumberger	
 tavuk dunyas	
 taxassist accountants	
+taylors	
 taytay sa kauswagan	
 tazikis mediterranean cafe	
 tbi bank	
 tbi money	
+tbike	
 tbooth wireless	
+tcby	
+tchibo	
+tchip	
 td ameritrade	
 td bank	
 tea shop	
 tea wg	
+tealive	
 team sportia	
 teamlogic it	
 teamsport go karting	
 teamsport karting	
 teapresso bar	
+teboil	
+techcombank	
 techniker krankenkasse	
 technische werke schussental	
+technodom	
+technopoint	
+technopolis	
+techspace	
+tecnocasa	
+tecnomat	
+tecnorete	
 ted baker	
 teddys bigger burgers	
+tedi	
+tedox	
 teds hot dogs	
 teds montana grill	
+teeamo	
+teegschwendner	
+tegut	
+tehnomedia	
+teika	
+teilauto	
 tekkie town	
+teknicar	
+teknikmagasinet	
+teknosa	
+tekzen	
 tel energy limited	
 tel o fun	
+tela	
+telcel	
+tele2	
 telecom egypt	
 telecomm telegrafos	
+telekom	
 telekom malaysia	
 telekom shop	
+telenergy	
+telenet	
+telenor	
+telenorbutikken	
+telepizza	
+telex	
+telhanorte	
+telia	
+telkom	
+telkomsel	
+telmex	
+telsim	
 telsim vodafone	
+telstra	
+telus	
+tembici	
 tempero manero	
 temple of seitan	
+tempo	
 tempo team	
+tempocasa	
+temporis	
+tempur	
 tempur pedic	
 ten seconds yunnan rice noodle	
 ten thousand villages	
 tender greens	
+tenpin	
+terem	
 terezvaros parkolas	
 teriyaki experience	
 teriyaki madness	
 terminal automatica sube	
+termo	
+terno	
+terpel	
+terranova	
+terribles	
 terribles diesel	
 terrywhite chemmart	
+terstal	
+tesco	
 tesco bank	
 tesco cafe	
 tesco expres	
@@ -17113,14 +21424,21 @@ tesco extra
 tesco metro	
 tesco mobile	
 tesco pharmacy	
+tescoma	
+tesla	
 tesla destination charger	
 tesla supercharger	
+tesoro	
+teta	
+teufel	
+texaco	
 texas chicken	
 texas farm bureau insurance	
 texas roadhouse	
 texim bank	
 texs chicken burgers	
 textile house	
+tezenis	
 tf value mart	
 tfi bikes	
 tgi fridays	
@@ -17128,8 +21446,11 @@ tgv cinemas
 thai cafe	
 thai express	
 thai red cross society	
+thales	
+thalia	
 thames hospice	
 thank you mart	
+thansen	
 the 99 store	
 the alley	
 the athletes foot	
@@ -17281,14 +21602,18 @@ the westin
 the wine shop	
 the works	
 the yard milkshake bar	
+theisens	
 thelins konditori	
+theobroma	
 theodore pringle optical	
 therapie clinic	
+therapydia	
 thermo fisher scientific	
 think coffee	
 think kitchen	
 third space	
 third wave coffee roasters	
+thiriet	
 thirsty camel	
 thirsty liquor	
 thom browne	
@@ -17296,11 +21621,21 @@ thomas cook
 thomas philipps sonderposten	
 thomas sabo	
 thompson cat	
+thorntons	
 thousand trails	
+three	
+threesixty	
+thrifty	
+thrivent	
+thun	
 thurgauer kantonalbank	
+thwaites	
+thyme	
 thyme maternity	
+ticketmaster	
 tidal wave auto spa	
 tide cleaners	
+tien21	
 tiendas 3b	
 tiendas d1	
 tierra mia coffee	
@@ -17308,15 +21643,30 @@ tiffany company
 tiger mart	
 tiger sugar	
 tiger wheel tyre	
+tigo	
+tigota	
+tigre	
 tigre amico	
 tigre geant	
+tigros	
 tijuana flats	
 tile africa	
 tile giant	
+tillys	
 tim hortons	
+timberland	
 times supermarkets	
+timewise	
+timezone	
+timothys	
+timpson	
+tink	
+tinq	
+tinseltown	
 tip top tailors	
 tip travel	
+tipico	
+tipsport	
 tire choice	
 tire discounters	
 tire kingdom	
@@ -17324,7 +21674,11 @@ tire pros
 tire warehouse	
 tires plus	
 tirex petrol	
+tisak	
+tissot	
+titan	
 titi papiernictvo	
+titlemax	
 tiv taam	
 tiv taam in the city	
 tivoli hotels resorts	
@@ -17332,18 +21686,31 @@ tj maxx
 tk maxx	
 tkk fried chicken	
 tlc laser eye centers	
+tmpoint	
+tngo	
 tnt fireworks	
 to bike	
 toast box	
+tobaccoland	
 tobaccoland automatengesellschaft	
 toby carvery	
 tobys estate	
+todis	
+todomoda	
+tods	
+tog24	
+togos	
 tok stok	
 tok stok compact	
 tok stok studio	
+toka	
 tokeny store	
+tokic	
+tokmanni	
+toks	
 tokyo smoke	
 tokyo tokyo	
+tokyobike	
 tom co	
 tom ford	
 tom market	
@@ -17351,16 +21718,22 @@ tom n toms
 tom tailor	
 tom thumb	
 tommis burger joint	
+tommy	
 tommy bahama	
 tommy hilfiger	
 tommy hilfiger kids	
 tomoro coffee	
 tompkins community bank	
 toms world	
+tomthumb	
+tomtom	
 toni guy	
+tonkotsu	
+tony	
 tony moly	
 tony romas	
 tonys fresh market	
+toolstation	
 toom baumarkt	
 top carpets floors	
 top drogerie	
@@ -17371,91 +21744,165 @@ top oil
 top oil company limited	
 top secret	
 top shop	
+topaz	
+topgolf	
+topgun	
+topman	
 toppers pizza	
+toppharm	
 topps tiles	
+tops	
 tops at spar	
 tops daily	
 tops pharmacy	
 tops pizza	
+topshop	
+topsport	
+topt	
+topten	
 torchys tacos	
 toromont cat	
 toronto parking authority	
+torpedo7	
+torrador	
+torrebici	
+torrid	
+tortilla	
+torvelo	
 tory burch	
+toscana	
+tossed	
+tostao	
 total by verizon	
 total contact	
 total fitness	
 total tools	
 total wine	
+totalenergies	
 totalenergies express	
 totalhealth pharmacy	
 totally wicked	
 totally workwear	
+totalplay	
+totalsports	
+totto	
+tottus	
 touchstone imaging	
 touchstone medical imaging	
+tourneau	
+tous	
 tous les jours	
 tower loan	
 town fair tire	
 town pump	
+townends	
 towneplace suites	
 toy kingdom	
+toychamp	
+toymaster	
 toyoko inn	
+toyota	
 toys center	
 toys r us	
+toytown	
+toyworld	
 toyzz shop	
+toyzzz	
 tp tea	
+tpbank	
 track field	
 tractor equipment co	
 tractor supply company	
 trade secrets	
 tradehome shoes	
+tradelink	
 trademark collection	
+tradepoint	
 trader joes	
+trafic	
+traficon	
+traid	
 transat travel	
+transdev	
+transgourmet	
 transport for london	
 transports de lagglomeration de montpellier	
 transports metropolitans de barcelona	
 trauerhilfe denk	
 travel money oz	
 travelers coffee	
+travelex	
+travelodge	
 travelplanet pl	
 travis perkins	
+travismathew	
+treats	
+tredy	
 treebo trend	
 treebo tryst	
+trek	
+trekpleister	
+trends	
 tresor public	
+trespass	
+trgocentar	
+trgostil	
+tribe	
 tribute portfolio	
+trigema	
 trink spare	
+trinkgut	
 tripura gramin bank	
+triumph	
 triveni supermarket	
 trojan storage	
 trondheim bysykkel	
+trony	
 tropical smoothie cafe	
 truck stop	
 true food kitchen	
 true religion	
 true value	
 true zero	
+truffaut	
 truffle burger	
+truist	
 truly nolen	
 trung nguyen	
 trung nguyen coffee	
+truworths	
+tryba	
+tryp	
 tsr consulting services	
+tsutaya	
+tubbys	
+tudor	
 tudors biscuit world	
 tuesday coworking	
 tuesday morning	
 tuff shed	
+tuffy	
 tuft needle	
 tui reisecenter	
 tulp keukens	
+tumi	
+tuodi	
+tupperware	
+turancar	
 turk bankas	
 turk k z lay	
 turk telekom	
+turkcell	
 turkey hill	
+turkis	
 turkish airlines	
 turkiye finans	
 turkiye is bankas	
 turkiye petrolleri	
 turkiye tar m kredi kooperatif market	
+turmol	
 turtle bay	
+tusbic	
 tutor time	
 tutti pizza	
 tuv hanse	
@@ -17465,15 +21912,23 @@ tuv rheinland
 tuv saarland	
 tuv sud	
 tuv thuringen	
+tuvturk	
+twentyfourseven	
 twg tea	
+twilfit	
 twin peaks	
 twistee treat	
+twisters	
 two down	
 two hands	
 two hands corn dog	
 two men and a truck	
 twoj market	
+twsrad	
 txik txak	
+tyremart	
+tyreplus	
+tyrepower	
 u bike	
 u express	
 u haul	
@@ -17487,25 +21942,40 @@ u stor it
 u store	
 u super service center	
 uai farma	
+ubik	
+ubitricity	
+ubreakifix	
 ubs financial services	
+ucar	
+ucell	
 uci kinowelt	
 uco bank	
+ucommune	
 ucpb savings bank	
 udf fuel	
+udinebike	
+udon	
 ufc gym	
+ufsm	
 ugur eczanesi	
 uip oslo bysykkel as	
 uip trondheim bysykkel as	
 ujbuda parkolas	
 ujjivan small finance bank	
 uk storage company	
+ukrnafta	
+ukrsibbank	
 uling roasters	
 ulla popken	
 ulster bank	
 ulta beauty	
 ultra liquors	
 ultra tune	
+ultragaz	
+ultramar	
+umabike	
 umb bank	
+umbrella	
 umpqua bank	
 umut eczanesi	
 un jour ailleurs	
@@ -17515,20 +21985,43 @@ uncle johns
 uncle tetsus cheesecake	
 under armour	
 under armour youth	
+undiz	
 une heure pour soi	
 une piece en plus	
+unef	
+unes	
 unex bank	
 uni hobby	
 unibail rodamco westfield	
+unibio	
 unicaja banco	
+unichem	
+unicred	
 unicredit bank	
 unicredit bulbank	
+unidas	
+unide	
+unieuro	
 uniform destination	
 unilabs bioct	
+unilians	
+unilink	
+unimarc	
+unimarkt	
+unimoni	
+unioil	
+union	
 union bank	
 union bank of india	
 union savings bank	
+unionbank	
+unipolsai	
+uniprix	
+uniq	
 uniq clothing by checkers	
+uniqa	
+uniqlo	
+united	
 united bank	
 united carpets and beds	
 united colors of benetton	
@@ -17541,21 +22034,29 @@ united india insurance company
 united rentals	
 united supermarkets	
 united taekwondo center	
+unitus	
 unity oil	
 unity oil company limited	
+univerexport	
+universa	
 universal bank	
 universal merchant bank	
 universal merchant bank limited	
 universal store	
+universalna	
 university federal credit union	
 university of phoenix	
 university of rochester medical center	
+unleashed	
 uno fuel	
 uno pizzeria grill	
+untuckit	
 up running	
 update fitness	
+upim	
 upper crust	
 upt angkutan dinas perhubungan kota bandung	
+upwest	
 uq mobile	
 ur medicine labs	
 ur medicine urgent care	
@@ -17568,15 +22069,25 @@ urban kids
 urban outfitters	
 urban planet	
 urban plates	
+urbancard	
 urcove by hyatt	
 urner kantonalbank	
 us market	
 us storage centers	
 usa gasoline	
 usa pawn and jewelry	
+usaa	
+usaflex	
+usagain	
+usave	
+usedomrad	
+usmile	
+ussc	
 usta donerci	
 ute bicicletas zaragoza	
 ute muybici servicio publico de transporte con bicicleta de murcia	
+utile	
+utopia	
 uttarakhand gramin bank	
 uw credit union	
 v and b	
@@ -17585,15 +22096,29 @@ v markt
 v perfumes	
 vacheron constantin	
 vag rad	
+vagabond	
 vagabond inn	
 vak f kat l m	
 vak fbank	
+vakantiexperts	
+vakgarage	
+valcarce	
+valenbisi	
+valentine	
+valentino	
+valentinos	
 valerios tropical bakeshop	
+valero	
+valiant	
+vallarta	
+vallen	
 valley bank	
+valmano	
 valu mart	
 value city furniture	
 value mobile	
 value village	
+valvoline	
 valvoline express care	
 van boxtel hoorwinkel	
 van cleef arpels	
@@ -17605,116 +22130,269 @@ van heusen
 van laack	
 van leeuwen ice cream	
 van schaik	
+vancity	
 vanden borre	
 vanessa bruno	
+vango	
+vanharen	
+vans	
 vape city	
+vapestore	
+vapiano	
+vapo	
+vapostore	
+vardex	
+varka	
 varme bad	
+varus	
 vasa fitness	
 vasa lekaren	
 vase zdravlje	
 vatan bilgisayar	
+vatsak	
 vattenfall incharge	
+vaude	
+vauxhall	
 vca animal hospital	
 vca animal hospitals	
+vcub	
 vean tattoo	
 vega carburanti	
+veganista	
 veggie grill	
 vein clinics of america	
+velam	
+velektro	
 velespeed lefkosa	
+velez	
+velhop	
 velib metropole	
+velibleu	
+velin	
+velivert	
 vellea home	
+velo	
+velobank	
+velobleu	
+velocite	
+velocity	
 velocity aachen	
+velogik	
+veloh	
+veloleo	
+velolib	
+velomagg	
+velospot	
+velostanlib	
+velotm	
+velotoulouse	
+velov	
+venipak	
 ver di	
 vera bradley	
 vereinigte lohnsteuerhilfe	
+vergolst	
+verhage	
+veritas	
+verizon	
 vero moda	
 verona bike	
+veronika	
+versace	
+vertbaudet	
+vertiche	
+vertu	
+vesko	
+vespa	
+vestel	
 vet center	
 veterans of foreign wars of the united states	
+vetiq	
 vetiq petcare	
+vets4pets	
+veturilo	
+vezica	
 vfw post	
+viada	
 viagens abreu	
 viajes el corte ingles	
+vianney	
+vianor	
+viba	
+vibra	
 vibra hotels	
+vibs	
 vicinity centres	
 vicomte a	
+victoriabank	
 victorias secret	
+victoricos	
+victory	
 victory lab	
 vida e caffe	
+vidacaixa	
+vidal	
 vidal supermercados	
 video only	
+videotron	
 vienna house	
+vietabank	
+vietcombank	
+vietinbank	
 viettel store	
 vijay sales	
 viking electric	
+vila	
+vilebrequin	
+vilet	
 villa madina	
+village	
 village cinemas	
 village inn	
+villarica	
+villasport	
+villaverde	
 villeroy boch	
+villo	
+vince	
+vincent	
+vincents	
 vineyard vines	
+vinmonopolet	
+vinnies	
 vino volo	
 vintage cellars	
 vintage inns	
+vinzenzmurr	
 violence against women and children desk	
 violence against women and children office	
 vip tires and service	
+vips	
 virgin active	
 virgin hotels	
 virgin money	
 virgin plus	
 virginia abc	
+virsi	
+virta	
 vishal mega mart	
+visilab	
+vision	
 vision express	
 vision plus	
 vision source	
+visionlab	
 visions electronics	
+visionworks	
+vistula	
+vita	
 vita liberte	
+vitakustik	
+vitalant	
+vitaldent	
 vitalia reformhaus	
 vitamin world	
+vitaminstore	
+vito	
 vittoria assicurazioni	
+vitusapotek	
+viva	
 viva billa	
 viva cafe	
 viva credit	
 viva home	
+vivacom	
+vivagym	
+vival	
+vivara	
+vivari	
+vive	
+viveco	
+vivibanca	
+vivo	
+vlille	
 vm petroleum	
 vocelli pizza	
+voco	
+vodacom	
 vodacom congo	
 vodacom lesotho	
 vodacom mocambique	
 vodacom tanzania	
+vodafone	
 vodafone egypt	
 vodafone idea	
 vog coiffure	
 vogele shoes	
+voisin	
+volcom	
+volg	
+volia	
+volksbank	
 volksbank koln bonn eg	
+volkssolidaritat	
+volkswagen	
 volkswagen commercial vehicles	
+volna	
+volpes	
+volt	
+volvo	
 volvo trucks	
+vomar	
+vomfass	
 von allworden	
 von poll immobilien	
 von poll real estate	
+vons	
 voodoo doughnut	
+vorwerk	
 votre marche	
+vousfinancer	
+vovk	
+voxel	
+vpbank	
+vrnnextbike	
 vseobecna uverova banka	
 vseobecna zdravotna poistovna	
+vtnz	
 vue cinemas	
+vulco	
+vuori	
+vuso	
 vvo fahrausweise	
+vynoteka	
 w hotels	
 w kruk	
 waba grill	
 wacky warehouse	
+wacoal	
 wafd bank	
+wafelek	
 waffle cabin	
 waffle house	
+wagamama	
+wagas	
 wagner cat	
 wagrowiecki rower miejski	
+wahaca	
+wahlburgers	
 wahoos fish taco	
+waitomo	
+waitrose	
+wajos	
 wakacje pl	
+walbusch	
 waldorf astoria	
+waldos	
+walgreens	
 walgreens healthcare clinic	
+walkabout	
 walking on a cloud	
 wall street english	
 wallace bishop	
+wallis	
 wallis cinemas	
+walmart	
 walmart auto care center	
 walmart express	
 walmart garden center	
@@ -17729,36 +22407,79 @@ walmart tire lube express centre
 walmart vision center	
 walmart vision centre	
 walmart wireless	
+waltermart	
 warby parker	
 wards restaurant	
+warehouse	
 warehouse stationery	
+warhammer	
+warpoint	
 warren cat	
 warren james	
 warrens bakery	
+warta	
 warung kopi	
 warung makan	
+wasabi	
+wasgau	
+wash	
 wash me	
 washington county cooperative library services	
+washman	
+washy	
+watchhouse	
+waterstones	
+watis	
+watsons	
+waves	
 waves coffee house	
+wawa	
 waxing the city	
 wayback burgers	
 waynes coffee	
 waypoint convenience	
 we buy any car	
 we drive solar	
+webbers	
+webhallen	
+websterbank	
+weekday	
 weekend max mara	
+wegmans	
 wegmans pharmacy	
+wego	
 wei er ring	
+weichert	
 weichert realtors	
+weigels	
 weird fish	
+weis	
 weis gas n go	
+welcia	
+welcome	
+weldom	
+weldricks	
 weldricks pharmacy	
+welkoop	
 well pharmacy	
+wellensteyn	
+wellhaven	
 wellhaven pet health	
 wellness forever	
+wells	
 wells fargo	
 wells fargo advisors	
 wells fargo private bank	
+wellwise	
+wellyou	
+weltbild	
+wempe	
+wendys	
+wenzels	
+wereldwinkel	
+wesbanco	
+wesco	
+weshoes	
 weso a pani	
 west 49	
 west coast self storage	
@@ -17775,60 +22496,119 @@ western financial group
 western sizzlin	
 western states cat	
 western union	
+westfalen	
+westfield	
+westin	
 westland insurance	
+westpac	
+westside	
+wetherspoon	
 wetzels pretzels	
+wework	
+weylandts	
 wfg national title company	
 wfg national title insurance company	
+whataburger	
 wheel works	
 wheeler cat	
+wheeltek	
+wheelup	
 which wich	
+whistles	
+whitcoulls	
 white castle	
 white essence	
 white house black market	
 white spot	
 white stuff	
+whitebikes	
 whittard of chelsea	
 whole foods market	
 wholesale club	
+whsmith	
+wibra	
+wickes	
 wiener feinbacker heberer	
 wiener stadtische versicherung	
+wienerroither	
+wienerschnitzel	
 wienmobil rad	
+wierzejki	
 wifi etecsa	
+wiky	
+wilco	
 wilcon depot	
 wild bean cafe	
 wild birds unlimited	
 wild the moon	
 wild wing	
+wildberries	
+wildwood	
+wilko	
 willamette dental group	
 william h brown	
 william hill	
 williams sonoma	
+willscot	
+willys	
 wilma wunder	
 wilsons leather	
+wimpy	
 wimpys diner	
+winbet	
 winchells donut house	
 winco foods	
 wind tre	
 windermere real estate	
+windsor	
 wine rack	
+winemark	
+winetime	
 wing zone	
+wingate	
 wings financial credit union	
+wingstop	
+wingstreet	
+wink	
+winkworth	
+winmart	
 winn dixie	
+winners	
 wintec autoglas	
+winxo	
+wirelesswave	
 wisconsin division of motor vehicles	
+witchery	
 witt weiden	
+wizard	
 wm fahrzeugteile	
+wohrl	
+wojas	
 wok a holic	
 wok to go	
 wok to walk	
+wolczanka	
+wolf	
+wolford	
 wolle rodel	
+wolsdorff	
+wolseley	
 wolsztynski rower miejski	
+womensecret	
+wonderplace	
+wonderwaffel	
+woodcraft	
 woodforest national bank	
+woodies	
+woodland	
 woodmans markets	
 woodspring suites	
+woolworth	
+woolworths	
 woolworths group	
 woolworths metro	
 woolworths metrogo	
+woops	
 work authority	
 work life	
 work world	
@@ -17840,40 +22620,72 @@ world finance
 world gym	
 world market	
 world tennis	
+worldbox	
+worldhotel	
+worldhotels	
 worldmark by wyndham	
+worten	
 wow mobile boutique	
 wow momo	
+wrapchic	
+wreesmann	
 wren kitchens	
 wroc awski rower miejski	
 wroclaw pl	
 wsfs bank	
+wurth	
+wurttembergische	
+wustenrot	
 ww studio	
 wycon cosmetics	
 wyjatkowy prezent	
+wyndham	
 wyndham garden	
 wyndham grand	
+wynnstay	
 wyoming equipment company	
 x golf	
 xalq banki	
+xenos	
+xercise4less	
+xfinity	
 xian famous foods	
+xiaolongkan	
+xiaomi	
 xing fu tang	
+xios	
 xl axiata	
 xl byg	
 xl bygg	
 xl center	
 xl parts	
+xpeng	
+xtra	
 xtra fuels	
+xtramart	
 xxi forever	
+xxxlutz	
 y ld z eczanesi	
 y mobile	
 ya kun kaya toast	
+yamaha	
+yamakyu	
+yamamay	
+yanga	
 yankee candle	
 yap kredi	
 yard house	
 yard sale pizza	
 yasam eczanesi	
 yatas bedding	
+yatsan	
+yeep	
+yellow	
 yellow cab pizza	
+yellowkorner	
+yelmo	
+yelo	
+yeme	
 yeni eczanesi	
 yes 4g	
 yes bank	
@@ -17882,31 +22694,52 @@ yes idiomas
 yesss electrical	
 yesss electrique	
 yesss elektro	
+yesway	
+yettel	
 yettel bank	
 yi fang tea	
+ymanci	
+ymca	
 ymca child care	
 yo sushi	
+yodel	
 yogen fruz	
 yogi bears jellystone park	
+yogorino	
 yogurt factory	
 yogurt mountain	
+yogurtland	
+yogya	
+yoigo	
+yolk	
+yomart	
 yorkshire bank	
 yorkshire building society	
+yormas	
+yoshinoya	
+yotel	
 you me sushi	
 youbike 2 0	
+youfit	
 young drivers of canada	
+youngs	
 your coffee hub	
 your coop food	
 your coop travel	
 your dollar store with more	
 your independent grocer	
 your move	
+yourfone	
 yours clothing	
 youth hostels association	
 youth hostels association of india	
 yuen kee dumpling	
+yuhor	
+yulu	
 yum yum donuts	
+yumilicious	
 yunshang rice noodle	
+yuppiechef	
 yves delorme	
 yves rocher	
 yves thuries	
@@ -17914,26 +22747,49 @@ yx 7 eleven
 yx truck	
 z eats	
 z gallerie	
+zabka	
 zadig voltaire	
+zagg	
 zagrebacka banka	
 zagrebacke pekarne klara	
 zahir kebab	
 zak ad miesny lenarcik	
 zak ad ubezpieczen spo ecznych	
+zales	
 zalozna breva	
 zaman bank	
+zambrero	
 zap fitness	
 zapadoslovenska energetika	
+zappka	
+zara	
 zara home	
+zarina	
 zarraffas coffee	
 zarskie rowery	
+zaxbys	
+zdrofit	
+zdrowie	
+zebra	
+zebros	
 zeelab pharmacy	
+zeeman	
+zegna	
+zehrs	
+zeiss	
 zeit fur brot	
+zellbury	
+zema	
 zen leaf	
 zen petroleum limited	
+zenden	
 zenith bank	
 zeppelin cat	
+zeppitz	
+zernova	
+zero	
 zero degrees	
+zest	
 zg raiffeisen	
 zg raiffeisen agrar	
 zg raiffeisen baustoffe	
@@ -17941,26 +22797,48 @@ zg raiffeisen energie
 zg raiffeisen markt	
 zg raiffeisen technik	
 zia lucia	
+ziaja	
+ziarenko	
 ziegler cat	
 zielonogorski rower miejski	
+ziengs	
+zihadielko	
+ziko	
 ziko apteka	
 zillertaler trachtenwelt	
+zilli	
 zing pop culture	
+zinzane	
 zions bank	
+zippy	
+zippys	
+zips	
 zips dry cleaning	
 ziraat bank	
 ziraat bankas	
 ziraat kat l m	
+zizzi	
 zlatarna celje	
 zleep hotels	
 zoes kitchen	
+zolla	
 zona azul	
 zone bowling	
 zoo center	
 zoo co	
+zoobazar	
+zoobonus	
+zoom	
 zse drive	
+zudio	
 zuger kantonalbank	
+zuiki	
+zuivelhoeve	
+zumiez	
+zurbruggen	
 zurcher kantonalbank	
 zuri velo	
+zurich	
 zus coffee	
 zweirad center stadler	
+zwilling	

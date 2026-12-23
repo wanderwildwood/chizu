@@ -64,7 +64,7 @@ def main(source, out):
             if len(t) >= 3 and t != full and t not in names and not (set(own) <= set(t.split())):
                 forms.setdefault(t, set()).add(full)
     lines = sorted(f"{t}\t{n}" for t, (n, *more) in ((t, sorted(ns)) for t, ns in forms.items()) if not more)
-    names = sorted(n for n in names if len(n.split()) > 1 and len(n) >= 6)
+    names = sorted(n for n in names if len(n) >= (6 if " " in n else 4) and not n.isdigit())
     meta = nsi["_meta"]
     with open(out, "w") as f:
         f.write(f"# From the name-suggestion-index {meta['version']}, https://github.com/osmlab/name-suggestion-index\n"
@@ -72,7 +72,7 @@ def main(source, out):
         f.write("".join(f"# {line}".rstrip() + "\n" for line in LICENCE.splitlines()))
         f.write("\n".join(lines) + "\n")
         f.write("\n".join(n + "\t" for n in names) + "\n")
-    print(len(places), "entries,", len(lines), "typed forms,", len(names), "names of several words")
+    print(len(places), "entries,", len(lines), "typed forms,", len(names), "names")
 
 
 if __name__ == "__main__":
