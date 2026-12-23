@@ -238,7 +238,7 @@ object OnlineAddress {
     }
 
     /** Where the phone was last, or else the middle of the map; null when the map shows the whole world. */
-    fun position(activity: Activity): Pair<Double, Double>? {
+    private fun position(activity: Activity): Pair<Double, Double>? {
         val here = MwmApplication.from(activity).locationHelper.savedLocation
         if (here != null) return Pair(here.latitude, here.longitude)
         if (Framework.nativeGetDrawScale() == 0) return null

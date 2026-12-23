@@ -30,8 +30,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
 {
   private static final int TYPE_CONTACT = 100;
   private static final int TYPE_ONLINE = 101; // Atlas: the row that looks a typed address up online.
-  private static final int TYPE_WEB = 102; // Atlas: the row that opens a map search in the browser.
-  private static final int TYPE_WAIT = 103; // Atlas: says that the search is still going on.
+  private static final int TYPE_WAIT = 102; // Atlas: says that the search is still going on.
   // Atlas: how many results stand above the streets and towns the engine offers to complete the words with.
   private static final int RESULTS_FIRST = 4;
   @Nullable
@@ -182,33 +181,6 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
       ((MaterialTextView) itemView).setText(itemView.getResources().getString(R.string.online_address_row, query));
       itemView.setOnClickListener(
           v -> com.wanderwildwood.chizu.OnlineAddress.lookUp(mSearchFragment.requireActivity(), query));
-    }
-  }
-
-  /** Atlas: the last row, for a place the maps do not have; nothing is sent before the press. */
-  private class WebViewHolder extends SearchDataViewHolder
-  {
-    WebViewHolder(@NonNull View view)
-    {
-      super(view);
-      final MaterialTextView text = (MaterialTextView) view;
-      text.setSingleLine(false);
-      final int gap = view.getResources().getDimensionPixelSize(R.dimen.margin_half);
-      text.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
-      text.setMinimumHeight(view.getResources().getDimensionPixelSize(R.dimen.search_item_height));
-      text.setPaddingRelative(text.getPaddingStart(), gap, text.getPaddingEnd(), gap);
-      Graphics.tint(text, androidx.appcompat.R.attr.colorAccent);
-    }
-
-    @Override
-    void bind(@NonNull SearchResult result, int position)
-    {}
-
-    void bindTyped()
-    {
-      final String typed = mTyped.trim();
-      ((MaterialTextView) itemView).setText(itemView.getResources().getString(R.string.search_web_row, typed));
-      itemView.setOnClickListener(v -> SearchWords.openWeb(mSearchFragment.requireActivity(), typed));
     }
   }
 
@@ -374,8 +346,6 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
         new ContactViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_ONLINE ->
         new OnlineViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
-      case TYPE_WEB ->
-        new WebViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_WAIT ->
         new WaitViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case SearchResult.TYPE_RESULT ->
@@ -395,8 +365,6 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
       holder.bind(mResults[order], order);
     else if (holder instanceof OnlineViewHolder online)
       online.bind(mOnlineQuery);
-    else if (holder instanceof WebViewHolder web)
-      web.bindTyped();
   }
 
   @Override
@@ -482,7 +450,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
 
   /**
    * Atlas: puts the rows in order: people from the contacts, the online lookup, the best results, the streets and
-   * towns that complete the words, the other results, and the way to the web. Bus stops named after a place come
+   * towns that complete the words, and the other results. Bus stops named after a place come
    * after the places, what has every word typed comes before the rest, and with a street or town typed, what is there
    * comes first.
    */
@@ -523,8 +491,6 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     else
       rows.add((long) TYPE_WAIT);
     rows.addAll(there.subList(first, there.size()));
-    if (!mSearching && mTyped.trim().length() > 2)
-      rows.add((long) TYPE_WEB);
     mRows = rows;
     notifyDataSetChanged();
   }

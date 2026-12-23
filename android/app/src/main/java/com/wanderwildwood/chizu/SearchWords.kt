@@ -1,15 +1,6 @@
 package com.wanderwildwood.chizu
 
-import android.app.Activity
-import android.content.ActivityNotFoundException
 import android.content.Context
-import android.content.Intent
-import android.net.Uri
-import android.widget.Toast
-import app.organicmaps.R
-import app.organicmaps.sdk.downloader.CountryItem
-import app.organicmaps.sdk.downloader.MapManager
-import java.net.URLEncoder
 import java.text.Normalizer
 import java.util.Locale
 
@@ -217,32 +208,5 @@ object SearchWords {
         if (asked.size < 2) return true
         val own = words(suggested)
         return asked.dropLast(1).any { word -> own.any { it == word } }
-    }
-
-    /** DuckDuckGo's map search for [typed] in [area], the region of the map such as "Raleigh, North Carolina". */
-    @JvmStatic
-    fun webLink(typed: String, area: String): String {
-        val asked = words(typed)
-        val where = if (words(area).any { it in asked }) "" else area
-        return "https://duckduckgo.com/?q=" + URLEncoder.encode("${typed.trim()} $where".trim(), "UTF-8") + "&ia=maps&iaxm=maps"
-    }
-
-    /** Opens the browser for a place the maps do not have; nothing is sent before the press. */
-    @JvmStatic
-    fun openWeb(activity: Activity, typed: String) {
-        try {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(webLink(typed, area(activity)))))
-        } catch (e: ActivityNotFoundException) {
-            Toast.makeText(activity, R.string.search_web_no_browser, Toast.LENGTH_LONG).show()
-        }
-    }
-
-    /** The region of the map around the phone, or around the middle of the map; empty when there is none. */
-    private fun area(activity: Activity): String {
-        val here = OnlineAddress.position(activity) ?: return ""
-        val id = MapManager.nativeFindCountry(here.first, here.second)
-        if (id.isNullOrEmpty()) return ""
-        val region = CountryItem.fill(id)
-        return listOf(region.name, region.directParentName).filter { !it.isNullOrEmpty() }.distinct().joinToString(", ")
     }
 }

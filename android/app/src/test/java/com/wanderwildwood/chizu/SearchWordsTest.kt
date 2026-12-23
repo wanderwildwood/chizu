@@ -102,13 +102,6 @@ class SearchWordsTest {
     }
 
     @Test
-    fun theWebLinkNamesTheRegionUnlessItWasTyped() {
-        assertEquals("https://duckduckgo.com/?q=mill+%26+oak+Raleigh%2C+North+Carolina&ia=maps&iaxm=maps", SearchWords.webLink("mill & oak ", "Raleigh, North Carolina"))
-        assertEquals("https://duckduckgo.com/?q=mill+raleigh&ia=maps&iaxm=maps", SearchWords.webLink("mill raleigh", "Raleigh, North Carolina"))
-        assertEquals("https://duckduckgo.com/?q=mill&ia=maps&iaxm=maps", SearchWords.webLink("mill", ""))
-    }
-
-    @Test
     fun theNamesInTheAppCanBeRead() {
         val real = File("src/main/assets/search_names.txt").useLines { SearchWords.read(it) }
         assertEquals("cook out ", SearchWords.plan("cookout", "en", real).query)
