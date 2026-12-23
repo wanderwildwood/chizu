@@ -465,7 +465,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     if (mPlan == null || mPlan.name.isEmpty())
       return true;
     final String kind = result.description == null ? "" : result.description.localizedFeatureType;
-    return SearchWords.answers(result.name + " " + kind, mPlan.name);
+    return SearchWords.isExact(result.name, kind, mPlan.name);
   }
 
   private boolean isThere(@NonNull SearchResult result)

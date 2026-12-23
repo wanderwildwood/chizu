@@ -55,6 +55,8 @@ object SearchWords {
         "ev charging" to "charging station", "vet" to "veterinary", "place to eat" to "restaurant",
     )
 
+    private val HOSPITAL = listOf("hospital")
+
     private val CUISINES = setOf(
         "american", "asian", "caribbean", "chinese", "cuban", "ethiopian", "french", "german", "greek", "indian", "italian",
         "japanese", "korean", "lebanese", "mediterranean", "mexican", "pakistani", "spanish", "thai", "turkish", "vegan",
@@ -132,7 +134,7 @@ object SearchWords {
         if (english) {
             KINDS[key]?.let { kind ->
                 // The engine counts doctors and clinics as hospitals: the word asked for puts the hospitals first.
-                return Plan("$kind ", if (kind == "hospital") listOf(kind) else emptyList(), emptyList(), null)
+                return Plan("$kind ", if (kind == HOSPITAL.single()) HOSPITAL else emptyList(), emptyList(), null)
             }
             if (words.size == 2 && words[0] in CUISINES && words[1] in MEALS)
                 return Plan(words[0] + " ", emptyList(), emptyList(), asked)
@@ -176,6 +178,14 @@ object SearchWords {
         return asked.withIndex().all { (at, word) -> own.any { it == word || (at == asked.lastIndex && it.startsWith(word)) } } ||
             own.joinToString("") == asked.joinToString("")
     }
+
+    /**
+     * Whether a place called [name], of the kind the maps call [kind], has every word of [asked]. For a hospital only
+     * the kind counts: the ruins of one keep its name, and are no help in an emergency.
+     */
+    @JvmStatic
+    fun isExact(name: String?, kind: String?, asked: List<String>): Boolean =
+        if (asked == HOSPITAL) answers(kind, asked) else answers("${name.orEmpty()} ${kind.orEmpty()}", asked)
 
     /** As [answers], or with one letter wrong, missing or too many in a word, which the engine lets pass. */
     @JvmStatic

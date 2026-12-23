@@ -88,6 +88,16 @@ class SearchWordsTest {
     }
 
     @Test
+    fun aHospitalIsOneByItsKind() {
+        val asked = plan("emergency room").name
+        assertTrue(SearchWords.isExact("Mill Health", "Hospital", asked))
+        assertFalse(SearchWords.isExact("Mill Hospital", "Historic Ruins", asked))
+        assertFalse(SearchWords.isExact("Mill Clinic", "Clinic", asked))
+        assertEquals(asked, plan("hospital").name)
+        assertTrue(SearchWords.isExact("Mill Hospital", "Clinic", listOf("mill", "hospital")))
+    }
+
+    @Test
     fun aStreetIsTheSameShortOrLong() {
         assertTrue(SearchWords.isNear("Raleigh, Western Boulevard, 3926", listOf("western", "blvd")))
         assertTrue(SearchWords.isNear("Raleigh, Western Boulevard, 3926", listOf("west")))
