@@ -1,0 +1,93 @@
+package com.wanderwildwood.chizu
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import java.io.File
+
+class SearchWordsTest {
+    private val names = SearchWords.read(
+        sequenceOf("# a note", "millcafe\tmill cafe", "mbc\tmill bank of commerce", "mill cafe\t", "mill bank of commerce\t", "oak grill\t"),
+    )
+
+    private fun plan(typed: String, language: String = "en") = SearchWords.plan(typed, language, names)
+
+    @Test
+    fun aNameRunTogetherOrShortenedBecomesTheWholeName() {
+        assertEquals("mill cafe ", plan("MillCafe").query)
+        assertEquals("mill bank of commerce ", plan("mbc").query)
+        assertEquals("millcafe", plan("MillCafe").other!!.lowercase())
+    }
+
+    @Test
+    fun aWholeNameIsMarkedWhole() {
+        assertEquals("Mill Cafe ", plan("Mill Cafe").query)
+        assertEquals("mill caf", plan("mill caf").query)
+    }
+
+    @Test
+    fun whatFollowsANameIsWhereItIs() {
+        val plan = plan("mill cafe western blvd")
+        assertEquals("mill cafe ", plan.query)
+        assertEquals(listOf("western", "blvd"), plan.near)
+        assertEquals("mill cafe western blvd", plan.other)
+        assertTrue(plan("mill cafe s").near.isEmpty())
+    }
+
+    @Test
+    fun everydayWordsBecomeAKindOfPlaceInEnglishOnly() {
+        assertEquals("gas station ", plan("gas near me").query)
+        assertEquals("gas station ", plan("nearest gas").query)
+        assertEquals("supermarket ", plan("Grocery store").query)
+        assertEquals("gas", plan("gas", "de").query)
+        assertEquals("oak ", plan("oak near m").query)
+        assertEquals("nearby farm", plan("nearby farm").query)
+    }
+
+    @Test
+    fun anUnknownWordIsTakenApartOnlyWhenBothHalvesAreKnown() {
+        assertEquals("oak cafe ", SearchWords.apart(listOf("oakcafe"), names))
+        assertEquals("oak cafe raleigh ", SearchWords.apart(listOf("oakcafe", "raleigh"), names))
+        assertNull(SearchWords.apart(listOf("starbuks"), names))
+        assertNull(SearchWords.apart(listOf("mill"), names))
+    }
+
+    @Test
+    fun aNameAnswersWhenItHasEveryWord() {
+        assertTrue(SearchWords.answers("Mill Caf\u00e9 Downtown", listOf("mill", "caf")))
+        assertTrue(SearchWords.answers("Oak-Grill", listOf("oakgrill")))
+        assertFalse(SearchWords.answers("Mill Lane", listOf("mill", "cafe")))
+        assertFalse(SearchWords.answers(null, listOf("mill")))
+    }
+
+    @Test
+    fun aStreetIsTheSameShortOrLong() {
+        assertTrue(SearchWords.isNear("Raleigh, Western Boulevard, 3926", listOf("western", "blvd")))
+        assertTrue(SearchWords.isNear("Raleigh, Western Boulevard, 3926", listOf("west")))
+        assertFalse(SearchWords.isNear("Raleigh, Capital Boulevard, 12", listOf("western", "blvd")))
+        assertFalse(SearchWords.isNear("Raleigh, Wake Forest Road, 12", listOf("west")))
+    }
+
+    @Test
+    fun aStreetWithNothingOfTheFirstWordsIsNotOffered() {
+        assertFalse(SearchWords.isWorthOffering("Fitzgerald Drive", "planet fit"))
+        assertTrue(SearchWords.isWorthOffering("Mill Farm Lane", "mill far"))
+        assertTrue(SearchWords.isWorthOffering("Main Street", "100 mai"))
+        assertTrue(SearchWords.isWorthOffering("Hillsborough Street", "hillsb"))
+    }
+
+    @Test
+    fun theWebLinkSaysRoughlyWhere() {
+        assertEquals("https://www.google.com/maps/search/mill+%26+oak/@35.78,-78.64,13z", SearchWords.webLink("mill & oak ", 35.7796, -78.6382))
+        assertEquals("https://www.google.com/maps/search/mill", SearchWords.webLink("mill", null, null))
+    }
+
+    @Test
+    fun theNamesInTheAppCanBeRead() {
+        val real = File("src/main/assets/search_names.txt").useLines { SearchWords.read(it) }
+        assertEquals("cook out ", SearchWords.plan("cookout", "en", real).query)
+        assertTrue(real.whole.size > 5000 && real.typed.size > 5000)
+    }
+}

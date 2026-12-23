@@ -4,9 +4,11 @@ import android.graphics.Typeface;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.StyleSpan;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
 import com.wanderwildwood.chizu.ContactPlaces;
+import com.wanderwildwood.chizu.SearchWords;
 import android.content.Context;
 import android.content.res.Resources;
 import android.view.LayoutInflater;
@@ -28,8 +30,23 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
 {
   private static final int TYPE_CONTACT = 100;
   private static final int TYPE_ONLINE = 101; // Atlas: the row that looks a typed address up online.
+  private static final int TYPE_WEB = 102; // Atlas: the row that opens the browser on Google Maps.
+  private static final int TYPE_WAIT = 103; // Atlas: says that the search is still going on.
+  // Atlas: how many results stand above the streets and towns the engine offers to complete the words with.
+  private static final int RESULTS_FIRST = 4;
   @Nullable
   private String mOnlineQuery;
+  @Nullable
+  private SearchWords.Plan mPlan;
+  @NonNull
+  private String mTyped = "";
+  private boolean mSearching;
+  @NonNull
+  private final String mBusStop;
+  // Atlas: what stands on each row: a ContactPlaces.Place, the number of a result in mResults (an Integer), or one of
+  // the row types above for the rows that need nothing else (a Long).
+  @NonNull
+  private List<Object> mRows = java.util.Collections.emptyList();
   @NonNull
   private List<ContactPlaces.Place> mContacts = Collections.emptyList();
 
@@ -168,6 +185,48 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     }
   }
 
+  /** Atlas: the last row, for a place the maps do not have; nothing is sent before the press. */
+  private class WebViewHolder extends SearchDataViewHolder
+  {
+    WebViewHolder(@NonNull View view)
+    {
+      super(view);
+      final MaterialTextView text = (MaterialTextView) view;
+      text.setSingleLine(false);
+      final int gap = view.getResources().getDimensionPixelSize(R.dimen.margin_half);
+      text.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+      text.setMinimumHeight(view.getResources().getDimensionPixelSize(R.dimen.search_item_height));
+      text.setPaddingRelative(text.getPaddingStart(), gap, text.getPaddingEnd(), gap);
+      Graphics.tint(text, androidx.appcompat.R.attr.colorAccent);
+    }
+
+    @Override
+    void bind(@NonNull SearchResult result, int position)
+    {}
+
+    void bindTyped()
+    {
+      final String typed = mTyped.trim();
+      ((MaterialTextView) itemView).setText(itemView.getResources().getString(R.string.search_web_row, typed));
+      itemView.setOnClickListener(v -> SearchWords.openWeb(mSearchFragment.requireActivity(), typed));
+    }
+  }
+
+  /** Atlas: until the first result is there. */
+  private static class WaitViewHolder extends SearchDataViewHolder
+  {
+    WaitViewHolder(@NonNull View view)
+    {
+      super(view);
+      Graphics.tint((MaterialTextView) view, androidx.appcompat.R.attr.colorAccent);
+      ((MaterialTextView) view).setText(R.string.search_going_on);
+    }
+
+    @Override
+    void bind(@NonNull SearchResult result, int position)
+    {}
+  }
+
   private class ResultViewHolder extends BaseResultViewHolder
   {
     @NonNull
@@ -298,6 +357,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   SearchAdapter(SearchFragment fragment)
   {
     mSearchFragment = fragment;
+    mBusStop = fragment.getString(app.organicmaps.sdk.R.string.type_highway_bus_stop);
   }
 
   @NonNull
@@ -314,6 +374,10 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
         new ContactViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_ONLINE ->
         new OnlineViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
+      case TYPE_WEB ->
+        new WebViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
+      case TYPE_WAIT ->
+        new WaitViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case SearchResult.TYPE_RESULT ->
         new ResultViewHolder(inflater.inflate(R.layout.item_search_result, parent, false));
       default -> throw new IllegalArgumentException("Unhandled view type given");
@@ -323,25 +387,27 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   @Override
   public void onBindViewHolder(@NonNull SearchDataViewHolder holder, int position)
   {
-    // Contacts stand above the results; a result keeps its own number, which the map goes by.
-    final int contacts = mContacts.size();
-    final int above = rowsAbove();
-    if (position < contacts)
-      ((ContactViewHolder) holder).bind(mContacts.get(position));
-    else if (position < above)
-      ((OnlineViewHolder) holder).bind(mOnlineQuery);
-    else
-      holder.bind(mResults[position - above], position - above);
+    // A result keeps its own number, which the map goes by.
+    final Object row = mRows.get(position);
+    if (row instanceof ContactPlaces.Place place)
+      ((ContactViewHolder) holder).bind(place);
+    else if (row instanceof Integer order)
+      holder.bind(mResults[order], order);
+    else if (holder instanceof OnlineViewHolder online)
+      online.bind(mOnlineQuery);
+    else if (holder instanceof WebViewHolder web)
+      web.bindTyped();
   }
 
   @Override
   public int getItemViewType(int position)
   {
-    final int contacts = mContacts.size();
-    if (position < contacts)
+    final Object row = mRows.get(position);
+    if (row instanceof ContactPlaces.Place)
       return TYPE_CONTACT;
-    final int above = rowsAbove();
-    return position < above ? TYPE_ONLINE : mResults[position - above].type;
+    if (row instanceof Integer order)
+      return mResults[order].type;
+    return ((Long) row).intValue();
   }
 
   @Override
@@ -353,23 +419,102 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   @Override
   public int getItemCount()
   {
-    int res = rowsAbove();
-    if (mResults == null)
-      return res;
-
-    res += mResults.length;
-    return res;
+    return mRows.size();
   }
 
   public void clear()
   {
+    mTyped = "";
+    mPlan = null;
+    mSearching = false;
     refreshData(null);
   }
 
-  /** Atlas: the rows that stand above the results: people from the contacts, then the online lookup. */
-  private int rowsAbove()
+  /** Atlas: a new search begins: what was typed, and what the engine is asked for it. */
+  void begin(@NonNull String typed, @NonNull SearchWords.Plan plan)
   {
-    return mContacts.size() + (mOnlineQuery != null ? 1 : 0);
+    mTyped = typed;
+    mPlan = plan;
+    mSearching = true;
+    arrange();
+  }
+
+  /** Atlas: the search has found all it will. */
+  void end()
+  {
+    mSearching = false;
+    arrange();
+  }
+
+  /** Atlas: whether anything was found, by the engine or among the contacts. */
+  boolean isEmpty()
+  {
+    return mContacts.isEmpty() && (mResults == null || mResults.length == 0);
+  }
+
+  /** Atlas: whether one of the results is what was asked for: the name, and the street or town when one was typed. */
+  boolean isAnswered()
+  {
+    if (mResults == null || mPlan == null)
+      return false;
+    for (SearchResult result : mResults)
+      if (result.type == SearchResult.TYPE_RESULT && SearchWords.answers(result.name, mPlan.name) && isThere(result))
+        return true;
+    return false;
+  }
+
+  private boolean isThere(@NonNull SearchResult result)
+  {
+    if (mPlan == null || mPlan.near.isEmpty())
+      return true;
+    final String region = result.description == null ? "" : result.description.region;
+    return SearchWords.isNear(result.name + " " + region, mPlan.near);
+  }
+
+  /**
+   * Atlas: puts the rows in order: people from the contacts, the online lookup, the best results, the streets and
+   * towns that complete the words, the other results, and the way to the web. Bus stops named after a place come
+   * after the places, and with a street or town typed, what is there comes first.
+   */
+  private void arrange()
+  {
+    final List<Object> rows = new ArrayList<>(mContacts);
+    if (mOnlineQuery != null)
+      rows.add((long) TYPE_ONLINE);
+
+    final List<Integer> offers = new ArrayList<>();
+    final List<Integer> there = new ArrayList<>();
+    final List<Integer> elsewhere = new ArrayList<>();
+    final List<Integer> stops = new ArrayList<>();
+    final List<String> typed = SearchWords.words(mTyped);
+    final boolean wantsStops = typed.contains("bus") || typed.contains("stop");
+    for (int i = 0; mResults != null && i < mResults.length; i++)
+    {
+      final SearchResult result = mResults[i];
+      if (result.type != SearchResult.TYPE_RESULT)
+      {
+        if (SearchWords.isWorthOffering(result.name, mTyped))
+          offers.add(i);
+      }
+      else if (!wantsStops && result.description != null && mBusStop.equals(result.description.localizedFeatureType))
+        stops.add(i);
+      else
+        (isThere(result) ? there : elsewhere).add(i);
+    }
+    there.addAll(elsewhere);
+    there.addAll(stops);
+
+    final int first = Math.min(RESULTS_FIRST, there.size());
+    rows.addAll(there.subList(0, first));
+    if (first > 0 || !mSearching)
+      rows.addAll(offers);
+    else
+      rows.add((long) TYPE_WAIT);
+    rows.addAll(there.subList(first, there.size()));
+    if (!mSearching && mTyped.trim().length() > 2)
+      rows.add((long) TYPE_WEB);
+    mRows = rows;
+    notifyDataSetChanged();
   }
 
   /** Atlas: the typed address to offer an online lookup for, or null for no such row (see OnlineAddress). */
@@ -378,7 +523,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     if (android.text.TextUtils.equals(mOnlineQuery, query))
       return;
     mOnlineQuery = query;
-    notifyDataSetChanged();
+    arrange();
   }
 
   /** Atlas: the people to offer above the results (see ContactPlaces). */
@@ -387,12 +532,12 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     if (mContacts.isEmpty() && contacts.isEmpty())
       return;
     mContacts = contacts;
-    notifyDataSetChanged();
+    arrange();
   }
 
   void refreshData(@Nullable SearchResult[] results)
   {
     mResults = results;
-    notifyDataSetChanged();
+    arrange();
   }
 }

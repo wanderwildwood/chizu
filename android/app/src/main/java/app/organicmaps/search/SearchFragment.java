@@ -85,6 +85,19 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     });
   }
 
+  // Atlas: what the engine is asked for the typed words (see SearchWords), and whether that is the second try.
+  @Nullable
+  private com.wanderwildwood.chizu.SearchWords.Plan mPlan;
+  private boolean mSecondTry;
+  private boolean mTimed;
+
+  /** The words for the engine; a tile of the directory asks for its kind of place as it is. */
+  @NonNull
+  private String engineQuery()
+  {
+    return mPlan == null || isCategory() ? getQuery() : mPlan.query;
+  }
+
   private long mLastQueryTimestamp;
   @NonNull
   private final List<HiddenCommand> mHiddenCommands = new ArrayList<>();
@@ -310,7 +323,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
 
   private void updateResultsPlaceholder()
   {
-    final boolean show = !mSearchRunning && mSearchAdapter.getItemCount() == 0 && mToolbarController.hasQuery();
+    final boolean show = !mSearchRunning && mSearchAdapter.isEmpty() && mToolbarController.hasQuery();
 
     UiUtils.showIf(show, mResultsPlaceholder);
   }
@@ -327,6 +340,8 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   {
     super.onViewCreated(view, savedInstanceState);
     mSearchAdapter = new SearchAdapter(this);
+    final Context app = requireContext().getApplicationContext();
+    CONTACTS.execute(() -> com.wanderwildwood.chizu.SearchWords.load(app));
     readArguments();
 
     ViewGroup root = (ViewGroup) view;
@@ -610,12 +625,25 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     mLastQueryTimestamp = System.nanoTime();
 
     SearchEngine.INSTANCE.searchInteractive(
-        query, isCategory(),
+        engineQuery(), isCategory(),
         !TextUtils.isEmpty(mInitialLocale) ? mInitialLocale : Language.getKeyboardLocale(requireContext()),
         mLastQueryTimestamp, false /* isMapAndTable */);
 
     SearchEngine.INSTANCE.setQuery(query);
     Utils.navigateToParent(requireActivity());
+  }
+
+  /** Atlas: when nothing found fits, asks once more in other words, if there are any. */
+  private boolean tryAnotherWay()
+  {
+    if (mSecondTry || isCategory() || mPlan == null || mPlan.other == null || !mToolbarController.hasQuery()
+        || mSearchAdapter.isAnswered())
+      return false;
+    android.util.Log.i("SearchTime", "again");
+    runSearch(new com.wanderwildwood.chizu.SearchWords.Plan(
+                  mPlan.other, com.wanderwildwood.chizu.SearchWords.words(mPlan.other), new ArrayList<>(), null),
+              true);
+    return true;
   }
 
   private void onSearchEnd()
@@ -628,6 +656,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   {
     mSearchRunning = false;
     mToolbarController.showProgress(false);
+    mSearchAdapter.end();
     updateFrames();
     updateResultsPlaceholder();
   }
@@ -648,17 +677,27 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   {
     // The previous search should be cancelled before the new one is started, since previous search
     // results are no longer needed.
+    final com.wanderwildwood.chizu.SearchWords.Plan plan =
+        com.wanderwildwood.chizu.SearchWords.plan(getQuery(), java.util.Locale.getDefault().getLanguage());
+    runSearch(plan, false);
+  }
+
+  private void runSearch(@NonNull com.wanderwildwood.chizu.SearchWords.Plan plan, boolean secondTry)
+  {
+    mPlan = plan;
+    mSecondTry = secondTry;
+    mTimed = false;
     SearchEngine.INSTANCE.cancel();
 
     mLastQueryTimestamp = System.nanoTime();
     if (isTabletSearch())
     {
-      SearchEngine.INSTANCE.searchInteractive(requireContext(), getQuery(), isCategory(), mLastQueryTimestamp,
+      SearchEngine.INSTANCE.searchInteractive(requireContext(), engineQuery(), isCategory(), mLastQueryTimestamp,
                                               true /* isMapAndTable */);
     }
     else
     {
-      if (!SearchEngine.INSTANCE.search(requireContext(), getQuery(), isCategory(), mLastQueryTimestamp,
+      if (!SearchEngine.INSTANCE.search(requireContext(), engineQuery(), isCategory(), mLastQueryTimestamp,
                                         mLastPosition.valid, mLastPosition.lat, mLastPosition.lon))
       {
         return;
@@ -667,6 +706,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
 
     mSearchRunning = true;
     mToolbarController.showProgress(true);
+    mSearchAdapter.begin(getQuery(), plan);
 
     updateFrames();
   }
@@ -677,12 +717,23 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     if (!isAdded() || !mToolbarController.hasQuery())
       return;
 
+    if (results.length > 0 && !mTimed)
+    {
+      mTimed = true;
+      android.util.Log.i("SearchTime", "first after " + (System.nanoTime() - mLastQueryTimestamp) / 1_000_000 + " ms");
+    }
     refreshSearchResults(results);
   }
 
   @Override
   public void onResultsEnd(long timestamp)
   {
+    if (mSearchRunning && isAdded() && timestamp == mLastQueryTimestamp)
+    {
+      android.util.Log.i("SearchTime", "all after " + (System.nanoTime() - mLastQueryTimestamp) / 1_000_000 + " ms");
+      if (tryAnotherWay())
+        return;
+    }
     onSearchEnd();
   }
 

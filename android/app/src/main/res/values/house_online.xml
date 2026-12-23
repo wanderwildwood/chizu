@@ -44,6 +44,10 @@
   <string name="fix_help_last_minutes">The last position is %1$d minutes old.</string>
   <string name="fix_help_last_hours">The last position is %1$d hours old.</string>
   <string name="fix_help_settings">Location settings</string>
+  <!-- Atlas: Search. -->
+  <string name="search_going_on">Searching…</string>
+  <string name="search_web_row">Look for “%1$s” on Google Maps, in the browser</string>
+  <string name="search_web_no_browser">No browser on this phone could open it.</string>
   <!-- Atlas: an address looked up on an address server, for a house number the maps on the phone lack. -->
   <string name="online_address_row">Look up “%1$s” online</string>
   <string name="online_address_ask_title">Look the address up online?</string>

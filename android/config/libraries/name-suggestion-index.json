@@ -1,0 +1,14 @@
+{
+  "uniqueId": "up-name-suggestion-index",
+  "name": "name-suggestion-index",
+  "description": "The names of chains, for Search. The full license stands at the head of the file search_names.txt in the app.",
+  "website": "https://github.com/osmlab/name-suggestion-index",
+  "developers": [
+    {
+      "name": "name-suggestion-index contributors"
+    }
+  ],
+  "licenses": [
+    "up-bsd3-license"
+  ]
+}

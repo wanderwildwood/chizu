@@ -74,6 +74,11 @@ What Atlas changes:
   street are enough: Atlas asks Photon which towns have such a street, and the Census
   whether the house is there. If you agree, Photon also gets roughly where you are, to
   about 10 km, so that nearby towns come first.
+- **Search in everyday words.** Names run together (`cookout`), nicknames of chains, "gas
+  near me", and a chain with a street or town after it are understood on the phone. The
+  names come from the [name-suggestion-index](https://github.com/osmlab/name-suggestion-index).
+  For a place the map does not have, the last row opens Google Maps in the browser. Only
+  that press sends anything: the words typed and roughly where you are, to about a kilometer.
 - **Google Maps links.** Share a Google Maps link to Atlas and it shows the place, or
   searches for it when the link holds only a name. A long link is read on the phone. For a
   short one (`maps.app.goo.gl`) Atlas asks first, then asks Google's link server where it
