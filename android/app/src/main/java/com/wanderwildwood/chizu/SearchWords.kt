@@ -130,7 +130,10 @@ object SearchWords {
         if (words.isEmpty()) return Plan(typed, emptyList(), emptyList(), null)
 
         if (english) {
-            KINDS[key]?.let { return Plan("$it ", emptyList(), emptyList(), null) }
+            KINDS[key]?.let { kind ->
+                // The engine counts doctors and clinics as hospitals: the word asked for puts the hospitals first.
+                return Plan("$kind ", if (kind == "hospital") listOf(kind) else emptyList(), emptyList(), null)
+            }
             if (words.size == 2 && words[0] in CUISINES && words[1] in MEALS)
                 return Plan(words[0] + " ", emptyList(), emptyList(), asked)
         }
