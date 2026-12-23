@@ -1,6 +1,7 @@
 #include "testing/testing.hpp"
 
 #include "search/result.hpp"
+#include "search/reverse_geocoder.hpp"
 
 #include "indexer/data_source.hpp"
 
@@ -54,5 +55,34 @@ UNIT_TEST(Result_PrependCity)
     r.PrependCity("Минск");
     TEST_EQUAL(r.GetAddress(), "Минск, Минская область, Беларусь", ());
   }
+}
+
+UNIT_TEST(Result_InsertCity)
+{
+  auto const insert = [](std::string address, size_t streetSize, std::string_view city)
+  {
+    search::Result r(m2::PointD::Zero(), {});
+    r.SetAddress(std::move(address));
+    r.InsertCity(city, streetSize);
+    return r.GetAddress();
+  };
+
+  TEST_EQUAL(insert("12 Mill Lane, Ohio, USA", 12, "Akron"), "12 Mill Lane, Akron, Ohio, USA", ());
+  TEST_EQUAL(insert("12 Mill Lane", 12, "Akron"), "12 Mill Lane, Akron", ());
+  TEST_EQUAL(insert("12 Mill Lane, Akron, USA", 12, "Akron"), "12 Mill Lane, Akron, USA", ());
+  TEST_EQUAL(insert("Ohio, USA", 0, "Akron"), "Akron, Ohio, USA", ());
+}
+
+UNIT_TEST(ReverseGeocoder_HouseNumberFirst)
+{
+  using RG = search::ReverseGeocoder;
+  TEST(RG::IsHouseNumberFirst("US_Ohio_Akron"), ());
+  TEST(RG::IsHouseNumberFirst("New Zealand North_Auckland"), ());
+  TEST(!RG::IsHouseNumberFirst("Germany_Berlin"), ());
+  TEST(!RG::IsHouseNumberFirst("USSR"), ());
+
+  TEST_EQUAL(RG::JoinStreetAndHouse("Mill Lane", "12", true), "12 Mill Lane", ());
+  TEST_EQUAL(RG::JoinStreetAndHouse("Mill Lane", "12", false), "Mill Lane, 12", ());
+  TEST_EQUAL(RG::JoinStreetAndHouse("Mill Lane", "", true), "Mill Lane", ());
 }
 }  // namespace search_tests

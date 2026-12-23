@@ -121,6 +121,8 @@ public:
   size_t GetDescHighlightRangesCount() const { return m_descHightlightRanges.size(); }
 
   void PrependCity(std::string_view name);
+  /// Atlas: puts the city after the first |streetSize| bytes of the address: "12 Mill Lane, Raleigh, North Carolina".
+  void InsertCity(std::string_view city, size_t streetSize);
 
   int32_t GetPositionInResults() const { return m_positionInResults; }
   void SetPositionInResults(int32_t pos) { m_positionInResults = pos; }

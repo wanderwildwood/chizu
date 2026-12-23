@@ -214,6 +214,24 @@ void Result::PrependCity(string_view city)
     m_address = std::string(city) + ", " + m_address;
 }
 
+void Result::InsertCity(string_view city, size_t streetSize)
+{
+  if (streetSize == 0 || streetSize > m_address.size())
+    return PrependCity(city);
+
+  // As in PrependCity: no city when the region right after the street has the same name.
+  strings::SimpleTokenizer tok(string_view(m_address).substr(streetSize), ",");
+  if (tok)
+  {
+    string_view region = *tok;
+    while (!region.empty() && region.front() == ' ')
+      region.remove_prefix(1);
+    if (region == city)
+      return;
+  }
+  m_address.insert(streetSize, ", " + string(city));
+}
+
 string Result::ToStringForStats() const
 {
   string readableType;

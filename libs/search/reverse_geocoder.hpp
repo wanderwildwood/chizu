@@ -48,6 +48,12 @@ class ReverseGeocoder
   friend std::string DebugPrint(Object const & obj);
 
 public:
+  /// Atlas: "12 Mill Lane" where |houseNumberFirst|, "Mill Lane, 12" elsewhere.
+  static std::string JoinStreetAndHouse(std::string const & street, std::string const & house, bool houseNumberFirst);
+
+  /// Atlas: whether house numbers stand before the street in |countryName|, a map's name such as "US_Ohio_Cleveland".
+  static bool IsHouseNumberFirst(std::string_view countryName);
+
   /// All "Nearby" functions work in this lookup radius.
   static int constexpr kLookupRadiusM = 500;
 
@@ -91,6 +97,9 @@ public:
 
     // 7 vulica Frunze
     std::string FormatAddress() const;
+
+    /// Atlas: whether the house number stands before the street in the country of this address.
+    bool IsHouseNumberFirst() const;
   };
 
   struct RegionAddress

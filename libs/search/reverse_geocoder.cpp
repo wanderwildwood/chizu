@@ -374,7 +374,35 @@ string ReverseGeocoder::Address::FormatAddress() const
   if (m_building.m_distanceMeters > 200.0)
     return {};
 
-  return Join(m_street.m_name, m_building.m_name);
+  return JoinStreetAndHouse(m_street.m_name, m_building.m_name, IsHouseNumberFirst());
+}
+
+bool ReverseGeocoder::Address::IsHouseNumberFirst() const
+{
+  auto const & id = m_building.m_id.IsValid() ? m_building.m_id : m_street.m_id;
+  return id.IsValid() && ReverseGeocoder::IsHouseNumberFirst(id.m_mwmId.GetInfo()->GetCountryName());
+}
+
+// static
+string ReverseGeocoder::JoinStreetAndHouse(string const & street, string const & house, bool houseNumberFirst)
+{
+  if (houseNumberFirst && !street.empty() && !house.empty())
+    return house + " " + street;
+  return Join(street, house);
+}
+
+// static
+bool ReverseGeocoder::IsHouseNumberFirst(string_view countryName)
+{
+  // Whole countries: "US" and "US_Ohio_Cleveland", not "USSR". New Zealand's maps are named "New Zealand North_...".
+  for (string_view const country : {"US", "Canada", "UK", "Ireland", "Australia", "New Zealand", "New Zealand North",
+                                    "New Zealand South"})
+  {
+    if (countryName.starts_with(country) &&
+        (countryName.size() == country.size() || countryName[country.size()] == '_'))
+      return true;
+  }
+  return false;
 }
 
 bool ReverseGeocoder::RegionAddress::IsValid() const

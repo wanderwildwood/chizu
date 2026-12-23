@@ -300,10 +300,10 @@ ftypes::LocalityType GetLocalityIndex(feature::TypesHolder const & types)
   UNREACHABLE();
 }
 
-// TODO: Format street and house number according to local country's rules.
 string FormatStreetAndHouse(ReverseGeocoder::Address const & addr)
 {
-  return addr.GetStreetName() + ", " + feature::GetReadableAddress(addr.GetHouseNumber());
+  return ReverseGeocoder::JoinStreetAndHouse(addr.GetStreetName(), feature::GetReadableAddress(addr.GetHouseNumber()),
+                                             addr.IsHouseNumberFirst());
 }
 
 // TODO: Share common formatting code for search results and place page.
@@ -501,7 +501,8 @@ private:
         {
           string streetName;
           m_ranker.GetBestMatchName(*streetFeature, streetName);
-          name = streetName + ", " + feature::GetReadableAddress(addr.GetHouseNumber());
+          name = ReverseGeocoder::JoinStreetAndHouse(
+              streetName, feature::GetReadableAddress(addr.GetHouseNumber()), addr.IsHouseNumberFirst());
         }
       }
     }
@@ -728,6 +729,9 @@ Result Ranker::MakeResult(RankerResult const & rankerResult, bool needAddress, b
 {
   Result res(rankerResult.GetCenter(), rankerResult.m_str);
 
+  // Atlas: how much of the address is "12 Mill Lane", which the city comes after.
+  size_t streetSize = 0;
+
   if (needAddress)
   {
     string address = GetLocalizedRegionInfoForResult(rankerResult);
@@ -739,6 +743,8 @@ Result Ranker::MakeResult(RankerResult const & rankerResult, bool needAddress, b
       if (!(rankerResult.GetID().IsValid() && m_reverseGeocoder.GetExactAddress(rankerResult.GetID(), addr)))
         m_reverseGeocoder.GetNearbyAddress(rankerResult.GetCenter(), addr);
 
+      if (addr.GetDistance() == 0 && addr.IsHouseNumberFirst())
+        streetSize = FormatStreetAndHouse(addr).size();
       address = FormatFullAddress(addr, address);
     }
 
@@ -774,7 +780,7 @@ Result Ranker::MakeResult(RankerResult const & rankerResult, bool needAddress, b
     {
       std::string const city = item.GetReadableName();
       if (!city.empty())
-        res.PrependCity(city);
+        res.InsertCity(city, streetSize);
     });
   }
 
