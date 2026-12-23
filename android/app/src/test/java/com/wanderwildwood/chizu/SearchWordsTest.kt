@@ -41,7 +41,7 @@ class SearchWordsTest {
         assertEquals("gas station ", plan("gas near me").query)
         assertEquals("gas station ", plan("nearest gas").query)
         assertEquals("supermarket ", plan("Grocery store").query)
-        assertEquals("hospital ", plan("nearest emergency room").query)
+        assertEquals("hospital", plan("nearest emergency room").query)
         assertEquals(listOf("hospital"), plan("emergency room").name)
         assertEquals("gas", plan("gas", "de").query)
         assertEquals("oak ", plan("oak near m").query)
