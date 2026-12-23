@@ -48,6 +48,7 @@ object SearchWords {
         "gas" to "gas station", "gas stations" to "gas station", "petrol" to "gas station", "petrol station" to "gas station",
         "fuel" to "gas station", "grocery" to "supermarket", "groceries" to "supermarket", "grocery store" to "supermarket",
         "grocery stores" to "supermarket", "food store" to "supermarket", "drugstore" to "pharmacy", "drug store" to "pharmacy",
+        "emergency room" to "hospital", "emergency" to "hospital",
         "restroom" to "toilet", "restrooms" to "toilet", "bathroom" to "toilet", "bathrooms" to "toilet",
         "public restroom" to "toilet", "cash machine" to "atm", "movie theater" to "cinema", "movies" to "cinema",
         "mechanic" to "car repair", "auto repair" to "car repair", "ev charger" to "charging station",
