@@ -10,8 +10,13 @@ import android.os.Looper
 import app.organicmaps.MwmApplication
 import app.organicmaps.R
 import app.organicmaps.sdk.Framework
+import app.organicmaps.sdk.bookmarks.data.FeatureId
+import app.organicmaps.sdk.bookmarks.data.MapObject
 import app.organicmaps.sdk.downloader.CountryItem
 import app.organicmaps.sdk.downloader.MapManager
+import app.organicmaps.sdk.routing.RoutingController
+import app.organicmaps.search.SearchActivity
+import app.organicmaps.util.Utils
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder
 import okhttp3.OkHttpClient
@@ -355,7 +360,15 @@ object OnlineAddress {
     fun link(place: Found): String =
         String.format(Locale.ROOT, "cm://map?v=1&ll=%.6f,%.6f&n=%s&z=17", place.lat, place.lon, encode(place.name).replace("+", "%20"))
 
+    /** Shows [place] on the map, or makes it the point of a route when search was opened to pick one. */
     private fun open(activity: Activity, place: Found) {
+        val routes = RoutingController.get()
+        if (routes.isWaitingPoiPick) {
+            routes.onPoiSelected(
+                MapObject.createMapObject(FeatureId.EMPTY, MapObject.SEARCH, place.name, "", place.lat, place.lon))
+            if (activity is SearchActivity) Utils.navigateToParent(activity)
+            return
+        }
         val link = link(place)
         try {
             activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)).setPackage(activity.packageName))
