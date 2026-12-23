@@ -77,8 +77,9 @@ What Atlas changes:
 - **Search in everyday words.** Names run together (`cookout`), nicknames of chains, "gas
   near me", and a chain with a street or town after it are understood on the phone. The
   names come from the [name-suggestion-index](https://github.com/osmlab/name-suggestion-index).
-  For a place the map does not have, the last row opens Google Maps in the browser. Only
-  that press sends anything: the words typed and roughly where you are, to about a kilometer.
+  For a place the map does not have, the last row opens the map search of
+  [DuckDuckGo](https://duckduckgo.com/) in the browser. Only that press sends anything: the
+  words typed and the name of the map region you are in.
 - **Google Maps links.** Share a Google Maps link to Atlas and it shows the place, or
   searches for it when the link holds only a name. A long link is read on the phone. For a
   short one (`maps.app.goo.gl`) Atlas asks first, then asks Google's link server where it

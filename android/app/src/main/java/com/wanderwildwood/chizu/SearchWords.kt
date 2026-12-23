@@ -7,6 +7,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import app.organicmaps.R
+import app.organicmaps.sdk.downloader.CountryItem
+import app.organicmaps.sdk.downloader.MapManager
 import java.net.URLEncoder
 import java.text.Normalizer
 import java.util.Locale
@@ -217,22 +219,30 @@ object SearchWords {
         return asked.dropLast(1).any { word -> own.any { it == word } }
     }
 
-    /** Where Google Maps shows [typed], around a position rounded to about a kilometer. */
+    /** DuckDuckGo's map search for [typed] in [area], the region of the map such as "Raleigh, North Carolina". */
     @JvmStatic
-    fun webLink(typed: String, lat: Double?, lon: Double?): String {
-        val what = URLEncoder.encode(typed.trim(), "UTF-8")
-        val where = if (lat == null || lon == null) "" else String.format(Locale.ROOT, "/@%.2f,%.2f,13z", lat, lon)
-        return "https://www.google.com/maps/search/$what$where"
+    fun webLink(typed: String, area: String): String {
+        val asked = words(typed)
+        val where = if (words(area).any { it in asked }) "" else area
+        return "https://duckduckgo.com/?q=" + URLEncoder.encode("${typed.trim()} $where".trim(), "UTF-8") + "&ia=maps&iaxm=maps"
     }
 
-    /** Opens the browser on Google Maps for a place the maps do not have; nothing is sent before the press. */
+    /** Opens the browser for a place the maps do not have; nothing is sent before the press. */
     @JvmStatic
     fun openWeb(activity: Activity, typed: String) {
-        val here = OnlineAddress.position(activity)
         try {
-            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(webLink(typed, here?.first, here?.second))))
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(webLink(typed, area(activity)))))
         } catch (e: ActivityNotFoundException) {
             Toast.makeText(activity, R.string.search_web_no_browser, Toast.LENGTH_LONG).show()
         }
+    }
+
+    /** The region of the map around the phone, or around the middle of the map; empty when there is none. */
+    private fun area(activity: Activity): String {
+        val here = OnlineAddress.position(activity) ?: return ""
+        val id = MapManager.nativeFindCountry(here.first, here.second)
+        if (id.isNullOrEmpty()) return ""
+        val region = CountryItem.fill(id)
+        return listOf(region.name, region.directParentName).filter { !it.isNullOrEmpty() }.distinct().joinToString(", ")
     }
 }

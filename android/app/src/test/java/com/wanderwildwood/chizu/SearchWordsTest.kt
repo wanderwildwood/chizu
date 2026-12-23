@@ -102,9 +102,10 @@ class SearchWordsTest {
     }
 
     @Test
-    fun theWebLinkSaysRoughlyWhere() {
-        assertEquals("https://www.google.com/maps/search/mill+%26+oak/@35.78,-78.64,13z", SearchWords.webLink("mill & oak ", 35.7796, -78.6382))
-        assertEquals("https://www.google.com/maps/search/mill", SearchWords.webLink("mill", null, null))
+    fun theWebLinkNamesTheRegionUnlessItWasTyped() {
+        assertEquals("https://duckduckgo.com/?q=mill+%26+oak+Raleigh%2C+North+Carolina&ia=maps&iaxm=maps", SearchWords.webLink("mill & oak ", "Raleigh, North Carolina"))
+        assertEquals("https://duckduckgo.com/?q=mill+raleigh&ia=maps&iaxm=maps", SearchWords.webLink("mill raleigh", "Raleigh, North Carolina"))
+        assertEquals("https://duckduckgo.com/?q=mill&ia=maps&iaxm=maps", SearchWords.webLink("mill", ""))
     }
 
     @Test

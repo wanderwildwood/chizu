@@ -30,7 +30,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
 {
   private static final int TYPE_CONTACT = 100;
   private static final int TYPE_ONLINE = 101; // Atlas: the row that looks a typed address up online.
-  private static final int TYPE_WEB = 102; // Atlas: the row that opens the browser on Google Maps.
+  private static final int TYPE_WEB = 102; // Atlas: the row that opens a map search in the browser.
   private static final int TYPE_WAIT = 103; // Atlas: says that the search is still going on.
   // Atlas: how many results stand above the streets and towns the engine offers to complete the words with.
   private static final int RESULTS_FIRST = 4;
