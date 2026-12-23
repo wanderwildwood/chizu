@@ -31,6 +31,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   private static final int TYPE_CONTACT = 100;
   private static final int TYPE_ONLINE = 101; // Atlas: the row that looks a typed address up online.
   private static final int TYPE_WAIT = 102; // Atlas: says that the search is still going on.
+  private static final int TYPE_NOTHING = 103; // Atlas: says that nothing was found.
   // Atlas: how many results stand above the streets and towns the engine offers to complete the words with.
   private static final int RESULTS_FIRST = 4;
   @Nullable
@@ -199,6 +200,31 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     {}
   }
 
+  /** Atlas: nothing was found. A row at the top, because the keyboard and the map button cover the middle. */
+  private static class NothingViewHolder extends SearchDataViewHolder
+  {
+    NothingViewHolder(@NonNull View view)
+    {
+      super(view);
+      final MaterialTextView text = (MaterialTextView) view;
+      text.setSingleLine(false);
+      final Resources resources = view.getResources();
+      final int gap = resources.getDimensionPixelSize(R.dimen.margin_half);
+      text.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+      text.setMinimumHeight(resources.getDimensionPixelSize(R.dimen.search_item_height));
+      text.setPaddingRelative(text.getPaddingStart(), gap, text.getPaddingEnd(), gap);
+      Graphics.tint(text, androidx.appcompat.R.attr.colorAccent);
+      final String title = resources.getString(R.string.search_not_found);
+      final SpannableString lines = new SpannableString(title + "\n" + resources.getString(R.string.search_not_found_query));
+      lines.setSpan(new StyleSpan(Typeface.BOLD), 0, title.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      text.setText(lines);
+    }
+
+    @Override
+    void bind(@NonNull SearchResult result, int position)
+    {}
+  }
+
   private class ResultViewHolder extends BaseResultViewHolder
   {
     @NonNull
@@ -348,6 +374,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
         new OnlineViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_WAIT ->
         new WaitViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
+      case TYPE_NOTHING ->
+        new NothingViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case SearchResult.TYPE_RESULT ->
         new ResultViewHolder(inflater.inflate(R.layout.item_search_result, parent, false));
       default -> throw new IllegalArgumentException("Unhandled view type given");
@@ -491,6 +519,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     else
       rows.add((long) TYPE_WAIT);
     rows.addAll(there.subList(first, there.size()));
+    if (!mSearching && !mTyped.trim().isEmpty() && isEmpty())
+      rows.add((long) TYPE_NOTHING);
     mRows = rows;
     notifyDataSetChanged();
   }

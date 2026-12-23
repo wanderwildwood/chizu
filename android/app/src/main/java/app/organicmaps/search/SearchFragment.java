@@ -51,7 +51,6 @@ import app.organicmaps.sdk.util.log.Logger;
 import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.Utils;
 import app.organicmaps.util.WindowInsetUtils;
-import app.organicmaps.widget.PlaceholderView;
 import app.organicmaps.widget.SearchToolbarController;
 import com.google.android.material.appbar.AppBarLayout;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -195,7 +194,6 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
 
   private View mResultsFrame;
   private View mTabFrame;
-  private PlaceholderView mResultsPlaceholder;
   private ExtendedFloatingActionButton mShowOnMapFab;
 
   @NonNull
@@ -323,13 +321,6 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       hideDownloadSuggest();
   }
 
-  private void updateResultsPlaceholder()
-  {
-    final boolean show = !mSearchRunning && mSearchAdapter.isEmpty() && mToolbarController.hasQuery();
-
-    UiUtils.showIf(show, mResultsPlaceholder);
-  }
-
   @Override
   public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState)
   {
@@ -367,29 +358,14 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     mResultsFrame = root.findViewById(R.id.results_frame);
     RecyclerView mResults = mResultsFrame.findViewById(R.id.recycler);
     setRecyclerScrollListener(mResults);
-    mResultsPlaceholder = mResultsFrame.findViewById(R.id.placeholder);
-    mResultsPlaceholder.setContent(R.string.search_not_found, R.string.search_not_found_query,
-                                   R.drawable.ic_search_fail);
-    mSearchAdapter.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver()
-
-                                               {
-                                                 @Override
-                                                 public void onChanged()
-                                                 {
-                                                   updateResultsPlaceholder();
-                                                 }
-                                               });
     mShowOnMapFab = root.findViewById(R.id.show_on_map_fab);
     mShowOnMapFab.setOnClickListener(v -> showAllResultsOnMap());
-    ViewCompat.setOnApplyWindowInsetsListener(mResultsPlaceholder, new WindowInsetUtils.ScrollableContentInsetsListener(mResultsPlaceholder));
-
     mResults.setLayoutManager(new LinearLayoutManager(view.getContext()));
     mResults.setAdapter(mSearchAdapter);
     PagedList.turnsAPageOnSwipe(mResults);
     mResults.addItemDecoration(new DottedRules(view.getContext()));
 
     updateFrames();
-    updateResultsPlaceholder();
     ViewCompat.setOnApplyWindowInsetsListener(
         mResults, new WindowInsetUtils.ScrollableContentInsetsListener(mResults, mShowOnMapFab));
 
@@ -665,7 +641,6 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
     mToolbarController.showProgress(false);
     mSearchAdapter.end();
     updateFrames();
-    updateResultsPlaceholder();
   }
 
   private void stopSearch()
