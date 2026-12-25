@@ -1,6 +1,7 @@
 package app.organicmaps.widget.placepage;
 
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,6 +26,8 @@ import java.util.List;
 public final class PlacePageButtons extends Fragment implements Observer<List<PlacePageButtons.ButtonType>>
 {
   public static final String PLACEPAGE_MORE_MENU_ID = "PLACEPAGE_MORE_MENU_BOTTOM_SHEET";
+  /** Atlas: a label is never written smaller than this share of its size; past it the end is cut with an ellipsis. */
+  private static final float MIN_TITLE_SCALE = 0.7f;
   private int mMaxButtons;
 
   private PlacePageButtonClickListener mItemListener;
@@ -102,6 +105,33 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
     mButtonsContainer.removeAllViews();
     for (PlacePageButton button : shownButtons)
       mButtonsContainer.addView(createButton(button));
+    fitTitles();
+  }
+
+  /**
+   * Atlas: with large text a label such as "Route from" broke into two lines and took the icon's room.
+   * Every label stays on one line; when one is too wide for its button, all of them are written smaller alike.
+   */
+  private void fitTitles()
+  {
+    final int count = mButtonsContainer.getChildCount();
+    if (count == 0)
+      return;
+    final int rowWidth = mButtonsContainer.getWidth() > 0 ? mButtonsContainer.getWidth()
+                                                          : getResources().getDisplayMetrics().widthPixels;
+    final float room = (float) rowWidth / count - 2 * getResources().getDimension(R.dimen.margin_eighth);
+    float widest = 0;
+    for (int i = 0; i < count; i++)
+    {
+      final MaterialTextView title = mButtonsContainer.getChildAt(i).findViewById(R.id.title);
+      widest = Math.max(widest, title.getPaint().measureText(title.getText().toString()));
+    }
+    final float scale = widest > room ? Math.max(room / widest, MIN_TITLE_SCALE) : 1f;
+    for (int i = 0; i < count; i++)
+    {
+      final MaterialTextView title = mButtonsContainer.getChildAt(i).findViewById(R.id.title);
+      title.setTextSize(TypedValue.COMPLEX_UNIT_PX, title.getTextSize() * scale);
+    }
   }
 
   private View createButton(@NonNull final PlacePageButton current)
