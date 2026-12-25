@@ -15,8 +15,12 @@ object HouseSearch {
     private const val DATABASE =
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/Address_Points_from_National_Address_Database_view/FeatureServer/0/query"
 
-    /** Half the side of the squares asked for, in degrees: about 22 and 50 km. The small one answers first. */
-    @JvmField val SQUARES = listOf(0.2, 0.45)
+    /**
+     * Half the side of the squares asked for, in degrees: about 8, 22 and 50 km. The database looks through every house in
+     * a square, so in a city the small one answers in seconds and the large ones may not in time. The small one still
+     * has the phone in it, as the position it is drawn around is rounded to a tenth of a degree.
+     */
+    @JvmField val SQUARES = listOf(0.07, 0.2, 0.45)
     private const val MOST_ASKED = 100
 
     private val TURNS = setOf("n", "s", "e", "w", "ne", "nw", "se", "sw", "north", "south", "east", "west")
