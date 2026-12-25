@@ -9,8 +9,8 @@ import java.net.URLDecoder
 
 /** Made-up streets in Ada, Ohio. */
 class HouseSearchTest {
-    private fun house(number: String, street: String, town: String, zip: String, lat: Double, lon: Double, state: String = "OH", muni: String = town) =
-        """{"attributes":{"AddNo_Full":"$number","Add_Number":${number.filter { it.isDigit() }},"StNam_Full":"$street","Post_City":${if (town.isEmpty()) "null" else "\"$town\""},"Inc_Muni":"$muni","State":"$state","Zip_Code":"$zip"},"geometry":{"x":$lon,"y":$lat}}"""
+    private fun house(number: String, street: String, town: String, zip: String, lat: Double, lon: Double, state: String = "OH", muni: String = town, four: String = "") =
+        """{"attributes":{"AddNo_Full":"$number","Add_Number":${number.filter { it.isDigit() }},"StNam_Full":"$street","Post_City":${if (town.isEmpty()) "null" else "\"$town\""},"Inc_Muni":"$muni","State":"$state","Zip_Code":"$zip","Plus_4":${if (four.isEmpty()) "null" else "\"$four\""}},"geometry":{"x":$lon,"y":$lat}}"""
 
     private fun answer(vararg houses: String) = """{"features":[${houses.joinToString(",")}]}"""
 
@@ -74,6 +74,29 @@ class HouseSearchTest {
         val found = HouseSearch.parse(answer(house("12", "MILL Lane", "", "", 40.77, -83.82, muni = "Unincorporated")), asked, 40.8, -83.8).single()
         assertEquals("12 Mill Lane, OH", found.name)
         assertEquals("", found.town)
+    }
+
+    @Test
+    fun theLastFourDigitsAreShownWhenTheHouseHasOneSet() {
+        fun names(vararg houses: String, typed: String = "12 mill") =
+            HouseSearch.parse(answer(*houses), HouseSearch.read(typed)!!, 40.8, -83.8).map { it.name }
+        fun mill(four: String, lat: Double = 40.77) = house("12", "MILL Lane", "ADA", "45810", lat, -83.82, four = four)
+        assertEquals(listOf("12 Mill Lane, Ada, OH 45810-1234"), names(mill("1234")))
+        assertEquals(listOf("12 Mill Lane, Ada, OH 45810-1234"), names(mill("1234"), mill("1234", 40.7701)))
+        // Two flats with their own, or one entry without: which is meant is not known.
+        assertEquals(listOf("12 Mill Lane, Ada, OH 45810"), names(mill("1234"), mill("1235", 40.7701)))
+        assertEquals(listOf("12 Mill Lane, Ada, OH 45810"), names(mill("1234"), mill("", 40.7701)))
+        // Not four digits, or only the end of the ZIP code again.
+        for (four in listOf("0000", "12", "12A4", "5810")) assertEquals(four, listOf("12 Mill Lane, Ada, OH 45810"), names(mill(four)))
+        // Typed in full, it finds the house whether the database has the four digits or not.
+        for (typed in listOf("12 Mill Lane, Ada, OH 45810-1234", "12 mill 45810-", "12 Mill Ln Ada 45810-12", "12 Mill Ln, Ada, OH 45810-1234, USA")) {
+            assertEquals(typed, listOf("12 Mill Lane, Ada, OH 45810"), names(mill(""), typed = typed))
+            assertTrue(typed, HouseSearch.hasTown(typed))
+        }
+        assertTrue(HouseSearch.namesState("12 Mill Ln, Ada, OH 45810-1234"))
+        val nine = OnlineAddress.Found("12 Mill Lane, Ada, OH 45810-1234", 40.77, -83.82, "Ada, OH", "12", "Mill Lane")
+        val five = OnlineAddress.Found("12 Mill Lane, Ada, OH 45810", 40.79, -83.82, "Ada, OH", "12", "Mill Lane")
+        assertEquals(listOf(nine), HouseSearch.together(listOf(nine, five), emptyList(), 4))
     }
 
     @Test

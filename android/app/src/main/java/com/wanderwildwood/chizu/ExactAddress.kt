@@ -16,7 +16,11 @@ import kotlin.math.hypot
  */
 object ExactAddress {
     /** A house in the database: its number, its street and where it stands. */
-    class Point(@JvmField val house: String, @JvmField val street: String, @JvmField val lat: Double, @JvmField val lon: Double)
+    class Point(
+        @JvmField val house: String, @JvmField val street: String, @JvmField val lat: Double, @JvmField val lon: Double,
+        /** Its ZIP code and, in the few places that give them, the last four digits. */
+        @JvmField val zip: String = "", @JvmField val four: String = "",
+    )
 
     private const val DATABASE =
         "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/Address_Points_from_National_Address_Database_view/FeatureServer/0/query"
@@ -88,7 +92,7 @@ object ExactAddress {
         val spot = String.format(Locale.ROOT, "%.5f,%.5f", lon, lat)
         return "$DATABASE?where=${URLEncoder.encode("Add_Number=$number", "UTF-8")}&geometry=${URLEncoder.encode(spot, "UTF-8")}" +
             "&geometryType=esriGeometryPoint&inSR=4326&distance=$REACH&units=esriSRUnit_Meter" +
-            "&spatialRel=esriSpatialRelIntersects&outFields=AddNo_Full,Add_Number,StNam_Full&outSR=4326&resultRecordCount=100&f=json"
+            "&spatialRel=esriSpatialRelIntersects&outFields=AddNo_Full,Add_Number,StNam_Full,Zip_Code,Plus_4&outSR=4326&resultRecordCount=100&f=json"
     }
 
     /** The points in the database's answer. An answer that says it failed has none. */
@@ -102,7 +106,12 @@ object ExactAddress {
             val at = feature.optJSONObject("geometry") ?: continue
             if (!at.has("x") || !at.has("y")) continue
             fun text(key: String) = if (a.isNull(key)) "" else a.optString(key).trim()
-            points.add(Point(text("AddNo_Full").ifEmpty { text("Add_Number") }, text("StNam_Full"), at.getDouble("y"), at.getDouble("x")))
+            points.add(
+                Point(
+                    text("AddNo_Full").ifEmpty { text("Add_Number") }, text("StNam_Full"), at.getDouble("y"), at.getDouble("x"),
+                    text("Zip_Code").take(5), HouseSearch.lastFour(text("Plus_4"), text("Zip_Code").take(5)),
+                ),
+            )
         }
         return points
     }
@@ -114,4 +123,12 @@ object ExactAddress {
             .map { it to metres(lat, lon, it.lat, it.lon) }
             .filter { it.second <= REACH }
             .minByOrNull { it.second }?.first
+
+    /** [name] with the last four digits of its ZIP code, when all entries of [house] in [points] have the same; else as it is. */
+    @JvmStatic
+    fun withFour(name: String, points: List<Point>, house: Point): String {
+        if (house.zip.length != 5 || !name.endsWith(house.zip)) return name
+        val same = points.filter { it.zip == house.zip && it.house.equals(house.house, true) && sameStreet(it.street, house.street) }
+        return name + HouseSearch.agreed(same.map { it.four }.toSet())
+    }
 }

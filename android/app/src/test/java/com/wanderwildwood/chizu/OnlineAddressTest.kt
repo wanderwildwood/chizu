@@ -137,4 +137,24 @@ class OnlineAddressTest {
         assertEquals("Ada, Ohio", OnlineAddress.parsePhoton(answer("US"))[0].town)
         assertEquals("", OnlineAddress.parsePhoton(answer("CA"))[0].town)
     }
+
+    @Test
+    fun aSpotIsOnTheScreenOrNot() {
+        // 480 by 800 pixels, a hundredth of a degree each: 4.8 degrees wide and about 6 high at 40 north.
+        fun shows(lat: Double, lon: Double, bearing: Double = 0.0, middle: Double = -83.0) =
+            OnlineAddress.isOnScreen(doubleArrayOf(40.0, middle, 0.01, bearing), 480, 800, lat, lon)
+        assertTrue(shows(40.0, -83.0))
+        assertTrue(shows(42.9, -83.0))
+        assertFalse(shows(43.2, -83.0))
+        assertTrue(shows(40.0, -80.7))
+        assertFalse(shows(40.0, -80.5))
+        // Turned a quarter, the long side of the screen lies east and west.
+        assertTrue(shows(40.0, -79.1, 90.0))
+        assertFalse(shows(42.9, -83.0, 90.0))
+        // With north-east up, the corners of the screen reach north and east, and its sides are nearer the other way.
+        assertTrue(shows(42.0, -80.3, 45.0))
+        assertFalse(shows(42.0, -85.7, 45.0))
+        // Across the 180th meridian.
+        assertTrue(shows(40.0, -179.5, middle = 179.5))
+    }
 }

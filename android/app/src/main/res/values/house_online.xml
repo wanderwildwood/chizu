@@ -41,7 +41,7 @@
   <!-- Atlas: an address looked up on an address server, for a house number the maps on the phone lack. -->
   <string name="online_address_row">Look up “%1$s” online</string>
   <string name="online_address_near_switch">Nearby streets first</string>
-  <string name="online_address_near_switch_summary">Send roughly where you are, to about 10 km, with what is looked up. Without it, US houses are only found once the town is typed too.</string>
+  <string name="online_address_near_switch_summary">Send roughly where you are, or where the map is if you moved it away, to about 10 km, with what is looked up. Without it, US houses are only found once the town is typed too.</string>
   <string name="online_address_exact_switch">Exact house in the US</string>
   <string name="online_address_exact_switch_summary">Ask the National Address Database, and Photon after a press, for the exact spot of a house, instead of the estimate of the Census.</string>
   <string name="online_address_estimated">%1$s\nEstimated, may be a few doors off</string>
@@ -50,7 +50,7 @@
   <string name="online_address_here">Your own HERE key</string>
   <string name="online_address_here_off">Not used. Atlas works without one.</string>
   <string name="online_address_here_on">In use: HERE is asked first.</string>
-  <string name="online_address_here_message">HERE is asked first, with the key of your own HERE account, for addresses and for places by name. HERE sees what you look up, your internet address and, with Nearby streets first on, roughly where you are. It may charge you past its free amount. Leave empty to stop using HERE.</string>
+  <string name="online_address_here_message">HERE is asked first, with the key of your own HERE account, for addresses and for places by name. HERE sees what you look up, your internet address and, with Nearby streets first on, roughly where you are or where the map is. It may charge you past its free amount. Leave empty to stop using HERE.</string>
   <string name="online_address_here_refused">HERE did not accept your key. Check it in Settings, Navigation, or empty it to use the free servers.</string>
   <string name="online_address_here_limit">HERE says your key has reached its limit. Try again later, or empty the key in Settings, Navigation to use the free address servers.</string>
   <string name="online_address_here_row">%1$s\nFound by HERE</string>

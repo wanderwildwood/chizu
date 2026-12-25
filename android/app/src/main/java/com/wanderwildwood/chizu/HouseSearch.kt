@@ -36,6 +36,8 @@ object HouseSearch {
         "xing", "way", "loop",
     )
     private val COUNTRY = Regex(",?\\s+(usa|u\\.s\\.a\\.?|united states)\\s*$", RegexOption.IGNORE_CASE)
+    /** The end of a ZIP code of nine digits, as far as it was typed. */
+    private val LAST_FOUR = Regex("(?<=[\\s,])(\\d{5})-\\d{0,4}\\s*$")
     private val STATES = (
         "AL Alabama,AK Alaska,AZ Arizona,AR Arkansas,CA California,CO Colorado,CT Connecticut,DE Delaware," +
             "DC District of Columbia,FL Florida,GA Georgia,HI Hawaii,ID Idaho,IL Illinois,IN Indiana,IA Iowa,KS Kansas," +
@@ -49,6 +51,9 @@ object HouseSearch {
     /** An address as far as it was typed. */
     class Asked(val house: String, val words: List<String>)
 
+    /** What was typed without the country and the last four digits of a ZIP code, which most houses here do not have. */
+    private fun bare(typed: String) = withoutFour(typed.trim().replace(COUNTRY, ""))
+
     private fun short(word: String) = SHORT[word] ?: word
 
     /** The number and the words after it; null when [typed] does not start with a number and some letters of a street. */
@@ -56,7 +61,7 @@ object HouseSearch {
     fun read(typed: String): Asked? {
         val house = OnlineAddress.houseNumber(typed)
         if (house.isEmpty()) return null
-        val words = SearchWords.words(typed.trim().removePrefix(house).replace(COUNTRY, ""))
+        val words = SearchWords.words(bare(typed).removePrefix(house))
         return if (condition(house, words) == null) null else Asked(house, words)
     }
 
@@ -84,7 +89,7 @@ object HouseSearch {
         val square = String.format(Locale.ROOT, "%.2f,%.2f,%.2f,%.2f", lon - wide, lat - half, lon + wide, lat + half)
         fun encode(text: String) = URLEncoder.encode(text, "UTF-8")
         return "$DATABASE?where=${encode(where)}&geometry=${encode(square)}&geometryType=esriGeometryEnvelope&inSR=4326" +
-            "&spatialRel=esriSpatialRelIntersects&outFields=AddNo_Full,Add_Number,StNam_Full,Post_City,Inc_Muni,State,Zip_Code" +
+            "&spatialRel=esriSpatialRelIntersects&outFields=AddNo_Full,Add_Number,StNam_Full,Post_City,Inc_Muni,State,Zip_Code,Plus_4" +
             "&outSR=4326&resultRecordCount=$MOST_ASKED&f=json"
     }
 
@@ -93,6 +98,7 @@ object HouseSearch {
     fun parse(json: String, asked: Asked, lat: Double, lon: Double): List<OnlineAddress.Found> {
         val features = JSONObject(json).optJSONArray("features") ?: return emptyList()
         val found = ArrayList<OnlineAddress.Found>()
+        val ends = HashMap<String, MutableSet<String>>()
         for (i in 0 until features.length()) {
             val feature = features.optJSONObject(i) ?: continue
             val a = feature.optJSONObject("attributes") ?: continue
@@ -111,9 +117,26 @@ object HouseSearch {
             val name = listOf("$house $street", city, end).filter { it.isNotEmpty() }.joinToString(", ")
             val where = if (city.isEmpty() || state.isEmpty()) "" else "$city, $state"
             found.add(OnlineAddress.Found(name, at.getDouble("y"), at.getDouble("x"), where, house, street))
+            if (zip.isNotEmpty()) ends.getOrPut(name) { HashSet() }.add(lastFour(text("Plus_4"), zip))
         }
-        return nearestFirst(found, lat, lon).distinctBy { it.name }
+        return nearestFirst(found, lat, lon).distinctBy { it.name }.map { it.named(it.name + agreed(ends[it.name].orEmpty())) }
     }
+
+    /**
+     * The last four digits of the nine of a ZIP code as the database has them, which is in few places; empty when it does
+     * not. Some places fill in the end of [zip] itself, 5810 for 45810, which means nothing.
+     */
+    @JvmStatic
+    fun lastFour(text: String, zip: String): String =
+        text.takeIf { t -> t.length == 4 && t.all { it in '0'..'9' } && t != "0000" && t != zip.drop(1) }.orEmpty()
+
+    /** "-1234" when all the entries of a house have the same last four; the flats of one building may have their own. */
+    @JvmStatic
+    fun agreed(ends: Set<String>): String = ends.singleOrNull()?.takeIf { it.isNotEmpty() }?.let { "-$it" }.orEmpty()
+
+    /** An address without the last four digits of its ZIP code, by which the same house is known. */
+    @JvmStatic
+    fun withoutFour(name: String): String = name.replace(LAST_FOUR, "$1")
 
     @JvmStatic
     fun nearestFirst(found: List<OnlineAddress.Found>, lat: Double, lon: Double): List<OnlineAddress.Found> =
@@ -132,7 +155,7 @@ object HouseSearch {
     fun hasTown(typed: String): Boolean {
         val house = OnlineAddress.houseNumber(typed)
         if (house.isEmpty()) return false
-        val rest = typed.trim().removePrefix(house).trimStart(' ', ',')
+        val rest = bare(typed).removePrefix(house).trimStart(' ', ',')
         if (',' in rest) return rest.substringAfter(',').count { it.isLetterOrDigit() } >= 3
         val words = SearchWords.words(rest)
         if (words.size > 1 && words.last().length == 5 && words.last().all { it.isDigit() }) return true
@@ -143,9 +166,8 @@ object HouseSearch {
     /** Whether [typed] is a house whose town is followed by a state, "12 Mill Ln, Ada, OH" or "... Ohio 45810": it is American wherever the phone is. */
     @JvmStatic
     fun namesState(typed: String): Boolean {
-        val bare = typed.trim().replace(COUNTRY, "")
-        if (!hasTown(bare)) return false
-        var words = SearchWords.words(bare)
+        if (!hasTown(typed)) return false
+        var words = SearchWords.words(bare(typed))
         if (words.last().length == 5 && words.last().all { it.isDigit() }) words = words.dropLast(1)
         return STATES.any { (code, name) ->
             val named = name.lowercase(Locale.ROOT).split(' ')
@@ -174,6 +196,6 @@ object HouseSearch {
             }
         }
         // The Census answers only a town that was typed, so what it alone has is what was asked for.
-        return (others + surveyed).distinctBy { it.name }.take(most)
+        return (others + surveyed).distinctBy { withoutFour(it.name) }.take(most)
     }
 }

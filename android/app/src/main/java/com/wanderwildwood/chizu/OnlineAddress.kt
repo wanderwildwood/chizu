@@ -63,6 +63,8 @@ object OnlineAddress {
         @JvmField val here: Boolean = false,
     ) {
         fun at(lat: Double, lon: Double) = Found(name, lat, lon, town, house, street, false)
+
+        fun named(name: String) = Found(name, lat, lon, town, house, street, estimated, here)
     }
 
     private const val PREFS = "atlas.online"
@@ -282,13 +284,29 @@ object OnlineAddress {
     @JvmStatic
     fun lookUp(activity: Activity, typed: String) = fetch(activity, typed.trim())
 
-    /** Where the phone was last, or else the middle of the map; null when the map shows the whole world. */
+    /**
+     * Where the phone was last while the map shows that spot, or else the middle of the map, as the search in the maps on
+     * the phone has it; with the whole world on the screen the phone's spot, or null without one.
+     */
     private fun position(activity: Activity): Pair<Double, Double>? {
-        val here = MwmApplication.from(activity).locationHelper.savedLocation
-        if (here != null) return Pair(here.latitude, here.longitude)
-        if (Framework.nativeGetDrawScale() == 0) return null
+        val here = MwmApplication.from(activity).locationHelper.savedLocation?.let { Pair(it.latitude, it.longitude) }
+        if (Framework.nativeGetDrawScale() == 0) return here
         val view = Framework.nativeGetViewport()
+        val screen = activity.window.decorView
+        if (here != null && isOnScreen(view, screen.width, screen.height, here.first, here.second)) return here
         return Pair(view[0], view[1])
+    }
+
+    /** Whether a spot is on a screen of [wide] by [high] pixels that shows [view], as Framework.nativeGetViewport gives it. */
+    @JvmStatic
+    fun isOnScreen(view: DoubleArray, wide: Int, high: Int, lat: Double, lon: Double): Boolean {
+        fun north(degrees: Double) = Math.toDegrees(Math.log(Math.tan(Math.PI / 4 + Math.toRadians(degrees) / 2)))
+        val east = Math.IEEEremainder(lon - view[1], 360.0) / view[2]
+        val up = (north(lat) - north(view[0])) / view[2]
+        val turn = Math.toRadians(view[3]) // The bearing that points up the screen.
+        val x = east * Math.cos(turn) - up * Math.sin(turn)
+        val y = east * Math.sin(turn) + up * Math.cos(turn)
+        return Math.abs(x) <= wide / 2.0 && Math.abs(y) <= high / 2.0
     }
 
     /** Whether [typed] is looked for in the United States: it says so itself, or the phone or the map is there. */
@@ -408,12 +426,13 @@ object OnlineAddress {
     private fun exactly(estimate: Found, photon: List<Found>): Found {
         surveyed(estimate, photon)?.let { return it }
         val url = ExactAddress.url(estimate.house, estimate.lat, estimate.lon) ?: return estimate
-        val point = try {
-            ExactAddress.pick(ExactAddress.parse(get(url)), estimate.house, estimate.street, estimate.lat, estimate.lon)
+        val points = try {
+            ExactAddress.parse(get(url))
         } catch (e: Exception) {
-            null
+            return estimate
         }
-        return if (point == null) estimate else estimate.at(point.lat, point.lon)
+        val point = ExactAddress.pick(points, estimate.house, estimate.street, estimate.lat, estimate.lon) ?: return estimate
+        return estimate.at(point.lat, point.lon).named(ExactAddress.withFour(estimate.name, points, point))
     }
 
     /** All of [estimates] at once, as each may take a question of its own. */
@@ -543,7 +562,7 @@ object OnlineAddress {
         val asked = HouseSearch.read(typed)
         if (asked != null && here != null) for (half in HouseSearch.SQUARES) ask {
             val found = inSquare(asked, here, half, round)
-            tell { surveyed = HouseSearch.nearestFirst(surveyed + found, here.first, here.second).distinctBy { it.name } }
+            tell { surveyed = HouseSearch.nearestFirst(surveyed + found, here.first, here.second).distinctBy { HouseSearch.withoutFour(it.name) } }
         }
         if (HouseSearch.hasTown(typed)) ask {
             val found = parseCensus(get(censusUrl(typed), round)).map { HouseSearch.fromCensus(it) }

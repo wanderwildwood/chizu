@@ -54,4 +54,18 @@ class ExactAddressTest {
         assertNull(ExactAddress.pick(points, "14", "Mill Ln", 40.7690, -83.8230))
         assertTrue(ExactAddress.parse("""{"error":{"code":400}}""").isEmpty())
     }
+
+    @Test
+    fun theLastFourDigitsOfTheZipCodeComeWithTheHouse() {
+        fun entry(four: String, zip: String = "45810") =
+            """{"attributes":{"AddNo_Full":"12","StNam_Full":"MILL Lane","Zip_Code":"$zip","Plus_4":"$four"},"geometry":{"x":-83.82,"y":40.77}}"""
+        fun name(vararg entries: String): String {
+            val points = ExactAddress.parse("""{"features":[${entries.joinToString(",")}]}""")
+            return ExactAddress.withFour("12 Mill Ln, Ada, OH 45810", points, points.first())
+        }
+        assertEquals("12 Mill Ln, Ada, OH 45810-1234", name(entry("1234")))
+        assertEquals("12 Mill Ln, Ada, OH 45810", name(entry("1234"), entry("1235")))
+        assertEquals("12 Mill Ln, Ada, OH 45810", name(entry("5810")))
+        assertEquals("12 Mill Ln, Ada, OH 45810", name(entry("1234", "45801")))
+    }
 }
