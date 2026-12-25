@@ -46,6 +46,7 @@ class GuidanceCard(private val card: View, private val turnsButton: View, privat
     private var mapAsked = false
     private var footHeight = 0
     private var topInset = 0
+    private var bottomInset = 0
 
     private var turnRes = 0
     private var lanesKey: String? = null
@@ -59,7 +60,9 @@ class GuidanceCard(private val card: View, private val turnsButton: View, privat
         card.findViewById<View>(R.id.card_search).setOnClickListener { showMap(true); onSearch.run() }
         turnsButton.setOnClickListener { showMap(false) }
         ViewCompat.setOnApplyWindowInsetsListener(card) { _, insets ->
-            topInset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            topInset = bars.top
+            bottomInset = bars.bottom
             pad()
             insets
         }
@@ -95,7 +98,8 @@ class GuidanceCard(private val card: View, private val turnsButton: View, privat
         Framework.nativeSetGuidanceMapStep(if (following) MAP_STEP_SEC else 0)
     }
 
-    private fun pad() = card.setPadding(0, topInset, 0, footHeight)
+    /** The foot stands on the phone's own bar at the bottom, where it has one. */
+    private fun pad() = card.setPadding(0, topInset, 0, footHeight + bottomInset)
 
     fun update(info: RoutingInfo, speedMps: Float?, showSpeedLimit: Boolean) {
         if (!following || mapAsked) return
