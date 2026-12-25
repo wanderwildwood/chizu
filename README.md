@@ -68,7 +68,8 @@ What Atlas changes:
 - **An address the map does not know.** Where the map data has no house number, Search
   offers to look the typed address up online and shows where it is. It asks before the
   first time and sends nothing while you type, unless you turn on "Look up while
-  typing" in Settings. In the United States the address goes to
+  typing" in Settings; results then show the ZIP code of a house in the United States,
+  from the Census when OpenStreetMap has none. In the United States the address goes to
   the geocoder of the [US Census Bureau](https://geocoding.geo.census.gov/), anywhere else
   to [Photon](https://photon.komoot.io/) (Komoot, from OpenStreetMap data), unless
   Settings names a Photon server of your own. In the United States a house number and

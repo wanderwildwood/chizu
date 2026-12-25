@@ -66,7 +66,7 @@
   <string name="online_address_exact_switch_summary">Ask Photon and the National Address Database for the exact spot of a house, instead of the estimate of the Census.</string>
   <string name="online_address_estimated">%1$s\nEstimated, may be a few doors off</string>
   <string name="online_address_typing_switch">Look up while typing</string>
-  <string name="online_address_typing_switch_summary">Send Photon, or HERE if you use a key, the address each time you pause while typing it, and show what it finds.</string>
+  <string name="online_address_typing_switch_summary">Send Photon, or HERE if you use a key, the address each time you pause while typing it, and show what it finds. For a US house Photon has without its ZIP code, the US Census is asked too.</string>
   <string name="online_address_here">Your own HERE key</string>
   <string name="online_address_here_off">Not used. Atlas works without one.</string>
   <string name="online_address_here_on">In use: HERE is asked first.</string>

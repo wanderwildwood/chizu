@@ -44,7 +44,8 @@ import java.util.function.Consumer
  * the house is there. With a yes to that, Photon also gets a rough position, to put streets nearby
  * first. The Census only estimates where on its street a house stands, so with a yes to that too, the house's own
  * point is taken from Photon or the National Address Database (ExactAddress); without one the answer says it is an
- * estimate. A switch in Settings, off at first, has Photon asked while an address is typed.
+ * estimate. A switch in Settings, off at first, has Photon asked while an address is typed, and the Census then for the
+ * ZIP code of a house Photon has without one (ZipCode).
  * With a HERE key of the person's own in Settings, HERE is asked before all of them (HereAddress). Settings holds the switches and the address of a Photon server of one's own. What came back is kept while the app runs, so the
  * same address is not asked for twice.
  */
@@ -63,8 +64,12 @@ object OnlineAddress {
         @JvmField val estimated: Boolean = false,
         /** Whether HERE found it, which has to be said where it is shown. */
         @JvmField val here: Boolean = false,
+        /** The postcode, when Photon has it or the Census gave it (ZipCode). */
+        @JvmField val postcode: String = "",
     ) {
-        fun at(lat: Double, lon: Double) = Found(name, lat, lon, town, house, street, false)
+        fun at(lat: Double, lon: Double) = Found(name, lat, lon, town, house, street, false, postcode = postcode)
+
+        fun withPostcode(name: String, postcode: String) = Found(name, lat, lon, town, house, street, estimated, here, postcode)
     }
 
     private const val PREFS = "atlas.online"
@@ -266,7 +271,7 @@ object OnlineAddress {
             val town = if (p.optString("countrycode") == "US" && city.isNotEmpty() && state.isNotEmpty()) "$city, $state" else ""
             // A street has its name as the name; a house has it as the street.
             val onStreet = p.optString("street").ifEmpty { if (p.optString("type") == "street") p.optString("name") else "" }
-            found.add(Found(parts.joinToString(", "), at.getDouble(1), at.getDouble(0), town, house, onStreet))
+            found.add(Found(parts.joinToString(", "), at.getDouble(1), at.getDouble(0), town, house, onStreet, postcode = p.optString("postcode")))
         }
         return found
     }
@@ -457,7 +462,8 @@ object OnlineAddress {
 
     private val main by lazy { Handler(Looper.getMainLooper()) }
     private var waiting: Runnable? = null
-    private var asking: Call? = null
+    @Volatile private var asking: Call? = null
+    private val zips = HashMap<String, String>() // By what the Census was asked, while the app runs.
 
     /** [places] in their order, but for the houses of the number [house], which come first. */
     @JvmStatic
@@ -490,7 +496,8 @@ object OnlineAddress {
 
     /**
      * With the switch in Settings on, asks Photon for [typed] once the typing pauses, and gives [then] what to offer.
-     * Without an answer nothing is said: the row that looks the address up is still there.
+     * Without an answer nothing is said: the row that looks the address up is still there. [then] is called a second
+     * time when the Census had a ZIP code for a house in it.
      */
     @JvmStatic
     fun suggest(activity: Activity, typed: String, then: Consumer<List<Found>>) {
@@ -501,8 +508,9 @@ object OnlineAddress {
             val here = if (isNear(activity)) position(activity) else null
             val key = hereKey(activity)
             val language = Locale.getDefault().language
+            val own = server(activity)
             val url =
-                if (key.isEmpty()) photonUrl(server(activity), typed, language, here?.let { roughly(it.first, it.second) }.orEmpty(), MOST_STREETS)
+                if (key.isEmpty()) photonUrl(own, typed, language, here?.let { roughly(it.first, it.second) }.orEmpty(), MOST_STREETS)
                 else HereAddress.url(key, typed, language, here?.let { roughSpot(it.first, it.second) }.orEmpty(), MOST_SHOWN)
             val call = client.newCall(Request.Builder().url(url).header("User-Agent", USER_AGENT).build())
             asking = call
@@ -519,12 +527,30 @@ object OnlineAddress {
                     } catch (e: Exception) {
                         emptyList()
                     }
-                    main.post { if (asking === call && !activity.isFinishing && !activity.isDestroyed) then.accept(found) }
+                    fun give(places: List<Found>) = main.post {
+                        if (asking === call && !activity.isFinishing && !activity.isDestroyed) then.accept(places)
+                    }
+                    give(found)
+                    // Someone with a server of their own is not sent to the Census.
+                    if (key.isNotEmpty() || own.isNotEmpty() || found.none { ZipCode.isMissing(it) }) return
+                    val complete = found.map { if (asking === call && ZipCode.isMissing(it)) ZipCode.put(it, zip(it)) else it }
+                    if (complete != found) give(complete)
                 }
             })
         }
         waiting = later
         main.postDelayed(later, PAUSE_MS)
+    }
+
+    /** The ZIP code of [place] from the Census, or empty. An answer is kept, so that more typing does not ask again. */
+    private fun zip(place: Found): String {
+        val question = ZipCode.question(place)
+        synchronized(zips) { zips[question] }?.let { return it }
+        return try {
+            ZipCode.parse(get(censusUrl(question)), place).also { synchronized(zips) { zips[question] = it } }
+        } catch (e: Exception) {
+            "" // Not kept: the next pause may do better.
+        }
     }
 
     /** A press on a suggestion: a house is shown; for a street with a number typed, the house is looked up there. */
