@@ -157,4 +157,14 @@ class OnlineAddressTest {
         // Across the 180th meridian.
         assertTrue(shows(40.0, -179.5, middle = 179.5))
     }
+
+    @Test
+    fun theCardOfAnAddressHasTheTownBelowTheStreet() {
+        fun lines(title: String) = OnlineAddress.titleLines(title).toList()
+        assertEquals(listOf("12 Mill Lane", "Ada, OH 45810-1234"), lines("12 Mill Lane, Ada, OH 45810-1234"))
+        assertEquals(listOf("12B Mill Lane", "OH"), lines("12B Mill Lane, OH"))
+        assertEquals(listOf("Hauptstra\u00dfe 12a", "10115 Berlin"), lines("Hauptstra\u00dfe 12a, 10115 Berlin"))
+        for (whole in listOf("Mill Lane, Ada", "12 Mill Lane", "35.133, -89.957", "Smith, Jones and 12 others", "Map point", "12 Mill Lane,", ""))
+            assertEquals(listOf(whole, ""), lines(whole))
+    }
 }

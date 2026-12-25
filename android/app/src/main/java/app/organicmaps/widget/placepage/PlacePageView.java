@@ -530,6 +530,7 @@ public class PlacePageView extends Fragment
 
   private void refreshPreview()
   {
+    String secondaryTitle = mMapObject.getSecondaryTitle();
     final String branch = mMapObject.getBranch();
     if (!branch.isEmpty())
     {
@@ -539,6 +540,13 @@ public class PlacePageView extends Fragment
       title.setSpan(new TypefaceSpan(getString(R.string.robotoRegular)), branchStart, title.length(),
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
       UiUtils.setTextAndHideIfEmpty(mTvTitle, title);
+    }
+    else if (TextUtils.isEmpty(secondaryTitle))
+    {
+      // Atlas: of an address the street is the title and the town stands below it.
+      final String[] lines = com.wanderwildwood.chizu.OnlineAddress.titleLines(mMapObject.getTitle());
+      UiUtils.setTextAndHideIfEmpty(mTvTitle, lines[0]);
+      secondaryTitle = lines[1];
     }
     else
       UiUtils.setTextAndHideIfEmpty(mTvTitle, mMapObject.getTitle());
@@ -553,7 +561,7 @@ public class PlacePageView extends Fragment
       UiUtils.hide(mRatingContainer);
     }
 
-    UiUtils.setTextAndHideIfEmpty(mTvSecondaryTitle, mMapObject.getSecondaryTitle());
+    UiUtils.setTextAndHideIfEmpty(mTvSecondaryTitle, secondaryTitle);
     refreshOpenState();
 
     if (mToolbar != null)
@@ -1163,7 +1171,7 @@ public class PlacePageView extends Fragment
     final List<String> items = new ArrayList<>();
     final int id = v.getId();
     if (id == R.id.tv__title)
-      items.add(mTvTitle.getText().toString());
+      items.add(mMapObject.getBranch().isEmpty() ? mMapObject.getTitle() : mTvTitle.getText().toString()); // Atlas: whole
     else if (id == R.id.tv__secondary_title)
       items.add(mTvSecondaryTitle.getText().toString());
     else if (id == R.id.tv__address)

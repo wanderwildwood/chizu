@@ -669,6 +669,19 @@ object OnlineAddress {
             .show()
     }
 
+    private val HOUSE = Regex("\\d+\\S*\\s+\\S.*|.*\\S\\s+\\d+\\S{0,3}")
+
+    /**
+     * The title of a place's card in two: "12 Mill Lane" and "Ada, OH 45810" for an address, as three lines of the large
+     * letters cut the ZIP code off; any other title whole, with nothing after it.
+     */
+    @JvmStatic
+    fun titleLines(title: String): Array<String> {
+        val street = title.substringBefore(',').trim()
+        val rest = title.substringAfter(',', "").trim()
+        return if (rest.isNotEmpty() && HOUSE.matches(street)) arrayOf(street, rest) else arrayOf(title, "")
+    }
+
     /** The link that shows [place] on the map under its own name, the way a map link from another app does. */
     @JvmStatic
     fun link(place: Found): String =
