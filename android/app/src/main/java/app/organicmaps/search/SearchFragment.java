@@ -134,6 +134,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       findContacts(query);
       mSearchAdapter.setOnlineQuery(
           com.wanderwildwood.chizu.OnlineAddress.offers(requireContext(), query) ? query.trim() : null);
+      findWhileTyping(query);
 
       if (TextUtils.isEmpty(query))
       {
@@ -151,6 +152,28 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       }
 
       runSearch();
+    }
+
+    // Atlas: true while the words are put in the box by a tap (history, a contact, a tile), not typed.
+    private boolean mPutIn;
+
+    @Override
+    public void setQuery(CharSequence query, boolean fromCategory)
+    {
+      mPutIn = true;
+      super.setQuery(query, fromCategory);
+      mPutIn = false;
+    }
+
+    /** Atlas: with the switch in Settings on, a typed address is looked up at each pause; one put in is not sent. */
+    private void findWhileTyping(@NonNull String query)
+    {
+      mSearchAdapter.setFoundOnline("", java.util.Collections.emptyList());
+      final String typed = mPutIn ? "" : query.trim();
+      com.wanderwildwood.chizu.OnlineAddress.suggest(requireActivity(), typed, found -> {
+        if (isAdded() && TextUtils.equals(typed, getQuery().trim()))
+          mSearchAdapter.setFoundOnline(typed, found);
+      });
     }
 
     @Override
@@ -408,6 +431,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
   public void onStop()
   {
     super.onStop();
+    com.wanderwildwood.chizu.OnlineAddress.stopSuggesting();
     mToolbarController.detach();
   }
 

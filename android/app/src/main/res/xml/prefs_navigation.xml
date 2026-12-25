@@ -47,6 +47,20 @@
     android:title="@string/online_address_near_switch"
     android:widgetLayout="@layout/preference_switch"
     app:singleLineTitle="false" />
+  <SwitchPreferenceCompat
+    android:key="@string/pref_online_address_exact"
+    android:persistent="false"
+    android:summary="@string/online_address_exact_switch_summary"
+    android:title="@string/online_address_exact_switch"
+    android:widgetLayout="@layout/preference_switch"
+    app:singleLineTitle="false" />
+  <SwitchPreferenceCompat
+    android:key="@string/pref_online_address_typing"
+    android:persistent="false"
+    android:summary="@string/online_address_typing_switch_summary"
+    android:title="@string/online_address_typing_switch"
+    android:widgetLayout="@layout/preference_switch"
+    app:singleLineTitle="false" />
   <EditTextPreference
     android:dialogMessage="@string/online_address_server_message"
     android:key="@string/pref_online_address_server"

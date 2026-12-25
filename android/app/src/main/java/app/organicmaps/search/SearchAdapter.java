@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Collections;
 import com.wanderwildwood.chizu.ContactPlaces;
+import com.wanderwildwood.chizu.OnlineAddress;
 import com.wanderwildwood.chizu.SearchWords;
 import android.content.Context;
 import android.content.res.Resources;
@@ -32,10 +33,16 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   private static final int TYPE_ONLINE = 101; // Atlas: the row that looks a typed address up online.
   private static final int TYPE_WAIT = 102; // Atlas: says that the search is still going on.
   private static final int TYPE_NOTHING = 103; // Atlas: says that nothing was found.
+  private static final int TYPE_FOUND = 104; // Atlas: an address found online while it is typed.
   // Atlas: how many results stand above the streets and towns the engine offers to complete the words with.
   private static final int RESULTS_FIRST = 4;
   @Nullable
   private String mOnlineQuery;
+  // Atlas: what was found online for the typed address, and the words it was found for.
+  @NonNull
+  private List<OnlineAddress.Found> mFoundOnline = Collections.emptyList();
+  @NonNull
+  private String mFoundFor = "";
   @Nullable
   private SearchWords.Plan mPlan;
   @NonNull
@@ -43,7 +50,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   private boolean mSearching;
   @NonNull
   private final String mBusStop;
-  // Atlas: what stands on each row: a ContactPlaces.Place, the number of a result in mResults (an Integer), or one of
+  // Atlas: what stands on each row: a ContactPlaces.Place, the number of a result in mResults (an Integer), an
+  // OnlineAddress.Found, or one of
   // the row types above for the rows that need nothing else (a Long).
   @NonNull
   private List<Object> mRows = java.util.Collections.emptyList();
@@ -182,6 +190,32 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
       ((MaterialTextView) itemView).setText(itemView.getResources().getString(R.string.online_address_row, query));
       itemView.setOnClickListener(
           v -> com.wanderwildwood.chizu.OnlineAddress.lookUp(mSearchFragment.requireActivity(), query));
+    }
+  }
+
+  /** Atlas: an address found online while it is typed; a tap shows it on the map. */
+  private class FoundViewHolder extends SearchDataViewHolder
+  {
+    FoundViewHolder(@NonNull View view)
+    {
+      super(view);
+      final MaterialTextView text = (MaterialTextView) view;
+      text.setSingleLine(false);
+      final int gap = view.getResources().getDimensionPixelSize(R.dimen.margin_half);
+      text.getLayoutParams().height = ViewGroup.LayoutParams.WRAP_CONTENT;
+      text.setMinimumHeight(view.getResources().getDimensionPixelSize(R.dimen.search_item_height));
+      text.setPaddingRelative(text.getPaddingStart(), gap, text.getPaddingEnd(), gap);
+      Graphics.tint(text, androidx.appcompat.R.attr.colorAccent);
+    }
+
+    @Override
+    void bind(@NonNull SearchResult result, int position)
+    {}
+
+    void bind(@NonNull OnlineAddress.Found found, @NonNull String typed)
+    {
+      ((MaterialTextView) itemView).setText(found.name);
+      itemView.setOnClickListener(v -> OnlineAddress.choose(mSearchFragment.requireActivity(), typed, found));
     }
   }
 
@@ -372,6 +406,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
         new ContactViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_ONLINE ->
         new OnlineViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
+      case TYPE_FOUND ->
+        new FoundViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_WAIT ->
         new WaitViewHolder(inflater.inflate(R.layout.item_search_suggest, parent, false));
       case TYPE_NOTHING ->
@@ -389,6 +425,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     final Object row = mRows.get(position);
     if (row instanceof ContactPlaces.Place place)
       ((ContactViewHolder) holder).bind(place);
+    else if (row instanceof OnlineAddress.Found found)
+      ((FoundViewHolder) holder).bind(found, mFoundFor);
     else if (row instanceof Integer order)
       holder.bind(mResults[order], order);
     else if (holder instanceof OnlineViewHolder online)
@@ -401,6 +439,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     final Object row = mRows.get(position);
     if (row instanceof ContactPlaces.Place)
       return TYPE_CONTACT;
+    if (row instanceof OnlineAddress.Found)
+      return TYPE_FOUND;
     if (row instanceof Integer order)
       return mResults[order].type;
     return ((Long) row).intValue();
@@ -445,7 +485,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   /** Atlas: whether anything was found, by the engine or among the contacts. */
   boolean isEmpty()
   {
-    return mContacts.isEmpty() && (mResults == null || mResults.length == 0);
+    return mContacts.isEmpty() && mFoundOnline.isEmpty() && (mResults == null || mResults.length == 0);
   }
 
   /** Atlas: whether one of the results is what was asked for: the name, and the street or town when one was typed. */
@@ -477,7 +517,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   }
 
   /**
-   * Atlas: puts the rows in order: people from the contacts, the online lookup, the best results, the streets and
+   * Atlas: puts the rows in order: people from the contacts, the online lookup, what it found while typing, the best results, the streets and
    * towns that complete the words, and the other results. Bus stops named after a place come
    * after the places, what has every word typed comes before the rest, and with a street or town typed, what is there
    * comes first.
@@ -487,6 +527,7 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     final List<Object> rows = new ArrayList<>(mContacts);
     if (mOnlineQuery != null)
       rows.add((long) TYPE_ONLINE);
+    rows.addAll(mFoundOnline); // Under the row above, so that it does not move away from a finger when they come.
 
     final List<Integer> offers = new ArrayList<>();
     final List<Integer> there = new ArrayList<>();
@@ -531,6 +572,16 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
     if (android.text.TextUtils.equals(mOnlineQuery, query))
       return;
     mOnlineQuery = query;
+    arrange();
+  }
+
+  /** Atlas: what was found online for the typed words, to show under the online row (see OnlineAddress.suggest). */
+  void setFoundOnline(@NonNull String typed, @NonNull List<OnlineAddress.Found> found)
+  {
+    if (mFoundOnline.isEmpty() && found.isEmpty())
+      return;
+    mFoundOnline = found;
+    mFoundFor = typed;
     arrange();
   }
 

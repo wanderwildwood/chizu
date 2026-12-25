@@ -67,13 +67,17 @@ What Atlas changes:
   of your own; the lettering for the names comes from OpenFreeMap either way. A downloaded region is always drawn from the phone.
 - **An address the map does not know.** Where the map data has no house number, Search
   offers to look the typed address up online and shows where it is. It asks before the
-  first time and sends nothing while you type. In the United States the address goes to
+  first time and sends nothing while you type, unless you turn on "Look up while
+  typing" in Settings. In the United States the address goes to
   the geocoder of the [US Census Bureau](https://geocoding.geo.census.gov/), anywhere else
   to [Photon](https://photon.komoot.io/) (Komoot, from OpenStreetMap data), unless
   Settings names a Photon server of your own. In the United States a house number and
   street are enough: Atlas asks Photon which towns have such a street, and the Census
   whether the house is there. If you agree, Photon also gets roughly where you are, to
-  about 10 km, so that nearby towns come first.
+  about 10 km, so that nearby towns come first. The Census only estimates where on its
+  street a house stands, so if you agree Atlas takes the exact spot from Photon or the
+  [National Address Database](https://www.transportation.gov/gis/national-address-database)
+  of the US Department of Transportation, and says so when it has only the estimate.
 - **Search in everyday words.** Names run together (`cookout`), nicknames of chains, "gas
   near me", and a chain with a street or town after it are understood on the phone. The
   names come from the [name-suggestion-index](https://github.com/osmlab/name-suggestion-index).
@@ -124,7 +128,8 @@ a route server of your own named in Settings. Where no map is on the phone, Atla
 once whether it may show the map online; after a yes it fetches the pieces of map under
 the screen from the OpenFreeMap map server, or from a map server of your own, so that
 server sees which area you look at (the lettering for the names still comes from OpenFreeMap). An address is sent to an address server only when
-you press "Look up … online" under it in Search, after the same one-time question.
+you press "Look up … online" under it in Search, after the same one-time question, or
+while you type it if you turned that on in Settings.
 A short Google Maps link you share to Atlas is sent to Google's link server, after a
 question of its own. The start, the destination and the time of a trip go to the Transitous timetable server only
 when you press the subway button of the route planner, after the same one-time question.

@@ -165,12 +165,28 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       com.wanderwildwood.chizu.OnlineAddress.setNear(requireContext(), (Boolean) newValue);
       return true;
     });
+    final TwoStatePreference exactPref = getPreference(getString(R.string.pref_online_address_exact));
+    exactPref.setChecked(com.wanderwildwood.chizu.OnlineAddress.isExact(requireContext()));
+    exactPref.setOnPreferenceChangeListener((preference, newValue) -> {
+      com.wanderwildwood.chizu.OnlineAddress.setExact(requireContext(), (Boolean) newValue);
+      return true;
+    });
+    final TwoStatePreference typingPref = getPreference(getString(R.string.pref_online_address_typing));
+    typingPref.setChecked(com.wanderwildwood.chizu.OnlineAddress.isTyping(requireContext()));
+    typingPref.setOnPreferenceChangeListener((preference, newValue) -> {
+      com.wanderwildwood.chizu.OnlineAddress.setTyping(requireContext(), (Boolean) newValue);
+      return true;
+    });
     // The rows below it show only while the switch is on.
     nearPref.setVisible(onPref.isChecked());
+    exactPref.setVisible(onPref.isChecked());
+    typingPref.setVisible(onPref.isChecked());
     serverPref.setVisible(onPref.isChecked());
     onPref.setOnPreferenceChangeListener((preference, newValue) -> {
       com.wanderwildwood.chizu.OnlineAddress.setOn(requireContext(), (Boolean) newValue);
       nearPref.setVisible((Boolean) newValue);
+      exactPref.setVisible((Boolean) newValue);
+      typingPref.setVisible((Boolean) newValue);
       serverPref.setVisible((Boolean) newValue);
       return true;
     });

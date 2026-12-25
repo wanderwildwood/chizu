@@ -93,6 +93,40 @@ class OnlineAddressTest {
     }
 
     @Test
+    fun theCensusIsAnEstimateUntilTheHouseItselfIsFound() {
+        val estimate = OnlineAddress.parseCensus(
+            """{"result":{"addressMatches":[{"coordinates":{"x":-83.8230,"y":40.7690},"matchedAddress":"12 MILL LN, ADA, OH, 45810"}]}}""")[0]
+        assertTrue(estimate.estimated)
+        assertEquals("Mill Ln", estimate.street)
+        fun house(number: String, street: String, lat: Double) = OnlineAddress.Found("x", lat, -83.8230, "Ada, Ohio", number, street)
+        val found = OnlineAddress.surveyed(estimate, listOf(house("14", "Mill Lane", 40.7690), house("12", "Hill Lane", 40.7690),
+            house("12", "Mill Lane", 40.9), house("12", "Mill Lane", 40.7694)))!!
+        assertEquals(40.7694, found.lat, 1e-9)
+        assertFalse(found.estimated)
+        assertEquals("12 Mill Ln, Ada, OH, 45810", found.name)
+        assertEquals(null, OnlineAddress.surveyed(estimate, listOf(house("12", "Mill Lane", 40.9))))
+    }
+
+    @Test
+    fun anAddressIsWrittenTheWayItsCountryDoes() {
+        fun answer(country: String) = """{"features":[{"geometry":{"coordinates":[1.5,2.5]},"properties":{"type":"house","street":"Mill Lane","housenumber":"12","city":"Ada","state":"Ohio","postcode":"45810","countrycode":"$country"}}]}"""
+        assertEquals("12 Mill Lane, Ada, Ohio, 45810", OnlineAddress.parsePhoton(answer("US"))[0].name)
+        assertEquals("Mill Lane 12, 45810, Ada, Ohio", OnlineAddress.parsePhoton(answer("PL"))[0].name)
+        assertEquals("Mill Lane", OnlineAddress.parsePhoton(answer("US"))[0].street)
+    }
+
+    @Test
+    fun whileTypingTheHouseComesBeforeStreetsAndOtherNumbersAreLeftOut() {
+        fun place(name: String, house: String) = OnlineAddress.Found(name, 0.0, 0.0, "Ada, Ohio", house, "Mill Lane")
+        val photon = listOf(place("Mill Lane", ""), place("14 Mill Lane", "14"), place("12 Mill Lane", "12"), place("12 Mill Lane", "12"))
+        assertEquals(listOf("12 Mill Lane", "Mill Lane"), OnlineAddress.offered("12 Mill La", photon).map { it.name })
+        assertEquals(3, OnlineAddress.offered("Mill Lane 1", photon).size)
+        assertFalse(OnlineAddress.isWorthAsking("12 Mi"))
+        assertTrue(OnlineAddress.isWorthAsking("12 Mil"))
+        assertFalse(OnlineAddress.isWorthAsking("Mill Lane"))
+    }
+
+    @Test
     fun aTownIsKeptForTheUnitedStatesOnly() {
         fun answer(country: String) = """{"features":[{"geometry":{"coordinates":[1.5,2.5]},"properties":{"name":"Mill Lane","city":"Ada","state":"Ohio","countrycode":"$country"}}]}"""
         assertEquals("Ada, Ohio", OnlineAddress.parsePhoton(answer("US"))[0].town)
