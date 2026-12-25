@@ -48,6 +48,8 @@ public final class PlacePageButtons extends Fragment implements Observer<List<Pl
   {
     super.onViewCreated(view, savedInstanceState);
     mButtonsContainer = view.findViewById(R.id.container);
+    // Atlas: as high as the icons and the words need in this phone's font and text size.
+    mButtonsContainer.getLayoutParams().height = com.wanderwildwood.chizu.ui.TextRoom.placeButtons(requireContext());
     final PaddingInsetsListener insetsListener =
         new PaddingInsetsListener.Builder()
             .setInsetsTypeMask(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout())

@@ -148,12 +148,12 @@
 
     </com.google.android.material.appbar.MaterialToolbar>
   </FrameLayout>
-  <!-- Atlas: a second route to choose. Each is worked out when it is tapped. In sp, so the two
-       lines keep their room when the phone's text is large. -->
+  <!-- Atlas: a second route to choose. Each is worked out when it is tapped. RouteChoice
+       makes the row higher when the phone's text needs it. -->
   <LinearLayout
     android:id="@+id/route_choice"
     android:layout_width="match_parent"
-    android:layout_height="56sp"
+    android:layout_height="56dp"
     android:background="@color/house_paper"
     android:orientation="horizontal"
     android:paddingHorizontal="@dimen/margin_half"

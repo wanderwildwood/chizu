@@ -179,7 +179,7 @@ public class PlacePageController
 
     final Resources res = activity.getResources();
     mViewportMinHeight = res.getDimensionPixelSize(R.dimen.viewport_min_height);
-    mButtonsHeight = (int) res.getDimension(R.dimen.place_page_buttons_height);
+    mButtonsHeight = com.wanderwildwood.chizu.ui.TextRoom.placeButtons(activity);
     mMaxButtons = res.getInteger(R.integer.pp_buttons_max);
     mRoutingHeaderHeight =
         (int) res.getDimension(ThemeUtils.getResource(requireContext(), androidx.appcompat.R.attr.actionBarSize));

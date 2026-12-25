@@ -31,6 +31,7 @@ class RouteChoice(private val row: View) {
     private var shown: String? = null
 
     init {
+        row.layoutParams.height = TextRoom.routeChoice(row.context)
         fastest.setOnClickListener { choose(false) }
         noHighways.setOnClickListener { choose(true) }
     }

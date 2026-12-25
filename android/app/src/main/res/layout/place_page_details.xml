@@ -124,6 +124,7 @@
     tools:visibility="visible" />
 
   <android.widget.Space
+    android:id="@+id/pp__buttons_room"
     android:layout_width="match_parent"
     android:layout_height="@dimen/place_page_buttons_height"/>
 

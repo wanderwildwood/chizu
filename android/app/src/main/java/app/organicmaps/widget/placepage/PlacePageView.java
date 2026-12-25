@@ -268,6 +268,8 @@ public class PlacePageView extends Fragment
     mFrame = view;
     mFrame.setOnClickListener((v) -> mPlacePageViewListener.onPlacePageRequestToggleState());
     mPreview = mFrame.findViewById(R.id.pp__preview);
+    mFrame.findViewById(R.id.pp__buttons_room).getLayoutParams().height =
+        com.wanderwildwood.chizu.ui.TextRoom.placeButtons(requireContext());
 
     mFrame.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> {
       final int oldHeight = oldBottom - oldTop;
