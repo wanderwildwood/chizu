@@ -106,10 +106,15 @@
     <item name="backgroundInsetEnd">16dp</item>
   </style>
 
+  <!-- The library keeps a title to one line, or two in smaller letters, and cuts the rest. -->
   <style name="HouseWidget.AlertDialog.Title" parent="MaterialAlertDialog.Material3.Title.Text">
     <item name="android:textAppearance">@style/HouseText.TitleMedium</item>
     <item name="android:textColor">@color/house_ink</item>
     <item name="android:textStyle">bold</item>
+    <item name="android:singleLine">false</item>
+    <item name="android:maxLines">100</item>
+    <item name="android:ellipsize">none</item>
+    <item name="android:scrollHorizontally">false</item>
   </style>
 
   <style name="HouseWidget.AlertDialog.Body" parent="MaterialAlertDialog.Material3.Body.Text">
