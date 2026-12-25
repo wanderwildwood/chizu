@@ -7,9 +7,11 @@ import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.util.Pair;
+import android.util.TypedValue;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -73,6 +75,12 @@ public class NavMenu
   private final NavMenuListener mNavMenuListener;
 
   private int mCurrentPeekHeight = 0;
+
+  // Atlas: how small the numbers may be written, at most, to fit beside each other.
+  private static final float MIN_NUMBERS_SCALE = 0.7f;
+  // Atlas: the texts of the numbers row and the sizes the layout gave them.
+  private final TextView[] mNumbers;
+  private final float[] mNumberSizes;
 
   // Copy of the routing info (to improve UI responsiveness while switching
   // display info between destination and intermediate stop).
@@ -146,6 +154,11 @@ public class NavMenu
     mDistanceViewContainer = bottomFrame.findViewById(R.id.distance_container);
     mDistanceValue = bottomFrame.findViewById(R.id.distance_value);
     mDistanceUnits = bottomFrame.findViewById(R.id.distance_dimen);
+    mNumbers = new TextView[] {mEtaValue,        mEtaAmPm,         mEtaDestination, mTimeHourValue, mTimeHourUnits,
+                               mTimeMinuteValue, mTimeMinuteUnits, mDistanceValue,  mDistanceUnits};
+    mNumberSizes = new float[mNumbers.length];
+    for (int i = 0; i < mNumbers.length; i++)
+      mNumberSizes[i] = mNumbers[i].getTextSize();
     mDotsSwitch = bottomFrame.findViewById(R.id.dots_switch);
     mRouteProgress = bottomFrame.findViewById(R.id.navigation_progress);
     mRouteProgress.setOnClickListener(view -> toggleInfoDisplay());
@@ -372,6 +385,51 @@ public class NavMenu
     mEtaAmPm.setText(etaAmPmText);
   }
 
+  /**
+   * Atlas: with large text the numbers of a long trip pushed the X off the screen. When they do not fit
+   * beside each other, all of them are written smaller alike.
+   */
+  private void fitNumbers()
+  {
+    final View row = (View) mEtaViewContainer.getParent();
+    final View stopX = row.findViewById(R.id.nav_stop_x);
+    final ViewGroup.MarginLayoutParams margins = (ViewGroup.MarginLayoutParams) stopX.getLayoutParams();
+    final int width = row.getWidth() > 0 ? row.getWidth() : mActivity.getResources().getDisplayMetrics().widthPixels;
+    final float gap = mActivity.getResources().getDimension(R.dimen.margin_quarter);
+    final float room = width - row.getPaddingStart() - row.getPaddingEnd() - margins.width - margins.getMarginStart()
+                     - margins.getMarginEnd() - 3 * gap;
+    float scale = 1f;
+    setNumbersScale(scale);
+    while (numbersWidth(gap) > room && scale > MIN_NUMBERS_SCALE)
+    {
+      scale -= 0.05f;
+      setNumbersScale(scale);
+    }
+  }
+
+  private void setNumbersScale(float scale)
+  {
+    for (int i = 0; i < mNumbers.length; i++)
+      mNumbers[i].setTextSize(TypedValue.COMPLEX_UNIT_PX, mNumberSizes[i] * scale);
+  }
+
+  /** The three columns of the row, each at least as wide as the layout makes it. */
+  private float numbersWidth(float gap)
+  {
+    final float least = mActivity.getResources().getDimension(R.dimen.nav_numbers_side_min_width);
+    final float eta = Math.max(textWidth(mEtaValue) + textWidth(mEtaAmPm),
+                               mEtaIcon.getLayoutParams().width + textWidth(mEtaDestination));
+    final float time = textWidth(mTimeHourValue) + textWidth(mTimeHourUnits) + gap + textWidth(mTimeMinuteValue)
+                     + textWidth(mTimeMinuteUnits);
+    final float distance = Math.max(textWidth(mDistanceValue), textWidth(mDistanceUnits));
+    return Math.max(least, eta) + Math.max(least, time) + Math.max(least, distance);
+  }
+
+  private static float textWidth(TextView view)
+  {
+    return view.getVisibility() == View.GONE ? 0 : view.getPaint().measureText(view.getText().toString());
+  }
+
   private void updateDistance(Distance distToTarget)
   {
     mDistanceValue.setText(distToTarget.mDistanceStr);
@@ -472,6 +530,7 @@ public class NavMenu
     // Show & update distance info.
     UiUtils.show(mDistanceViewContainer);
     updateDistance(displayInfo.first);
+    fitNumbers();
 
     // Show & update route progress bar.
     UiUtils.show(mRouteProgress);
