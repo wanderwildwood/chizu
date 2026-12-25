@@ -92,6 +92,9 @@ object OnlineAddress {
         OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS).build()
     }
 
+    /** While typing nobody waits for an answer, and typing on ends the question, so a slow server gets longer. */
+    private val patient by lazy { client.newBuilder().readTimeout(30, TimeUnit.SECONDS).build() }
+
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -621,7 +624,7 @@ object OnlineAddress {
     private class Refused(val code: Int) : IOException("HTTP $code")
 
     private fun get(url: String, round: Round? = null): String =
-        client.newCall(Request.Builder().url(url).header("User-Agent", USER_AGENT).build()).also { round?.add(it) }.execute().use { answer ->
+        (if (round == null) client else patient).newCall(Request.Builder().url(url).header("User-Agent", USER_AGENT).build()).also { round?.add(it) }.execute().use { answer ->
             if (!answer.isSuccessful) throw Refused(answer.code)
             answer.body?.string().orEmpty()
         }
