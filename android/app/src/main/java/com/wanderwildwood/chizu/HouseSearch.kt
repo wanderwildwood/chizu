@@ -140,6 +140,19 @@ object HouseSearch {
         return kind > 0 && words.drop(kind + 1).sumOf { it.length } >= 3
     }
 
+    /** Whether [typed] is a house whose town is followed by a state, "12 Mill Ln, Ada, OH" or "... Ohio 45810": it is American wherever the phone is. */
+    @JvmStatic
+    fun namesState(typed: String): Boolean {
+        val bare = typed.trim().replace(COUNTRY, "")
+        if (!hasTown(bare)) return false
+        var words = SearchWords.words(bare)
+        if (words.last().length == 5 && words.last().all { it.isDigit() }) words = words.dropLast(1)
+        return STATES.any { (code, name) ->
+            val named = name.lowercase(Locale.ROOT).split(' ')
+            words.lastOrNull() == code.lowercase(Locale.ROOT) || words.takeLast(named.size) == named
+        }
+    }
+
     /** What the Census found, written like the houses here: "OH 45810", not "OH, 45810". */
     @JvmStatic
     fun fromCensus(place: OnlineAddress.Found): OnlineAddress.Found {

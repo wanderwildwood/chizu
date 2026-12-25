@@ -288,7 +288,9 @@ object OnlineAddress {
         return Pair(view[0], view[1])
     }
 
-    private fun inUnitedStates(activity: Activity): Boolean {
+    /** Whether [typed] is looked for in the United States: it says so itself, or the phone or the map is there. */
+    private fun inUnitedStates(activity: Activity, typed: String): Boolean {
+        if (HouseSearch.namesState(typed)) return true
         fun there(lat: Double, lon: Double): Boolean {
             // Empty out at sea, where no map file covers the spot: the map engine stops the app when
             // asked about a map it has no name for.
@@ -298,7 +300,8 @@ object OnlineAddress {
         }
         val here = MwmApplication.from(activity).locationHelper.savedLocation
         if (here != null && there(here.latitude, here.longitude)) return true
-        if (Framework.nativeGetDrawScale() == 0) return false
+        // Nothing to go by but the whole world: the country the phone is set to.
+        if (Framework.nativeGetDrawScale() == 0) return here == null && Locale.getDefault().country == "US"
         val view = Framework.nativeGetViewport()
         return there(view[0], view[1])
     }
@@ -313,7 +316,7 @@ object OnlineAddress {
         val key = "$typed\n$own$near\n$exact"
         synchronized(kept) { kept[key] }?.let { return show(activity, typed, it) }
         val isAddress = looksLikeAddress(typed)
-        val american = isAddress && own.isEmpty() && inUnitedStates(activity)
+        val american = isAddress && own.isEmpty() && inUnitedStates(activity, typed)
         val language = Locale.getDefault().language
         Thread {
             if (hereKey.isNotEmpty()) {
@@ -346,7 +349,7 @@ object OnlineAddress {
             var found: List<Found>? = null
             // The Census out of reach, or its answer unreadable, is as if it found nothing: Photon is asked.
             if (american) found = try {
-                parseCensus(get(censusUrl(typed)))
+                parseCensus(get(censusUrl(typed))).map { HouseSearch.fromCensus(it) }
             } catch (e: Exception) {
                 null
             }
@@ -493,7 +496,7 @@ object OnlineAddress {
                 Unit
             }
             if (key.isEmpty() && own.isEmpty()) {
-                if (inUnitedStates(activity)) offerHouses(asked, typed, here, isExact(activity), give)
+                if (inUnitedStates(activity, typed)) offerHouses(asked, typed, here, isExact(activity), give)
                 return@Runnable
             }
             val language = Locale.getDefault().language

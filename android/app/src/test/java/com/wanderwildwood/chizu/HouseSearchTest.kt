@@ -88,6 +88,14 @@ class HouseSearchTest {
     }
 
     @Test
+    fun aStateAfterTheTownSaysTheHouseIsAmerican() {
+        for (typed in listOf("12 Mill Ln, Ada, OH", "12 mill ln ada oh", "12 Mill Lane, Ada, Ohio 45810", "12 Mill Ln, Ada, OH, USA", "12 Oak St, Dover, New Hampshire"))
+            assertTrue(typed, HouseSearch.namesState(typed))
+        for (typed in listOf("12 Mill Lane", "12 Mill Lane, Ada", "12 rue de la", "12 Mill Lane, OH", "Ada, OH", "12 High Street, Oxford OX1 4AB", "12"))
+            assertFalse(typed, HouseSearch.namesState(typed))
+    }
+
+    @Test
     fun theSameHouseIsOfferedOnce() {
         val estimate = HouseSearch.fromCensus(
             OnlineAddress.Found("12 Mill Ln, Ada, OH, 45810", 40.7702, -83.8201, "", "12", "Mill Ln", estimated = true))
