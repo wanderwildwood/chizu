@@ -57,7 +57,7 @@
   <string name="online_address_near_use">Send it</string>
   <string name="online_address_near_no">Address only</string>
   <string name="online_address_near_switch">Nearby streets first</string>
-  <string name="online_address_near_switch_summary">Send Photon roughly where you are, to about 10 km, with an address you look up.</string>
+  <string name="online_address_near_switch_summary">Send Photon, or HERE if you use a key, roughly where you are, to about 10 km, with an address you look up.</string>
   <string name="online_address_exact_ask_title">Find the exact house?</string>
   <string name="online_address_exact_ask_body">The US Census only estimates where on its street a house stands, and can be a few doors off. Atlas can also ask Photon for the address, and then the National Address Database of the US Department of Transportation (on the servers of Esri) for that house number near the estimated spot. The servers see what they are sent and your internet address. Settings, Navigation can change this later.</string>
   <string name="online_address_exact_use">Find it</string>
@@ -66,7 +66,16 @@
   <string name="online_address_exact_switch_summary">Ask Photon and the National Address Database for the exact spot of a house, instead of the estimate of the Census.</string>
   <string name="online_address_estimated">%1$s\nEstimated, may be a few doors off</string>
   <string name="online_address_typing_switch">Look up while typing</string>
-  <string name="online_address_typing_switch_summary">Send Photon the address each time you pause while typing it, and show what it finds.</string>
+  <string name="online_address_typing_switch_summary">Send Photon, or HERE if you use a key, the address each time you pause while typing it, and show what it finds.</string>
+  <string name="online_address_here">Your own HERE key</string>
+  <string name="online_address_here_off">Not used. Atlas works without one.</string>
+  <string name="online_address_here_on">In use: HERE is asked first.</string>
+  <string name="online_address_here_message">HERE is asked first, with the key of your own HERE account. HERE sees every address you look up, your internet address and, with Nearby streets first on, roughly where you are. It may charge you past its free amount. Leave empty to stop using HERE.</string>
+  <string name="online_address_here_refused">HERE did not accept your key. Check it in Settings, Navigation, or empty it to use the free address servers.</string>
+  <string name="online_address_here_limit">HERE says your key has reached its limit. Try again later, or empty the key in Settings, Navigation to use the free address servers.</string>
+  <string name="online_address_here_row">%1$s\nFound by HERE</string>
+  <string name="online_address_found_here">Found by HERE</string>
+  <string name="pref_online_address_here" translatable="false">AtlasOnlineAddressHere</string>
   <string name="pref_online_address_exact" translatable="false">AtlasOnlineAddressExact</string>
   <string name="pref_online_address_typing" translatable="false">AtlasOnlineAddressTyping</string>
   <string name="pref_online_address_near" translatable="false">AtlasOnlineAddressNear</string>

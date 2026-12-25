@@ -67,6 +67,12 @@
     android:persistent="false"
     android:title="@string/online_address_server"
     app:singleLineTitle="false" />
+  <EditTextPreference
+    android:dialogMessage="@string/online_address_here_message"
+    android:key="@string/pref_online_address_here"
+    android:persistent="false"
+    android:title="@string/online_address_here"
+    app:singleLineTitle="false" />
   <!-- Atlas: short Google Maps links looked up. Not persisted here: SharedPlace keeps the value. -->
   <SwitchPreferenceCompat
     android:key="@string/pref_google_links"

@@ -44,7 +44,8 @@ import java.util.function.Consumer
  * the house is there. With a yes to that, Photon also gets a rough position, to put streets nearby
  * first. The Census only estimates where on its street a house stands, so with a yes to that too, the house's own
  * point is taken from Photon or the National Address Database (ExactAddress); without one the answer says it is an
- * estimate. A switch in Settings, off at first, has Photon asked while an address is typed. Settings holds the switches and the address of a Photon server of one's own. What came back is kept while the app runs, so the
+ * estimate. A switch in Settings, off at first, has Photon asked while an address is typed.
+ * With a HERE key of the person's own in Settings, HERE is asked before all of them (HereAddress). Settings holds the switches and the address of a Photon server of one's own. What came back is kept while the app runs, so the
  * same address is not asked for twice.
  */
 object OnlineAddress {
@@ -60,6 +61,8 @@ object OnlineAddress {
         @JvmField val street: String = "",
         /** Whether the spot is worked out from the numbers along the street, so that it may be a few doors off. */
         @JvmField val estimated: Boolean = false,
+        /** Whether HERE found it, which has to be said where it is shown. */
+        @JvmField val here: Boolean = false,
     ) {
         fun at(lat: Double, lon: Double) = Found(name, lat, lon, town, house, street, false)
     }
@@ -69,6 +72,7 @@ object OnlineAddress {
     private const val KEY_NEAR = "address.near" // Absent until the person has answered that question.
     private const val KEY_EXACT = "address.exact" // Absent until the person has answered that question.
     private const val KEY_TYPING = "address.typing"
+    private const val KEY_HERE = "address.here"
     private const val KEY_SERVER = "address.server"
     private const val CENSUS = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress"
     const val PHOTON = "https://photon.komoot.io/api"
@@ -121,6 +125,17 @@ object OnlineAddress {
     @JvmStatic
     fun setTyping(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_TYPING, on).apply()
 
+    /** The person's own HERE key; empty when HERE is not used. */
+    @JvmStatic
+    fun hereKey(context: Context): String = prefs(context).getString(KEY_HERE, "").orEmpty()
+
+    @JvmStatic
+    fun setHereKey(context: Context, key: String) {
+        val clean = HereAddress.cleanKey(key)
+        prefs(context).edit().apply { if (clean.isEmpty()) remove(KEY_HERE) else putString(KEY_HERE, clean) }.apply()
+        synchronized(kept) { kept.clear() }
+    }
+
     /** The address of a Photon server of one's own; empty means the default servers. */
     @JvmStatic
     fun server(context: Context): String = prefs(context).getString(KEY_SERVER, "").orEmpty()
@@ -159,6 +174,10 @@ object OnlineAddress {
     /** The rough position as Photon takes it: one decimal, so a square about 11 km high. */
     @JvmStatic
     fun roughly(lat: Double, lon: Double): String = String.format(Locale.ROOT, "&lat=%.1f&lon=%.1f", lat, lon)
+
+    /** The same rough position as HERE takes it. */
+    @JvmStatic
+    fun roughSpot(lat: Double, lon: Double): String = String.format(Locale.ROOT, "%.1f,%.1f", lat, lon)
 
     /** The house number [typed] starts with ("12", "221b", "12-34"), or empty. */
     @JvmStatic
@@ -257,7 +276,7 @@ object OnlineAddress {
         if (isOn(activity)) {
             // A yes from before the rough position, or the exact point, was part of the question does not cover it.
             if (!prefs(activity).contains(KEY_NEAR)) return askNear(activity, typed)
-            if (!prefs(activity).contains(KEY_EXACT) && server(activity).isEmpty() && houseNumber(typed).isNotEmpty() && inUnitedStates(activity))
+            if (!prefs(activity).contains(KEY_EXACT) && server(activity).isEmpty() && hereKey(activity).isEmpty() && houseNumber(typed).isNotEmpty() && inUnitedStates(activity))
                 return askExact(activity, typed)
             return fetch(activity, typed.trim())
         }
@@ -326,13 +345,43 @@ object OnlineAddress {
 
     private fun fetch(activity: Activity, typed: String) {
         val own = server(activity)
-        val near = if (isNear(activity)) position(activity)?.let { roughly(it.first, it.second) }.orEmpty() else ""
+        val here = if (isNear(activity)) position(activity) else null
+        val near = here?.let { roughly(it.first, it.second) }.orEmpty()
+        val spot = here?.let { roughSpot(it.first, it.second) }.orEmpty()
+        val hereKey = hereKey(activity)
         val exact = isExact(activity)
         val key = "$typed\n$own$near\n$exact"
-        kept[key]?.let { return show(activity, typed, it) }
+        synchronized(kept) { kept[key] }?.let { return show(activity, typed, it) }
         val american = own.isEmpty() && inUnitedStates(activity)
         val language = Locale.getDefault().language
         Thread {
+            if (hereKey.isNotEmpty()) {
+                val byHere = try {
+                    HereAddress.parse(get(HereAddress.url(hereKey, typed, language, spot, MOST_SHOWN)))
+                } catch (e: Refused) {
+                    // Said, not passed over: without a word the person would take the free servers' answer for HERE's.
+                    val words = when (e.code) {
+                        401, 403 -> R.string.online_address_here_refused
+                        429 -> R.string.online_address_here_limit
+                        else -> 0
+                    }
+                    if (words != 0) {
+                        main.post { if (!activity.isFinishing && !activity.isDestroyed) say(activity, words) }
+                        return@Thread
+                    }
+                    emptyList()
+                } catch (e: Exception) {
+                    emptyList()
+                }
+                if (HereAddress.isEnough(typed, byHere)) {
+                    main.post {
+                        if (activity.isFinishing || activity.isDestroyed) return@post
+                        synchronized(kept) { kept[key] = byHere }
+                        show(activity, typed, byHere)
+                    }
+                    return@Thread
+                }
+            }
             var found: List<Found>? = null
             // The Census out of reach, or its answer unreadable, is as if it found nothing: Photon is asked.
             if (american) found = try {
@@ -368,7 +417,7 @@ object OnlineAddress {
             Handler(Looper.getMainLooper()).post {
                 if (activity.isFinishing || activity.isDestroyed) return@post
                 if (result == null) return@post say(activity, R.string.online_address_failed)
-                kept[key] = result
+                synchronized(kept) { kept[key] = result }
                 show(activity, typed, result)
             }
         }.start()
@@ -443,8 +492,12 @@ object OnlineAddress {
         if (!isOn(activity) || !isTyping(activity) || !isWorthAsking(typed)) return
         val later = Runnable {
             waiting = null
-            val near = if (isNear(activity)) position(activity)?.let { roughly(it.first, it.second) }.orEmpty() else ""
-            val url = photonUrl(server(activity), typed, Locale.getDefault().language, near, MOST_STREETS)
+            val here = if (isNear(activity)) position(activity) else null
+            val key = hereKey(activity)
+            val language = Locale.getDefault().language
+            val url =
+                if (key.isEmpty()) photonUrl(server(activity), typed, language, here?.let { roughly(it.first, it.second) }.orEmpty(), MOST_STREETS)
+                else HereAddress.url(key, typed, language, here?.let { roughSpot(it.first, it.second) }.orEmpty(), MOST_SHOWN)
             val call = client.newCall(Request.Builder().url(url).header("User-Agent", USER_AGENT).build())
             asking = call
             call.enqueue(object : Callback {
@@ -452,7 +505,11 @@ object OnlineAddress {
 
                 override fun onResponse(call: Call, response: Response) {
                     val found = try {
-                        response.use { if (it.isSuccessful) offered(typed, parsePhoton(it.body?.string().orEmpty())) else emptyList() }
+                        response.use {
+                            val answer = it.body?.string().orEmpty()
+                            if (!it.isSuccessful) emptyList()
+                            else offered(typed, if (key.isEmpty()) parsePhoton(answer) else HereAddress.parse(answer))
+                        }
                     } catch (e: Exception) {
                         emptyList()
                     }
@@ -504,17 +561,25 @@ object OnlineAddress {
         }
     }
 
+    /** An answer that is a refusal. The address asked is left out of it, as it may hold a key. */
+    private class Refused(val code: Int) : IOException("HTTP $code")
+
     private fun get(url: String): String =
         client.newCall(Request.Builder().url(url).header("User-Agent", USER_AGENT).build()).execute().use { answer ->
-            if (!answer.isSuccessful) throw IOException("HTTP ${answer.code}")
+            if (!answer.isSuccessful) throw Refused(answer.code)
             answer.body?.string().orEmpty()
         }
+
+    /** [place] as a row: its name, and a line that says so when its spot is an estimate. */
+    @JvmStatic
+    fun label(context: Context, place: Found): String =
+        if (place.estimated) context.getString(R.string.online_address_estimated, place.name) else place.name
 
     private fun show(activity: Activity, typed: String, found: List<Found>) {
         if (found.isEmpty()) return say(activity, R.string.online_address_none)
         DarkAlertDialogBuilder(activity, R.style.MwmTheme_M3_AlertDialog)
-            .setTitle(R.string.online_address_found)
-            .setItems(found.map { if (it.estimated) activity.getString(R.string.online_address_estimated, it.name) else it.name }.toTypedArray()) { _, which -> open(activity, found[which]) }
+            .setTitle(if (found.any { it.here }) R.string.online_address_found_here else R.string.online_address_found)
+            .setItems(found.map { label(activity, it) }.toTypedArray()) { _, which -> open(activity, found[which]) }
             .setNegativeButton(R.string.close, null)
             .show()
     }

@@ -78,6 +78,8 @@ What Atlas changes:
   street a house stands, so if you agree Atlas takes the exact spot from Photon or the
   [National Address Database](https://www.transportation.gov/gis/national-address-database)
   of the US Department of Transportation, and says so when it has only the estimate.
+  With an API key from your own [HERE](https://www.here.com/) account in Settings, HERE
+  is asked first. HERE then sees your lookups, and may charge you past its free amount.
 - **Search in everyday words.** Names run together (`cookout`), nicknames of chains, "gas
   near me", and a chain with a street or town after it are understood on the phone. The
   names come from the [name-suggestion-index](https://github.com/osmlab/name-suggestion-index).

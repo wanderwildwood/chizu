@@ -177,7 +177,26 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       com.wanderwildwood.chizu.OnlineAddress.setTyping(requireContext(), (Boolean) newValue);
       return true;
     });
+    final EditTextPreference herePref = getPreference(getString(R.string.pref_online_address_here));
+    final String hereKey = com.wanderwildwood.chizu.OnlineAddress.hereKey(requireContext());
+    herePref.setText(hereKey);
+    // As for a password, so that the keyboard neither corrects the key nor learns it.
+    herePref.setOnBindEditTextListener(field -> {
+      field.setInputType(android.text.InputType.TYPE_CLASS_TEXT
+                         | android.text.InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                         | android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+      field.selectAll(); // A key pasted in takes the place of the old one.
+    });
+    herePref.setSummary(hereKey.isEmpty() ? R.string.online_address_here_off : R.string.online_address_here_on);
+    herePref.setOnPreferenceChangeListener((preference, newValue) -> {
+      com.wanderwildwood.chizu.OnlineAddress.setHereKey(requireContext(), (String) newValue);
+      final String clean = com.wanderwildwood.chizu.OnlineAddress.hereKey(requireContext());
+      herePref.setText(clean);
+      herePref.setSummary(clean.isEmpty() ? R.string.online_address_here_off : R.string.online_address_here_on);
+      return false; // The cleaned key was set above.
+    });
     // The rows below it show only while the switch is on.
+    herePref.setVisible(onPref.isChecked());
     nearPref.setVisible(onPref.isChecked());
     exactPref.setVisible(onPref.isChecked());
     typingPref.setVisible(onPref.isChecked());
@@ -186,6 +205,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       com.wanderwildwood.chizu.OnlineAddress.setOn(requireContext(), (Boolean) newValue);
       nearPref.setVisible((Boolean) newValue);
       exactPref.setVisible((Boolean) newValue);
+      herePref.setVisible((Boolean) newValue);
       typingPref.setVisible((Boolean) newValue);
       serverPref.setVisible((Boolean) newValue);
       return true;

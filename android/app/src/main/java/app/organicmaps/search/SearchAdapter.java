@@ -214,7 +214,10 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
 
     void bind(@NonNull OnlineAddress.Found found, @NonNull String typed)
     {
-      ((MaterialTextView) itemView).setText(found.name);
+      ((MaterialTextView) itemView).setText(
+          found.here ? itemView.getResources().getString(R.string.online_address_here_row,
+                                                         OnlineAddress.label(itemView.getContext(), found))
+                     : OnlineAddress.label(itemView.getContext(), found));
       itemView.setOnClickListener(v -> OnlineAddress.choose(mSearchFragment.requireActivity(), typed, found));
     }
   }
