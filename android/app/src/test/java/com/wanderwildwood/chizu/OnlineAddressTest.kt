@@ -80,7 +80,12 @@ class OnlineAddressTest {
         val elsewhere = OnlineAddress.Found("Mill Lane, 45373, Troy", 3.0, 4.0, "Troy, Ohio")
         val shown = OnlineAddress.together(confirmed, listOf(street, same, elsewhere), "12")
         assertEquals(listOf("12 Mill Ln, Ada, OH, 45810", "Mill Lane, 45373, Troy"), shown.map { it.name })
-        assertEquals(3, OnlineAddress.together(emptyList(), listOf(street, same, elsewhere), "12").size)
+        // Without a confirmed house: the house of that number first, the streets after it in their order.
+        assertEquals(
+            listOf("Mill Lane 12, 45810, Ada", "Mill Lane, 45810, Ada", "Mill Lane, 45373, Troy"),
+            OnlineAddress.together(emptyList(), listOf(street, elsewhere, same), "12").map { it.name },
+        )
+        assertEquals(listOf(street, same), OnlineAddress.together(emptyList(), listOf(street, same), ""))
     }
 
     @Test

@@ -202,13 +202,14 @@ object OnlineAddress {
 
     /**
      * The houses the Census confirmed, then what Photon found. A street or house of Photon's in a town with a
-     * confirmed house is left out: the confirmed one says the same and better.
+     * confirmed house is left out: the confirmed one says the same and better. Houses of the number typed come
+     * before streets: with a ZIP code typed as well, Photon puts the streets of that ZIP code first.
      */
     @JvmStatic
     fun together(confirmed: List<Found>, photon: List<Found>, house: String): List<Found> {
         val towns = confirmed.map { it.town }.toSet()
         val rest = photon.filter { it.town !in towns || (it.house.isNotEmpty() && !it.house.equals(house, true)) }
-        return (confirmed + rest).distinctBy { it.name }.take(MOST_SHOWN)
+        return (confirmed + houseFirst(rest, house)).distinctBy { it.name }.take(MOST_SHOWN)
     }
 
     private fun encode(text: String) = URLEncoder.encode(text.trim(), "UTF-8")
@@ -357,7 +358,7 @@ object OnlineAddress {
         Thread {
             if (hereKey.isNotEmpty()) {
                 val byHere = try {
-                    HereAddress.parse(get(HereAddress.url(hereKey, typed, language, spot, MOST_SHOWN)))
+                    houseFirst(HereAddress.parse(get(HereAddress.url(hereKey, typed, language, spot, MOST_SHOWN))), houseNumber(typed))
                 } catch (e: Refused) {
                     // Said, not passed over: without a word the person would take the free servers' answer for HERE's.
                     val words = when (e.code) {
@@ -402,7 +403,7 @@ object OnlineAddress {
                     // Null here: the Census did not answer, so there is no use in asking it again.
                     val confirmed = if (american && found != null) confirmed(typed, language, near) else emptyList()
                     val photon = try {
-                        parsePhoton(get(photonUrl(own, typed, language, near)))
+                        parsePhoton(get(photonUrl(own, typed, language, near, if (houseNumber(typed).isEmpty()) MOST else MOST_STREETS)))
                     } catch (e: Exception) {
                         if (confirmed.isEmpty()) throw e
                         emptyList()
@@ -457,6 +458,11 @@ object OnlineAddress {
     private val main by lazy { Handler(Looper.getMainLooper()) }
     private var waiting: Runnable? = null
     private var asking: Call? = null
+
+    /** [places] in their order, but for the houses of the number [house], which come first. */
+    @JvmStatic
+    fun houseFirst(places: List<Found>, house: String): List<Found> =
+        if (house.isEmpty()) places else places.sortedBy { !it.house.equals(house, true) }
 
     /** Whether [typed] may be looked up as it stands: an address with at least three letters of its street. */
     @JvmStatic
