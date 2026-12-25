@@ -6,19 +6,18 @@ import app.organicmaps.R
 import app.organicmaps.sdk.Router
 import app.organicmaps.sdk.routing.ResultCodes
 import app.organicmaps.sdk.routing.RoutingController
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder
 
 /**
  * A route from a route server, for when the map a route needs is not on the phone.
  *
  * Every route is tried from the maps on the phone first. When that fails for want of a map, Atlas
- * asks once whether it may send the start and the destination to a route server; after a yes it
- * does so without asking. Settings holds the switch and the address of a server of one's own.
+ * sends the start and the destination to a route server. Settings holds the switch, on at first,
+ * and the address of a server of one's own.
  */
 object OnlineRoutes {
     private const val PREFS = "atlas.online"
-    private const val KEY_ON = "routes.on" // Absent until the person has answered the question.
+    private const val KEY_ON = "routes.on" // On until the person switches it off.
     private const val KEY_SERVER = "routes.server"
 
     /** What the app does with a route that failed, when it is not going online. */
@@ -35,12 +34,10 @@ object OnlineRoutes {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     @JvmStatic
-    fun isOn(context: Context): Boolean = prefs(context).getBoolean(KEY_ON, false)
+    fun isOn(context: Context): Boolean = prefs(context).getBoolean(KEY_ON, true)
 
     @JvmStatic
     fun setOn(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_ON, on).apply()
-
-    private fun wasAsked(context: Context): Boolean = prefs(context).contains(KEY_ON)
 
     /** The address of a server of one's own; empty means the default server. */
     @JvmStatic
@@ -99,22 +96,6 @@ object OnlineRoutes {
 
         offlineCode = resultCode
         offlineMaps = missingMaps
-
-        if (!wasAsked(activity)) {
-            DarkAlertDialogBuilder(activity, R.style.MwmTheme_M3_AlertDialog)
-                .setTitle(R.string.online_routes_ask_title)
-                .setMessage(R.string.online_routes_ask_body)
-                .setPositiveButton(R.string.online_routes_use) { _, _ ->
-                    setOn(activity, true)
-                    goOnline(activity)
-                }
-                .setNegativeButton(R.string.online_routes_download_instead) { _, _ ->
-                    setOn(activity, false)
-                    offline.handle(resultCode, missingMaps, true)
-                }
-                .show()
-            return true
-        }
 
         if (!isOn(activity)) return false
         goOnline(activity)

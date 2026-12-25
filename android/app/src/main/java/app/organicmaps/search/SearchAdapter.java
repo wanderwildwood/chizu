@@ -528,7 +528,8 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
   private void arrange()
   {
     final List<Object> rows = new ArrayList<>(mContacts);
-    if (mOnlineQuery != null)
+    final boolean isAddress = OnlineAddress.looksLikeAddress(mOnlineQuery);
+    if (mOnlineQuery != null && isAddress)
       rows.add((long) TYPE_ONLINE);
     rows.addAll(mFoundOnline); // Under the row above, so that it does not move away from a finger when they come.
 
@@ -562,6 +563,9 @@ class SearchAdapter extends RecyclerView.Adapter<SearchAdapter.SearchDataViewHol
       rows.addAll(offers);
     else
       rows.add((long) TYPE_WAIT);
+    // A name is offered an online lookup after what the maps on the phone have best.
+    if (mOnlineQuery != null && !isAddress)
+      rows.add((long) TYPE_ONLINE);
     rows.addAll(there.subList(first, there.size()));
     if (!mSearching && !mTyped.trim().isEmpty() && isEmpty())
       rows.add((long) TYPE_NOTHING);

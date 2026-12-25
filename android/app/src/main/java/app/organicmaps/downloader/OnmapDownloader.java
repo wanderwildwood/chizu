@@ -21,7 +21,6 @@ import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
 import app.organicmaps.widget.WheelProgressView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder;
 import com.google.android.material.textview.MaterialTextView;
 import com.wanderwildwood.chizu.StreamedMap;
 import java.util.List;
@@ -41,7 +40,7 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
   private final MaterialTextView mSize;
   private final WheelProgressView mProgress;
   private final MaterialButton mButton;
-  // Atlas: "Show it online", until the streamed map has been switched on.
+  // Atlas: "Show it online", for someone who switched the streamed map off.
   private final MaterialButton mOnlineButton;
   private final View mOfflineExplanation;
 
@@ -227,17 +226,10 @@ public class OnmapDownloader implements MwmActivity.LeftAnimationTrackListener
     mProgress = controls.findViewById(R.id.wheel_downloader_progress);
     mButton = controls.findViewById(R.id.downloader_button);
     mOnlineButton = mFrame.findViewById(R.id.downloader_online);
-    mOnlineButton.setOnClickListener(
-        v -> new DarkAlertDialogBuilder(mActivity, R.style.MwmTheme_M3_AlertDialog)
-                 .setTitle(R.string.streamed_map_ask_title)
-                 .setMessage(R.string.streamed_map_ask_body)
-                 .setPositiveButton(R.string.streamed_map_use,
-                                    (dialog, which) -> {
-                                      StreamedMap.setOn(mActivity, true);
-                                      updateState(false);
-                                    })
-                 .setNegativeButton(R.string.streamed_map_not_now, null)
-                 .show());
+    mOnlineButton.setOnClickListener(v -> {
+      StreamedMap.setOn(mActivity, true);
+      updateState(false);
+    });
 
     mOfflineExplanation = mFrame.findViewById(R.id.offline_explanation);
     updateOfflineExplanationVisibility();

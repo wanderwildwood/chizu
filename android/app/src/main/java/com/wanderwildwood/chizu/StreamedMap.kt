@@ -44,12 +44,12 @@ import kotlin.math.ln
  * map, following it. Atlas's own map stays underneath and keeps every touch, so panning, zooming,
  * routes and guidance work as they do on a downloaded map.
  *
- * Only what is on the screen is fetched, nothing ahead. Nothing is fetched until the person has
- * switched the streamed map on: the drawing library is not even started before that.
+ * Only what is on the screen is fetched, nothing ahead. It is on until the person
+ * switches it off in Settings; while it is off the drawing library is not even started.
  */
 object StreamedMap {
     private const val PREFS = "atlas.online"
-    private const val KEY_ON = "map.on" // Absent until the person has answered the question.
+    private const val KEY_ON = "map.on" // On until the person switches it off.
     private const val KEY_SERVER = "map.server"
     private const val KEY_WIFI_ONLY = "map.wifi"
     const val DEFAULT_TILES = "https://tiles.openfreemap.org/planet"
@@ -59,13 +59,10 @@ object StreamedMap {
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     @JvmStatic
-    fun isOn(context: Context): Boolean = prefs(context).getBoolean(KEY_ON, false)
+    fun isOn(context: Context): Boolean = prefs(context).getBoolean(KEY_ON, true)
 
     @JvmStatic
     fun setOn(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_ON, on).apply()
-
-    @JvmStatic
-    fun wasAsked(context: Context): Boolean = prefs(context).contains(KEY_ON)
 
     /** True when the streamed map may fetch over Wi-Fi only; on mobile data it shows what it has kept. */
     @JvmStatic

@@ -8,8 +8,8 @@
 | ![Planning a drive: the fastest route and one that keeps off the highways](screenshots/3-routes.png) | ![The search screen, headed by the places last driven to](screenshots/4-recent.png) |
 | ![The Directory: kinds of place, one tap from the start](screenshots/5-directory.png) | ![Places to eat nearby, nearest first](screenshots/6-directory-results.png) |
 
-An offline map of the world for an E Ink phone. Download a region once, then search it,
-find a route and follow it by car, on foot or by bike, with no connection. Black on white,
+A map of the world for an E Ink phone. Search it, find a route and follow it by car, on foot
+or by bike. Download a region once and all of that works with no connection. Black on white,
 and nothing on the screen that moves unless you moved it.
 
 Built for the [Mudita Kompakt](https://mudita.com/products/kompakt/), whose 4.3" panel has
@@ -56,31 +56,28 @@ What Atlas changes:
   hold a bare point and a black ring marks exactly that spot. Either way: Route to plans the way, Save
   keeps it among your favorites, and while a route is up, Add stop puts it on the way.
   (CoMaps hides its buttons on a held tap; Atlas has no such mode, and no switch for it.)
-- **A route without the map.** For a place whose region is not on the phone, Atlas can
-  get the route from a route server and guide by the card all the same. It asks before the
-  first time. The server is the routing server of [FOSSGIS](https://www.fossgis.de/)
-  (Valhalla, from OpenStreetMap data) unless Settings names one of your own.
-- **A map without the download.** Where no region is on the phone, Atlas can draw the
+- **A route without the map.** For a place whose region is not on the phone, Atlas
+  gets the route from a route server and guides by the card all the same. The server is the
+  routing server of [FOSSGIS](https://www.fossgis.de/) (Valhalla, from OpenStreetMap data)
+  unless Settings names one of your own. A switch in Settings turns this off.
+- **A map without the download.** Where no region is on the phone, Atlas draws the
   map from a map server as you look at it, in the same black and white, with your
-  position and the route on it. It asks before the first time, and a switch keeps it to
-  Wi-Fi. The server is [OpenFreeMap](https://openfreemap.org/) unless Settings names one
+  position and the route on it. To save data, one switch keeps it to Wi-Fi and another
+  turns it off. The server is [OpenFreeMap](https://openfreemap.org/) unless Settings names one
   of your own; the lettering for the names comes from OpenFreeMap either way. A downloaded region is always drawn from the phone.
-- **An address the map does not know.** Where the map data has no house number, Search
-  offers to look the typed address up online and shows where it is. It asks before the
-  first time and sends nothing while you type, unless you turn on "Look up while
-  typing" in Settings; results then show the ZIP code of a house in the United States,
-  from the Census when OpenStreetMap has none. In the United States the address goes to
-  the geocoder of the [US Census Bureau](https://geocoding.geo.census.gov/), anywhere else
-  to [Photon](https://photon.komoot.io/) (Komoot, from OpenStreetMap data), unless
-  Settings names a Photon server of your own. In the United States a house number and
-  street are enough: Atlas asks Photon which towns have such a street, and the Census
-  whether the house is there. If you agree, Photon also gets roughly where you are, to
-  about 10 km, so that nearby towns come first. The Census only estimates where on its
-  street a house stands, so if you agree Atlas takes the exact spot from Photon or the
+- **Addresses as you type them.** In the United States, a house number and the first letters of
+  the street bring up the houses nearby, with their ZIP codes. They come from the
   [National Address Database](https://www.transportation.gov/gis/national-address-database)
-  of the US Department of Transportation, and says so when it has only the estimate.
-  With an API key from your own [HERE](https://www.here.com/) account in Settings, HERE
-  is asked first. HERE then sees your lookups, and may charge you past its free amount.
+  of the US Department of Transportation, which does not have every county yet, and, once a town
+  is typed, from the geocoder of the [US Census Bureau](https://geocoding.geo.census.gov/). The
+  Census only estimates where on its street a house stands, and Atlas says so when it has only
+  the estimate. The database is asked for a square around roughly where you are.
+- **What the map does not know.** For an address anywhere, or a place by its name, a press on
+  "Look up … online" in Search asks [Photon](https://photon.komoot.io/) (Komoot, from
+  OpenStreetMap data), or a Photon server of your own named in Settings, with roughly where you
+  are so that what is near comes first. Settings has a switch for the online search and one for
+  each part of it. With an API key from your own [HERE](https://www.here.com/) account, HERE is
+  asked first. HERE then sees your lookups, and may charge you past its free amount.
 - **Search in everyday words.** Names run together (`cookout`), nicknames of chains, "gas
   near me", and a chain with a street or town after it are understood on the phone. The
   names come from the [name-suggestion-index](https://github.com/osmlab/name-suggestion-index).
@@ -123,16 +120,16 @@ speech library, which is not kept in the repository.
 
 ## What it sends, and what it does not
 
-Your position, searches, routes, favorites and tracks stay on the phone. The network is
-used to download the maps you choose, from the CoMaps map servers. For a route whose map
-is not on the phone, Atlas asks once whether it may get the route online; after a yes it
-sends the start and the destination of such a route to the FOSSGIS routing server, or to
-a route server of your own named in Settings. Where no map is on the phone, Atlas asks
-once whether it may show the map online; after a yes it fetches the pieces of map under
-the screen from the OpenFreeMap map server, or from a map server of your own, so that
-server sees which area you look at (the lettering for the names still comes from OpenFreeMap). An address is sent to an address server only when
-you press "Look up … online" under it in Search, after the same one-time question, or
-while you type it if you turned that on in Settings.
+Favorites and tracks stay on the phone, and in a downloaded region so do the map, the search in
+it and the routes. For the rest Atlas asks servers run by others, without a question first; each
+of these has a switch in Settings. For a route whose map is not on the phone, the start and the
+destination go to the FOSSGIS routing server, or to a route server of your own. Where no map is
+on the phone, the pieces of map under the screen come from the OpenFreeMap map server, or from a
+map server of your own, so that server sees which area you look at (the lettering for the names
+still comes from OpenFreeMap). An address in the United States is sent while you type it to the
+National Address Database, with roughly where you are, and to the US Census Bureau. Anything
+else typed is sent only when you press "Look up … online" in Search. Maps you download come
+from the CoMaps map servers.
 A short Google Maps link you share to Atlas is sent to Google's link server, after a
 question of its own. The start, the destination and the time of a trip go to the Transitous timetable server only
 when you press the subway button of the route planner, after the same one-time question.

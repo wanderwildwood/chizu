@@ -193,6 +193,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       final String clean = com.wanderwildwood.chizu.OnlineAddress.hereKey(requireContext());
       herePref.setText(clean);
       herePref.setSummary(clean.isEmpty() ? R.string.online_address_here_off : R.string.online_address_here_on);
+      typingPref.setChecked(com.wanderwildwood.chizu.OnlineAddress.isTyping(requireContext()));
       return false; // The cleaned key was set above.
     });
     // The rows below it show only while the switch is on.

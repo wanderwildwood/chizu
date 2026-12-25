@@ -165,7 +165,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       mPutIn = false;
     }
 
-    /** Atlas: with the switch in Settings on, a typed address is looked up at each pause; one put in is not sent. */
+    /** Atlas: unless the switch in Settings is off, a typed address is looked up at each pause; one put in is not sent. */
     private void findWhileTyping(@NonNull String query)
     {
       mSearchAdapter.setFoundOnline("", java.util.Collections.emptyList());
@@ -338,7 +338,7 @@ public class SearchFragment extends BaseMwmFragment implements SearchListener, C
       mTabFrame.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_YES);
     if (hasQuery)
       hideDownloadSuggest();
-    else if (doShowDownloadSuggest())
+    else if (doShowDownloadSuggest() && !com.wanderwildwood.chizu.StreamedMap.isOn(requireContext())) // Atlas: online needs none.
       showDownloadSuggest();
     else
       hideDownloadSuggest();

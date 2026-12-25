@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <!-- Atlas: a route from a route server when the map for it is not on the phone. -->
-  <string name="online_routes_ask_title">Get this route online?</string>
-  <string name="online_routes_ask_body">The map for this route is not on your phone. Atlas can send your start and destination to the FOSSGIS routing server and get the route from there.</string>
-  <string name="online_routes_use">Use online routes</string>
-  <string name="online_routes_download_instead">Download the map instead</string>
   <string name="online_routes_failed_title">The route server did not answer.</string>
   <string name="online_routes_failed_body">Try again in a moment, or download the map for this area to route without a connection.</string>
   <string name="online_routes_try_again">Try again</string>
   <string name="online_routes_download_map">Download the map</string>
   <string name="online_routes_switch">Online routes</string>
-  <string name="online_routes_switch_summary">When the map for a route is not on your phone, get the route from a route server.</string>
+  <string name="online_routes_switch_summary">When the map for a route is not on your phone, get the route from a route server. It is sent your start and destination. Off: Atlas offers to download the map.</string>
   <string name="online_routes_server">Route server</string>
   <string name="online_routes_server_default">FOSSGIS (valhalla1.openstreetmap.de)</string>
   <string name="online_routes_server_message">The address of a Valhalla server of your own, starting with https://, or http:// for a server on your home network (sent unencrypted). Leave it empty to use the FOSSGIS server.</string>
@@ -18,12 +14,8 @@
   <string name="pref_online_route_server" translatable="false">AtlasOnlineRouteServer</string>
   <!-- Atlas: the streamed map, drawn from a tile server where no map is on the phone. -->
   <string name="streamed_map_show_online">Show it online</string>
-  <string name="streamed_map_ask_title">Show the map online?</string>
-  <string name="streamed_map_ask_body">The map for this area is not on your phone. Atlas can get the part you are looking at from the OpenFreeMap map server, piece by piece as you move. The server sees which area you look at.</string>
-  <string name="streamed_map_use">Show the map online</string>
-  <string name="streamed_map_not_now">Not now</string>
   <string name="streamed_map_switch">Streamed map</string>
-  <string name="streamed_map_switch_summary">Where no map is on your phone, show the map from a map server as you look at it.</string>
+  <string name="streamed_map_switch_summary">Where no map is on your phone, show the map from a map server as you look at it. The server sees which area that is. Off, to save data: Atlas offers to download the map.</string>
   <string name="streamed_map_wifi">Streamed map on Wi-Fi only</string>
   <string name="streamed_map_wifi_summary">On mobile data, show only the parts of the map already seen.</string>
   <string name="streamed_map_server">Map server</string>
@@ -48,30 +40,18 @@
   <string name="search_going_on">Searching…</string>
   <!-- Atlas: an address looked up on an address server, for a house number the maps on the phone lack. -->
   <string name="online_address_row">Look up “%1$s” online</string>
-  <string name="online_address_ask_title">Look the address up online?</string>
-  <string name="online_address_ask_body">Atlas can send the address you typed to an address server and show where it is: the geocoder of the US Census Bureau for an address in the United States, Photon (run by Komoot, from OpenStreetMap data) anywhere else and to find the town when you leave it out. Photon also gets roughly where you are, to about 10 km, so that streets nearby come first; Settings, Navigation can turn that off. The Census only estimates where on its street a house stands, so Photon and the National Address Database of the US Department of Transportation (on the servers of Esri) are asked for its exact spot. The servers see what they are sent and your internet address. Nothing is sent while you type.</string>
-  <string name="online_address_use">Look it up online</string>
-  <string name="online_address_not_now">Not now</string>
-  <string name="online_address_near_ask_title">Put nearby streets first?</string>
-  <string name="online_address_near_ask_body">Atlas can now find a house from its number and street alone. It works best when Photon, the address server run by Komoot (or your own, if Settings names one), also gets roughly where you are, to about 10 km. If the phone has no position yet, the middle of the map is sent instead. Settings, Navigation can change this later.</string>
-  <string name="online_address_near_use">Send it</string>
-  <string name="online_address_near_no">Address only</string>
   <string name="online_address_near_switch">Nearby streets first</string>
-  <string name="online_address_near_switch_summary">Send Photon, or HERE if you use a key, roughly where you are, to about 10 km, with an address you look up.</string>
-  <string name="online_address_exact_ask_title">Find the exact house?</string>
-  <string name="online_address_exact_ask_body">The US Census only estimates where on its street a house stands, and can be a few doors off. Atlas can also ask Photon for the address, and then the National Address Database of the US Department of Transportation (on the servers of Esri) for that house number near the estimated spot. The servers see what they are sent and your internet address. Settings, Navigation can change this later.</string>
-  <string name="online_address_exact_use">Find it</string>
-  <string name="online_address_exact_no">Estimate only</string>
+  <string name="online_address_near_switch_summary">Send roughly where you are, to about 10 km, with what is looked up. Without it, US houses are only found once the town is typed too.</string>
   <string name="online_address_exact_switch">Exact house in the US</string>
-  <string name="online_address_exact_switch_summary">Ask Photon and the National Address Database for the exact spot of a house, instead of the estimate of the Census.</string>
+  <string name="online_address_exact_switch_summary">Ask the National Address Database, and Photon after a press, for the exact spot of a house, instead of the estimate of the Census.</string>
   <string name="online_address_estimated">%1$s\nEstimated, may be a few doors off</string>
   <string name="online_address_typing_switch">Look up while typing</string>
-  <string name="online_address_typing_switch_summary">Send Photon, or HERE if you use a key, the address each time you pause while typing it, and show what it finds. For a US house Photon has without its ZIP code, the US Census is asked too.</string>
+  <string name="online_address_typing_switch_summary">In the US, send an address each time you pause while typing it to the National Address Database and the US Census. With a HERE key or a server of your own, only those are asked, and with HERE each pause counts toward your key.</string>
   <string name="online_address_here">Your own HERE key</string>
   <string name="online_address_here_off">Not used. Atlas works without one.</string>
   <string name="online_address_here_on">In use: HERE is asked first.</string>
-  <string name="online_address_here_message">HERE is asked first, with the key of your own HERE account. HERE sees every address you look up, your internet address and, with Nearby streets first on, roughly where you are. It may charge you past its free amount. Leave empty to stop using HERE.</string>
-  <string name="online_address_here_refused">HERE did not accept your key. Check it in Settings, Navigation, or empty it to use the free address servers.</string>
+  <string name="online_address_here_message">HERE is asked first, with the key of your own HERE account, for addresses and for places by name. HERE sees what you look up, your internet address and, with Nearby streets first on, roughly where you are. It may charge you past its free amount. Leave empty to stop using HERE.</string>
+  <string name="online_address_here_refused">HERE did not accept your key. Check it in Settings, Navigation, or empty it to use the free servers.</string>
   <string name="online_address_here_limit">HERE says your key has reached its limit. Try again later, or empty the key in Settings, Navigation to use the free address servers.</string>
   <string name="online_address_here_row">%1$s\nFound by HERE</string>
   <string name="online_address_found_here">Found by HERE</string>
@@ -80,10 +60,10 @@
   <string name="pref_online_address_typing" translatable="false">AtlasOnlineAddressTyping</string>
   <string name="pref_online_address_near" translatable="false">AtlasOnlineAddressNear</string>
   <string name="online_address_found">Found online</string>
-  <string name="online_address_none">The address server found nothing for this address.</string>
-  <string name="online_address_failed">The address server did not answer. Is the phone online?</string>
-  <string name="online_address_switch">Online address lookup</string>
-  <string name="online_address_switch_summary">Search offers to look an address up on an address server.</string>
+  <string name="online_address_none">Nothing was found online for this.</string>
+  <string name="online_address_failed">The server did not answer. Is the phone online? If it is, try again later.</string>
+  <string name="online_address_switch">Online search</string>
+  <string name="online_address_switch_summary">Look up addresses and places the maps on your phone do not have. Off: nothing you type in Search is sent.</string>
   <string name="online_address_server">Address server</string>
   <string name="online_address_server_default">US Census geocoder, National Address Database, Photon (photon.komoot.io)</string>
   <string name="online_address_server_message">The address of a Photon server of your own, ending in /api and starting with https://, or http:// for a server on your home network (sent unencrypted). Leave it empty to use the US Census geocoder and the National Address Database in the United States, and Photon.</string>
@@ -93,6 +73,7 @@
   <string name="shared_place_none">Atlas found no place in what was shared.</string>
   <string name="google_links_ask_title">Ask Google where this link leads?</string>
   <string name="google_links_ask_body">This is a short Google Maps link, and only Google knows which place it stands for. Atlas can ask Google\'s link server, once for each short link you open here. It sees the link and your internet address. The place itself is then shown by Atlas, and no Google page is opened.</string>
+  <string name="online_address_not_now">Not now</string>
   <string name="google_links_use">Ask Google</string>
   <string name="google_links_failed">Google\'s link server did not answer. Is the phone online?</string>
   <string name="google_links_switch">Short Google Maps links</string>

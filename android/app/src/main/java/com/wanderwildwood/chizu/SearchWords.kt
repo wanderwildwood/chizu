@@ -51,8 +51,28 @@ object SearchWords {
         "emergency room" to "hospital", "emergency" to "hospital",
         "restroom" to "toilet", "restrooms" to "toilet", "bathroom" to "toilet", "bathrooms" to "toilet",
         "public restroom" to "toilet", "cash machine" to "atm", "movie theater" to "cinema", "movies" to "cinema",
-        "mechanic" to "car repair", "auto repair" to "car repair", "ev charger" to "charging station",
+        "auto repair" to "mechanic", "car repair" to "mechanic", "oil change" to "mechanic", "ev charger" to "charging station",
         "ev charging" to "charging station", "vet" to "veterinary", "place to eat" to "restaurant",
+        "places to eat" to "restaurant", "lunch" to "restaurant", "dinner" to "restaurant", "brunch" to "restaurant",
+        "burgers" to "burger", "barbecue" to "bbq", "sandwiches" to "sandwich", "steak" to "steakhouse", "deli" to "delicatessen",
+        "convenience store" to "convenience", "corner store" to "convenience", "liquor store" to "liquor", "abc store" to "liquor",
+        "hardware store" to "hardware", "clothing store" to "clothing", "clothes store" to "clothing", "shoe store" to "footwear",
+        "book store" to "bookstore", "pet store" to "pet", "toy store" to "toys", "furniture store" to "furniture",
+        "cell phone store" to "cell phones", "phone store" to "cell phones", "garden center" to "garden centre",
+        "bike shop" to "cycling shop", "bicycle shop" to "cycling shop", "shopping mall" to "mall", "print shop" to "copyshop",
+        "record shop" to "record store", "computer repair" to "computer shop", "storage unit" to "storage rental",
+        "storage units" to "storage rental", "self storage" to "storage rental", "parking lot" to "parking",
+        "place to park" to "parking", "lodging" to "hotel", "place to stay" to "hotel", "places to stay" to "hotel",
+        "theater" to "theatre", "tourist attraction" to "attraction", "tourist attractions" to "attraction",
+        "eye doctor" to "optician", "physical therapy" to "physiotherapist", "physical therapist" to "physiotherapist",
+    )
+
+    /** Kinds that places also have in their names: the name is looked for first, and the kind when none fits. */
+    private val KINDS_LATER = mapOf(
+        "urgent care" to "clinic", "parking garage" to "parking", "daycare" to "child care", "day care" to "child care",
+        "bed and breakfast" to "guest house", "vape shop" to "tobacco", "tattoo" to "tattoo parlour", "pool" to "swimming pool",
+        "farmers market" to "marketplace", "landfill" to "waste transfer station", "tacos" to "mexican food",
+        "lumber" to "hardware", "music store" to "musical instruments",
     )
 
     private val HOSPITAL = listOf("hospital")
@@ -158,7 +178,19 @@ object SearchWords {
         if (words.size > 2) STATES[words.first()]?.let { state ->
             return Plan(asked.trimStart().substringAfter(' '), words(state) + words.drop(1), emptyList(), asked)
         }
-        return Plan(asked, words, emptyList(), apart(words, names))
+        return Plan(asked, words, emptyList(), KINDS_LATER[key]?.takeIf { english }?.let { "$it " } ?: apart(words, names))
+    }
+
+    /** Whether [typed] is only an everyday word for a kind of place, which a server that knows names cannot help with. */
+    @JvmStatic
+    fun isKind(typed: String): Boolean =
+        words(typed.replace(HERE, " ").replace(NEAREST, "")).joinToString(" ").let { it in KINDS || it in KINDS.values }
+
+    /** [typed] as the name of a place is written: "chickfila" as the chain has it. */
+    @JvmStatic
+    fun asName(typed: String, language: String): String {
+        val plan = plan(typed, language)
+        return if (names?.typed?.containsKey(words(typed).joinToString(" ")) == true) plan.query.trim() else typed
     }
 
     /** [words] with one that was run together taken apart, such as "char grill"; null when none can be. */

@@ -12,6 +12,7 @@ import java.net.URLEncoder
  */
 object HereAddress {
     private const val GEOCODE = "https://geocode.search.hereapi.com/v1/geocode"
+    private const val DISCOVER = "https://discover.search.hereapi.com/v1/discover"
 
     /** A key as it was pasted, without the spaces and line ends that come along. */
     @JvmStatic
@@ -23,6 +24,11 @@ object HereAddress {
         val at = if (near.isEmpty()) "" else "&at=${encode(near)}"
         return "$GEOCODE?q=${encode(typed.trim())}&limit=$most&lang=${encode(language)}$at&apiKey=${encode(key)}"
     }
+
+    /** The question for a place by its name, near [near], which HERE needs for it. */
+    @JvmStatic
+    fun placesUrl(key: String, typed: String, language: String, near: String, most: Int): String =
+        "$DISCOVER?q=${encode(typed.trim())}&limit=$most&lang=${encode(language)}&at=${encode(near)}&apiKey=${encode(key)}"
 
     private fun encode(text: String) = URLEncoder.encode(text, "UTF-8")
 
@@ -40,7 +46,10 @@ object HereAddress {
             val item = items.optJSONObject(i) ?: continue
             val at = item.optJSONObject("position") ?: continue
             val address = item.optJSONObject("address") ?: JSONObject()
-            val name = address.optString("label").ifEmpty { item.optString("title") }
+            val label = address.optString("label")
+            val title = item.optString("title")
+            // A place is told by its name; an address already is one.
+            val name = if (item.optString("resultType") == "place" && !label.startsWith(title)) "$title, $label" else label.ifEmpty { title }
             if (name.isEmpty() || !at.has("lat") || !at.has("lng")) continue
             val city = address.optString("city")
             val state = address.optString("state")

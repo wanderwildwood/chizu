@@ -49,6 +49,30 @@ class SearchWordsTest {
     }
 
     @Test
+    fun americanWordsForAShopAreTheOnesTheMapsKnow() {
+        assertEquals("liquor ", plan("liquor store").query)
+        assertEquals("hardware ", plan("nearest hardware store").query)
+        assertEquals("parking ", plan("parking lot near me").query)
+        assertEquals("mechanic ", plan("auto repair").query)
+        assertEquals("mechanic", plan("mechanic").query)
+        // Places are called this too, so the name goes first.
+        assertEquals("urgent care", plan("urgent care").query)
+        assertEquals("clinic ", plan("urgent care").other)
+        assertNull(plan("urgent care", "de").other)
+    }
+
+    @Test
+    fun aKindOfPlaceIsNotLookedUpAsAName() {
+        assertTrue(SearchWords.isKind("gas near me"))
+        assertTrue(SearchWords.isKind("Gas station"))
+        assertFalse(SearchWords.isKind("mill cafe"))
+        assertTrue(OnlineAddress.isAskable("mill cafe"))
+        assertTrue(OnlineAddress.isAskable("12 Mill Lane"))
+        assertFalse(OnlineAddress.isAskable("liquor store"))
+        assertFalse(OnlineAddress.isAskable("mi"))
+    }
+
+    @Test
     fun anUnknownWordIsTakenApartOnlyWhenBothHalvesAreKnown() {
         assertEquals("oak cafe ", SearchWords.apart(listOf("oakcafe"), names))
         assertEquals("oak cafe raleigh ", SearchWords.apart(listOf("oakcafe", "raleigh"), names))

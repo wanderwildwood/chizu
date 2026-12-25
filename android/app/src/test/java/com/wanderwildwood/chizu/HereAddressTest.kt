@@ -39,4 +39,13 @@ class HereAddressTest {
         assertFalse(HereAddress.isEnough("Mill Lane, Ada", emptyList()))
         assertTrue(HereAddress.parse("""{"error":"Unauthorized"}""").isEmpty())
     }
+
+    @Test
+    fun aPlaceIsCalledByItsName() {
+        fun found(label: String) = HereAddress.parse(
+            """{"items":[{"title":"Mill Cafe","resultType":"place","address":{"label":"$label"},"position":{"lat":40.77,"lng":-83.82}}]}""").single().name
+        assertEquals("Mill Cafe, 12 Mill Lane, Ada, OH 45810", found("Mill Cafe, 12 Mill Lane, Ada, OH 45810"))
+        assertEquals("Mill Cafe, 12 Mill Lane, Ada, OH 45810", found("12 Mill Lane, Ada, OH 45810"))
+        assertTrue(HereAddress.placesUrl("made-up", "mill cafe", "en", "40.8,-83.8", 10).contains("&at=40.8%2C-83.8&"))
+    }
 }
