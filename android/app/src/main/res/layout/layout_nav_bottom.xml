@@ -76,6 +76,8 @@
 
     <com.google.android.material.button.MaterialButton
       android:id="@+id/stop"
+      android:paddingTop="0dp"
+      android:paddingBottom="0dp"
       android:layout_width="0dp"
       android:layout_height="@dimen/nav_button_height"
       android:layout_weight="0.4"

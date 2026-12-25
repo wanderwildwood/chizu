@@ -148,6 +148,8 @@
 
     <com.google.android.material.button.MaterialButton
       android:id="@+id/card_map"
+      android:paddingTop="0dp"
+      android:paddingBottom="0dp"
       style="@style/MwmWidget.M3.Button.Primary"
       android:layout_width="wrap_content"
       android:layout_height="48dp"

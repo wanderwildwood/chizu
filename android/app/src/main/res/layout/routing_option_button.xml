@@ -4,7 +4,7 @@
   xmlns:tools="http://schemas.android.com/tools"
   style="@style/Widget.Material3.Button.UnelevatedButton"
   android:layout_width="wrap_content"
-  android:layout_height="34dp"
+  android:layout_height="34sp"
   android:layout_marginHorizontal="@dimen/margin_quarter"
   android:layout_marginVertical="@dimen/margin_eighth"
   android:paddingHorizontal="@dimen/margin_half"
