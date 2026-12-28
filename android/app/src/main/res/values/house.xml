@@ -11,6 +11,8 @@
   <bool name="house_light_bars">true</bool>
 
   <dimen name="house_rule">1dp</dimen>
+  <!-- The rule under a title, as thick as in Mudita's own apps. -->
+  <dimen name="house_bar_rule">3dp</dimen>
   <dimen name="house_edge">2dp</dimen>
   <dimen name="house_dialog_corner">12dp</dimen>
   <!-- Wider than any screen this runs on, so a dialog is always the full width inside its margins. -->
