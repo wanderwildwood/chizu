@@ -118,6 +118,8 @@ public class InterfaceSettingsFragment extends BaseXmlSettingsFragment implement
   private void initDarkModePref()
   {
     final TwoStatePreference pref = getPreference(getString(R.string.pref_dark_mode));
+    // KompaktOS decides for every app with its own dark setting; there is nothing to switch here.
+    pref.setVisible(DarkMode.INSTANCE.ownSwitch(requireContext()));
     pref.setChecked(DarkMode.INSTANCE.getOn());
     pref.setOnPreferenceChangeListener((preference, newValue) -> {
       DarkMode.INSTANCE.set(requireContext(), (boolean) newValue);
