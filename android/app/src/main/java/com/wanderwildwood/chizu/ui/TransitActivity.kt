@@ -44,7 +44,6 @@ import androidx.lifecycle.ViewModelProvider
 import app.organicmaps.R
 import com.mudita.mmd.ThemeMMD
 import com.mudita.mmd.components.text.TextMMD
-import com.mudita.mmd.components.top_app_bar.TopAppBarMMD
 import com.wanderwildwood.chizu.OnlineTransit
 import com.wanderwildwood.chizu.TransitPlan
 import java.time.Instant
