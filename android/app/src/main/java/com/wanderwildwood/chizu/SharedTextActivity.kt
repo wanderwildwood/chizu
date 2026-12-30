@@ -7,7 +7,7 @@ import app.organicmaps.SplashActivity
 import java.util.UUID
 
 /**
- * Where text shared to Atlas comes in. Shows nothing: it hands the text on to Atlas and is gone.
+ * Where text shared to Atlas comes in, and a Google Maps link pressed in another app. Shows nothing: it hands the text on to Atlas and is gone.
  *
  * Android tells one share from the next by everything but the text. With Atlas opened by a share,
  * the next one would look the same, and Atlas would come forward without being given it. Each
@@ -16,7 +16,7 @@ import java.util.UUID
 class SharedTextActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val text = intent?.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
+        val text = if (intent?.action == Intent.ACTION_VIEW) intent.dataString else intent?.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString()
         if (text != null) {
             startActivity(
                 Intent(this, SplashActivity::class.java)

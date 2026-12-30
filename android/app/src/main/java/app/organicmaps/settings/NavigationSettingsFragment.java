@@ -51,6 +51,7 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
     super.onResume();
     updateVoiceInstructionsPrefsSummary();
     updateRoutingSettingsPrefsSummary();
+    updateTappedLinksPref();
   }
 
   @Override
@@ -221,6 +222,21 @@ public class NavigationSettingsFragment extends BaseXmlSettingsFragment
       serverPref.setText(clean);
       serverPref.setSummary(clean.isEmpty() ? getString(R.string.online_address_server_default) : clean);
       return false; // The cleaned address was set above.
+    });
+  }
+
+  // Atlas: whether a Google Maps link pressed in another app opens here. Read again on coming back from Android's page.
+  private void updateTappedLinksPref()
+  {
+    final Preference pref = getPreference(getString(R.string.pref_tapped_links));
+    pref.setVisible(com.wanderwildwood.chizu.TappedLinks.hasPage());
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S)
+      return;
+    pref.setSummary(com.wanderwildwood.chizu.TappedLinks.isOn(requireContext()) ? R.string.tapped_links_on
+                                                                                 : R.string.tapped_links_off);
+    pref.setOnPreferenceClickListener(p -> {
+      com.wanderwildwood.chizu.TappedLinks.openPage(requireContext());
+      return true;
     });
   }
 

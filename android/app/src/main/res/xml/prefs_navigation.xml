@@ -73,6 +73,12 @@
     android:persistent="false"
     android:title="@string/online_address_here"
     app:singleLineTitle="false" />
+  <!-- Atlas: Google Maps links pressed in other apps. Android keeps the choice; this opens its page. -->
+  <Preference
+    android:key="@string/pref_tapped_links"
+    android:persistent="false"
+    android:title="@string/tapped_links"
+    app:singleLineTitle="false" />
   <!-- Atlas: short Google Maps links looked up. Not persisted here: SharedPlace keeps the value. -->
   <SwitchPreferenceCompat
     android:key="@string/pref_google_links"

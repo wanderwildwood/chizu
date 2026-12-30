@@ -79,6 +79,11 @@
   <string name="google_links_switch">Short Google Maps links</string>
   <string name="google_links_switch_summary">Ask Google\'s link server which place a short link stands for, without asking you each time.</string>
   <string name="pref_google_links" translatable="false">AtlasGoogleLinks</string>
+  <!-- Atlas: a Google Maps link pressed in another app. The words "Add link" are the ones on Android's page. -->
+  <string name="tapped_links">Open Google Maps links</string>
+  <string name="tapped_links_on">On: a Google Maps link you press in another app opens in Atlas.</string>
+  <string name="tapped_links_off">Off: press here, then “Add link”, for the links you press in other apps to open in Atlas.</string>
+  <string name="pref_tapped_links" translatable="false">AtlasTappedLinks</string>
   <!-- Atlas: bus and train connections from a timetable server (Transitous), in place of the subway routes worked out on the phone. -->
   <string name="online_transit_ask_title">Get bus and train connections online?</string>
   <string name="online_transit_ask_body">Atlas can send your start, destination and time to leave to Transitous (api.transitous.org), a timetable server run by volunteers. It sees those and your internet address, and logs them for up to two days. While this is on, the subway button lists its connections instead of offline subway routes.</string>

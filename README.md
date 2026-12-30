@@ -85,6 +85,8 @@ What Atlas changes:
   searches for it when the link holds only a name. A long link is read on the phone. For a
   short one (`maps.app.goo.gl`) Atlas asks first, then asks Google's link server where it
   leads; no Google page is opened. An address shared as text is searched for.
+  Links you press in other apps can open in Atlas too: Settings, Navigation, Open Google
+  Maps links.
 - **Bus and train connections.** The subway button of the route planner can list
   connections by bus, tram and train instead: when to leave, when you arrive, how many
   changes, and each part of the way in a line of words, for now or for a time you choose.
@@ -130,7 +132,7 @@ still comes from OpenFreeMap). An address in the United States is sent while you
 National Address Database, with roughly where you are, and to the US Census Bureau. Anything
 else typed is sent only when you press "Look up … online" in Search. Maps you download come
 from the CoMaps map servers.
-A short Google Maps link you share to Atlas is sent to Google's link server, after a
+A short Google Maps link you share to Atlas, or open in it, is sent to Google's link server, after a
 question of its own. The start, the destination and the time of a trip go to the Transitous timetable server only
 when you press the subway button of the route planner, after the same one-time question.
 Nothing goes to the developer. The whole of
