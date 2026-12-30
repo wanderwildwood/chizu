@@ -1,6 +1,6 @@
 # Atlas — Privacy Policy
 
-Last reviewed 25 December 2026.
+Last reviewed 30 December 2026.
 
 This is the policy for Atlas (chizu, 地図), the app published from this repository.
 
