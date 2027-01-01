@@ -134,7 +134,8 @@ class TransitModel : ViewModel() {
     var open by mutableStateOf<TransitPlan.Itinerary?>(null)
 
     // The time the list was asked for; Later connections asks with the same one.
-    private var asked: Instant = Instant.EPOCH
+    var asked: Instant = Instant.EPOCH
+        private set
     private var turn = 0
 
     /** One request: the connections from [leave] on, or with [more] the ones after those listed. */
@@ -305,6 +306,7 @@ private fun Connections(
     val walk = model.walk
     val later = model.later
     val noneLater = model.noneLater
+    val beginsLate = remember(found) { TransitPlan.beginsLate(found, model.asked, style) }
     val zoneNote = remember(found) { found.firstNotNullOfOrNull { TransitPlan.zoneNote(it, style) } }
 
     PagedColumn(modifier = modifier, state = listState, contentPadding = LIST_PADDING, showCutRow = true) {
@@ -326,6 +328,7 @@ private fun Connections(
                 TextMMD(text = stringResource(R.string.online_transit_change_time), style = MaterialTheme.typography.labelSmall)
             }
         }
+        if (beginsLate != null) item { Paragraph(stringResource(R.string.online_transit_begins_late, beginsLate)) }
         if (zoneNote != null) item { Paragraph(zoneNote) }
         found.forEachIndexed { i, itinerary ->
             item {

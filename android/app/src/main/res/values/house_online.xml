@@ -107,6 +107,7 @@
   <string name="online_transit_unreachable">The timetable server did not answer. Is the phone online?</string>
   <string name="online_transit_server_error">The timetable server answered with an error (%1$s), so nothing is known about this trip.</string>
   <string name="online_transit_unreadable">The timetable server\'s answer could not be read, so nothing is known about this trip.</string>
+  <string name="online_transit_begins_late">The first connection found is on %1$s. The timetable server may not have the times for the days before that here.</string>
   <string name="online_transit_none">The timetable server found no connection for this trip at this time.</string>
   <string name="online_transit_none_walk">The timetable server found no connection for this trip at this time. On foot it takes %1$s.</string>
   <string name="online_transit_none_later">The timetable server found no later connections.</string>

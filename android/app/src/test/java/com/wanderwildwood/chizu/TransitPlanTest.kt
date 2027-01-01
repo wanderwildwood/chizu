@@ -221,6 +221,16 @@ class TransitPlanTest {
     }
 
     @Test
+    fun aFirstConnectionDaysAwayIsSaidWithItsDate() {
+        val trips = TransitPlan.parse(answer).itineraries // the first leaves on Wednesday the 16th at 9:06
+        assertEquals("Wednesday, December 16, 2026", TransitPlan.beginsLate(trips, Instant.parse("2026-12-13T22:20:00Z"), style()))
+        // The last bus gone in the evening and the next one in the morning is an ordinary answer.
+        assertNull(TransitPlan.beginsLate(trips, Instant.parse("2026-12-16T03:00:00Z"), style()))
+        assertNull(TransitPlan.beginsLate(trips, Instant.parse("2026-12-16T14:00:00Z"), style()))
+        assertNull(TransitPlan.beginsLate(emptyList(), Instant.parse("2026-12-13T22:20:00Z"), style()))
+    }
+
+    @Test
     fun aCancelledRideSaysSo() {
         val json = answer.replace("\"cancelled\":false", "\"cancelled\":true")
         val lines = TransitPlan.legs(TransitPlan.parse(json).itineraries[0], style())

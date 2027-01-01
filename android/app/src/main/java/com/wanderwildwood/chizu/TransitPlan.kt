@@ -9,6 +9,7 @@ import java.time.OffsetDateTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 
@@ -249,6 +250,22 @@ object TransitPlan {
         val time = DateTimeFormatter.ofPattern(if (style.hours24) "H:mm" else "h:mm a", style.locale).format(there)
         if (there.toLocalDate() == style.today) return time
         return DateTimeFormatter.ofPattern("EEE", style.locale).format(there) + " " + time
+    }
+
+    // A wait this long is not a wait for the next bus: the last one in the evening to the first in the morning is shorter.
+    private const val GAP_HOURS = 12L
+
+    /**
+     * The day the first of [trips] leaves, when that is long after [asked]; null when they begin soon
+     * enough or there are none. A server without an area's timetable for the coming days answers with
+     * the first day it does have, and that must be said: the times alone look like a wrong clock.
+     */
+    @JvmStatic
+    fun beginsLate(trips: List<Itinerary>, asked: Instant, style: Style): String? {
+        val first = trips.minByOrNull { it.start } ?: return null
+        if (ChronoUnit.HOURS.between(asked, first.start) < GAP_HOURS) return null
+        val zone = first.legs.firstOrNull()?.let { zoneOf(it.from, style.phoneZone) } ?: style.phoneZone
+        return DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(style.locale).format(first.start.atZone(zone))
     }
 
     /** "35 min", "1 h 5 min", "2 h". Seconds round up: a connection is never told shorter than it is. */
