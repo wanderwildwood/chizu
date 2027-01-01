@@ -52,6 +52,11 @@ object TransitPlan {
         @JvmField val cancelled: Boolean,
         @JvmField val shape: String,
         @JvmField val shapePrecision: Int,
+        /** What the timetable says; [start] and [end] are what is expected now. */
+        @JvmField val plannedStart: Instant = start,
+        @JvmField val plannedEnd: Instant = end,
+        /** True when the expected times come from the vehicle itself, not only from the timetable. */
+        @JvmField val live: Boolean = false,
     )
 
     class Itinerary(
@@ -62,11 +67,12 @@ object TransitPlan {
         @JvmField val legs: List<Leg>,
     )
 
-    /** [direct] is the way without any vehicle (on foot); [later] asks for the connections after these, empty for none. */
+    /** [direct] is the way without any vehicle (on foot); [later] and [earlier] ask for the connections after and before these, empty for none. */
     class Answer(
         @JvmField val itineraries: List<Itinerary>,
         @JvmField val direct: List<Itinerary>,
         @JvmField val later: String,
+        @JvmField val earlier: String,
     )
 
     enum class Kind { WALK, BUS, COACH, TRAM, SUBWAY, TRAIN, FERRY, FLIGHT, FUNICULAR, CABLE, OTHER }
@@ -92,16 +98,17 @@ object TransitPlan {
     fun userAgent(version: String): String = "Atlas/$version (https://wanderthe.dev)"
 
     /**
-     * The address that asks [server] (empty: Transitous) for connections leaving at [leave] or after.
-     * Positions go out to five decimals, about a metre. [cursor] is [Answer.later] of the answer
-     * before, for the connections after it; the rest of the request then stays as it was.
+     * The address that asks [server] (empty: Transitous) for connections leaving at [time] or after,
+     * or with [arriveBy] for those there by then.
+     * Positions go out to five decimals, about a metre. [cursor] is [Answer.later] or [Answer.earlier]
+     * of the answer before, for the connections after or before it; the rest of the request then stays as it was.
      */
     @JvmStatic
-    fun planUrl(server: String, fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, leave: Instant, cursor: String): String {
-        val time = DateTimeFormatter.ISO_INSTANT.format(leave.truncatedTo(ChronoUnit.SECONDS))
+    fun planUrl(server: String, fromLat: Double, fromLon: Double, toLat: Double, toLon: Double, time: Instant, cursor: String, arriveBy: Boolean = false): String {
+        val at = DateTimeFormatter.ISO_INSTANT.format(time.truncatedTo(ChronoUnit.SECONDS))
         val places = String.format(Locale.ROOT, "fromPlace=%.5f,%.5f&toPlace=%.5f,%.5f", fromLat, fromLon, toLat, toLon)
         val page = if (cursor.isEmpty()) "" else "&pageCursor=" + URLEncoder.encode(cursor, "UTF-8")
-        return "${server.ifEmpty { SERVER }}$PATH?$places&time=$time$page"
+        return "${server.ifEmpty { SERVER }}$PATH?$places&time=$at${if (arriveBy) "&arriveBy=true" else ""}$page"
     }
 
     /** How a request ended. Only [Found] is an answer; each of the others is said in its own words. */
@@ -148,7 +155,7 @@ object TransitPlan {
     fun parse(json: String): Answer {
         val root = JSONObject(json)
         val found = root.optJSONArray("itineraries") ?: throw IllegalArgumentException("no itineraries in the answer")
-        return Answer(itineraries(found), itineraries(root.optJSONArray("direct")), text(root, "nextPageCursor"))
+        return Answer(itineraries(found), itineraries(root.optJSONArray("direct")), text(root, "nextPageCursor"), text(root, "previousPageCursor"))
     }
 
     private fun itineraries(list: JSONArray?): List<Itinerary> {
@@ -174,12 +181,14 @@ object TransitPlan {
         val shape = o.optJSONObject("legGeometry")
         // The name on the vehicle: the server's own choice first, then the line's number, then its name.
         val line = listOf("displayName", "routeShortName", "tripShortName", "routeLongName").map { text(o, it) }.firstOrNull { it.isNotEmpty() }.orEmpty()
+        val start = instant(o.getString("startTime"))
+        val end = instant(o.getString("endTime"))
         return Leg(
             o.getString("mode"),
             place(o.getJSONObject("from")),
             place(o.getJSONObject("to")),
-            instant(o.getString("startTime")),
-            instant(o.getString("endTime")),
+            start,
+            end,
             o.getLong("duration"),
             line,
             text(o, "headsign"),
@@ -188,6 +197,9 @@ object TransitPlan {
             o.optBoolean("cancelled", false),
             if (shape == null) "" else text(shape, "points"),
             shape?.optInt("precision", 6) ?: 6,
+            planned(o, "scheduledStartTime", start),
+            planned(o, "scheduledEndTime", end),
+            o.optBoolean("realTime", false),
         )
     }
 
@@ -195,6 +207,13 @@ object TransitPlan {
 
     // Android's optString gives the word "null" for a null in the answer.
     private fun text(o: JSONObject, key: String): String = if (o.isNull(key)) "" else o.optString(key).trim()
+
+    // The timetable's own time, or [expected] where the server gave none that can be read: no delay is then told.
+    private fun planned(o: JSONObject, key: String, expected: Instant): Instant = try {
+        text(o, key).let { if (it.isEmpty()) expected else instant(it) }
+    } catch (e: Exception) {
+        expected
+    }
 
     private fun instant(text: String): Instant = OffsetDateTime.parse(text).toInstant()
 
@@ -215,6 +234,9 @@ object TransitPlan {
         @JvmField val toward: String, // %1$s toward %2$s
         @JvmField val platform: String, // %1$s (platform %2$s)
         @JvmField val cancelled: String, // Cancelled: %1$s
+        @JvmField val planned: String, // %1$s (planned %2$s)
+        @JvmField val late: String, // %1$s is %2$s late
+        @JvmField val early: String, // %1$s is %2$s early
         @JvmField val start: String, // your start
         @JvmField val end: String, // your destination
         @JvmField val zoneNote: String, // Times are the local time at each stop (%1$s).
@@ -295,6 +317,43 @@ object TransitPlan {
 
     private fun vehicle(leg: Leg, style: Style): String = (style.words.kind(kind(leg.mode)) + " " + leg.line).trim()
 
+    /**
+     * What is known to run late or early, for the connection's row in the list: "Bus 52 is 4 min late".
+     * Told from the clock times shown, where the vehicle boards; null when nothing is.
+     */
+    @JvmStatic
+    fun delays(trip: Itinerary, style: Style): String? = trip.legs.filter { it.live && !it.cancelled && kind(it.mode) != Kind.WALK }
+        .mapNotNull { leg ->
+            val late = ChronoUnit.MINUTES.between(leg.plannedStart.truncatedTo(ChronoUnit.MINUTES), leg.start.truncatedTo(ChronoUnit.MINUTES))
+            when {
+                late > 0 -> fill(style, style.words.late, vehicle(leg, style), length(late * 60, style))
+                late < 0 -> fill(style, style.words.early, vehicle(leg, style), length(-late * 60, style))
+                else -> null
+            }
+        }.joinToString(", ").ifEmpty { null }
+
+    // The time expected, and beside it the timetable's where the two differ.
+    private fun told(expected: Instant, planned: Instant, live: Boolean, place: Place, style: Style): String {
+        val now = clock(expected, place, style)
+        val before = clock(planned, place, style)
+        return if (!live || now == before) now else fill(style, style.words.planned, now, before)
+    }
+
+    // A walk shorter than this is a change of platform or of the side of the street.
+    private const val SHORT_WALK_METERS = 60.0
+
+    /** True for a walk long enough to ask the map the way: not a ride, and not a few steps between platforms. */
+    @JvmStatic
+    fun walkable(leg: Leg): Boolean = kind(leg.mode) == Kind.WALK && meters(leg.from.lat, leg.from.lon, leg.to.lat, leg.to.lon) >= SHORT_WALK_METERS
+
+    /** How far apart two points are, in a straight line. */
+    @JvmStatic
+    fun meters(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+        val north = Math.toRadians(lat2 - lat1)
+        val east = Math.toRadians(lon2 - lon1) * Math.cos(Math.toRadians((lat1 + lat2) / 2))
+        return Math.hypot(north, east) * 6371000.0
+    }
+
     /** One line for each part: "Walk 6 min to Mill Lane", "Bus 52 from Mill Lane at 9:12 to Quarry Road at 9:31 (7 stops)". */
     @JvmStatic
     fun legs(trip: Itinerary, style: Style): List<String> = trip.legs.mapIndexed { i, leg ->
@@ -309,7 +368,7 @@ object TransitPlan {
         var name = vehicle(leg, style)
         if (leg.headsign.isNotEmpty()) name = fill(style, words.toward, name, leg.headsign)
         val board = if (leg.from.track.isEmpty()) from else fill(style, words.platform, from, leg.from.track)
-        val ride = fill(style, words.ride, name, board, clock(leg.start, leg.from, style), to, clock(leg.end, leg.to, style), words.stops(leg.stops + 1))
+        val ride = fill(style, words.ride, name, board, told(leg.start, leg.plannedStart, leg.live, leg.from, style), to, told(leg.end, leg.plannedEnd, leg.live, leg.to, style), words.stops(leg.stops + 1))
         if (leg.cancelled) fill(style, words.cancelled, ride) else ride
     }
 

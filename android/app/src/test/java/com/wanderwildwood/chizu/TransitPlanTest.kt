@@ -24,6 +24,9 @@ class TransitPlanTest {
         toward = "%1\$s toward %2\$s",
         platform = "%1\$s (platform %2\$s)",
         cancelled = "Cancelled: %1\$s",
+        planned = "%1\$s (planned %2\$s)",
+        late = "%1\$s is %2\$s late",
+        early = "%1\$s is %2\$s early",
         start = "your start",
         end = "your destination",
         zoneNote = "Times are the local time at each stop (%1\$s), not this phone's.",
@@ -81,6 +84,10 @@ class TransitPlanTest {
             "http://timetable.example:8080/api/v6/plan?fromPlace=-33.86882,151.20930&toPlace=-33.90000,151.10000&time=2026-12-27T08:00:00Z&pageCursor=LATER%7C1797430620",
             TransitPlan.planUrl("http://timetable.example:8080", -33.868821, 151.209296, -33.9, 151.1, leave, "LATER|1797430620"),
         )
+        assertEquals(
+            "https://api.transitous.org/api/v6/plan?fromPlace=38.90970,-77.03190&toPlace=38.89210,-77.02600&time=2026-12-27T08:00:00Z&arriveBy=true&pageCursor=EARLIER%7C1",
+            TransitPlan.planUrl("", 38.9097, -77.0319, 38.8921, -77.026, leave, "EARLIER|1", arriveBy = true),
+        )
     }
 
     @Test
@@ -119,6 +126,7 @@ class TransitPlanTest {
     fun readsTheAnswer() {
         val read = TransitPlan.parse(answer)
         assertEquals("LATER|1797430620", read.later)
+        assertEquals("EARLIER|1", read.earlier)
         assertEquals(1, read.itineraries.size)
         assertEquals(1, read.direct.size)
         assertEquals(2400L, read.direct[0].seconds)
@@ -186,6 +194,42 @@ class TransitPlanTest {
             TransitPlan.legs(trip, style()),
         )
         assertNull(TransitPlan.zoneNote(trip, style()))
+    }
+
+    // The bus leaves 4 minutes after its time and makes one up; the train is a minute early; the last walk has no plan.
+    private val running = answer
+        .replace("\"headsign\":\"Harbour\"", "\"scheduledStartTime\":\"2026-12-16T14:08:00Z\",\"scheduledEndTime\":\"2026-12-16T14:28:20Z\",\"realTime\":true,\"headsign\":\"Harbour\"")
+        .replace("\"routeShortName\":\"R4\"", "\"scheduledStartTime\":\"2026-12-16T14:34:00Z\",\"scheduledEndTime\":\"2026-12-16T14:39:00Z\",\"realTime\":true,\"routeShortName\":\"R4\"")
+
+    @Test
+    fun aDelayIsToldBesideThePlan() {
+        val trip = TransitPlan.parse(running).itineraries[0]
+        assertEquals("Bus 52 is 4 min late, Train R4 is 1 min early", TransitPlan.delays(trip, style()))
+        val lines = TransitPlan.legs(trip, style())
+        assertEquals("Bus 52 toward Harbour from Mill Lane at 9:12 (planned 9:08) to Quarry Road at 9:31 (planned 9:28) (7 stops)", lines[1])
+        assertEquals("Train R4 from Quarry Road (platform 2) at 9:33 (planned 9:34) to Ferry Street at 9:39 (1 stop)", lines[2])
+        assertEquals("Walk 2 min to your destination", lines[3])
+    }
+
+    @Test
+    fun noDelayIsToldWithoutTheVehiclesOwnWord() {
+        // No plan in the answer, a plan that cannot be read, or times that are the timetable's own.
+        assertNull(TransitPlan.delays(TransitPlan.parse(answer).itineraries[0], style()))
+        val odd = TransitPlan.parse(running.replace("2026-12-16T14:08:00Z", "soon").replace("2026-12-16T14:34:00Z", "")).itineraries[0]
+        assertNull(TransitPlan.delays(odd, style()))
+        val timetable = TransitPlan.parse(running.replace("\"realTime\":true", "\"realTime\":false")).itineraries[0]
+        assertNull(TransitPlan.delays(timetable, style()))
+        assertEquals(TransitPlan.legs(TransitPlan.parse(answer).itineraries[0], style()), TransitPlan.legs(timetable, style()))
+    }
+
+    @Test
+    fun theWayIsAskedForAWalkAndNotForAFewSteps() {
+        val legs = TransitPlan.parse(answer).itineraries[0].legs
+        assertEquals(listOf(true, false, false, true), legs.map { TransitPlan.walkable(it) })
+        val platform = TransitPlan.parse(answer.replace("\"name\":\"Mill Lane\",\"lat\":38.901,\"lon\":-77.031", "\"name\":\"Mill Lane\",\"lat\":38.9002,\"lon\":-77.03"))
+        assertEquals(false, TransitPlan.walkable(platform.itineraries[0].legs[0]))
+        assertEquals(1112.0, TransitPlan.meters(38.90, -77.0, 38.91, -77.0), 1.0)
+        assertEquals(865.0, TransitPlan.meters(38.90, -77.00, 38.90, -77.01), 2.0)
     }
 
     @Test

@@ -86,7 +86,7 @@
   <string name="pref_tapped_links" translatable="false">AtlasTappedLinks</string>
   <!-- Atlas: bus and train connections from a timetable server (Transitous), in place of the subway routes worked out on the phone. -->
   <string name="online_transit_ask_title">Get bus and train connections online?</string>
-  <string name="online_transit_ask_body">Atlas can send your start, destination and time to leave to Transitous (api.transitous.org), a timetable server run by volunteers. It sees those and your internet address, and logs them for up to two days. While this is on, the subway button lists its connections instead of offline subway routes.</string>
+  <string name="online_transit_ask_body">Atlas can send your start, destination and time to Transitous (api.transitous.org), a timetable server run by volunteers. It sees those and your internet address, and logs them for up to two days. While this is on, the subway button lists its connections instead of offline subway routes.</string>
   <string name="online_transit_use">Use online</string>
   <string name="online_transit_no">Keep offline</string>
   <string name="online_transit_need_points">Choose a start and a destination first.</string>
@@ -101,6 +101,7 @@
   <string name="online_transit_trip">From %1$s to %2$s</string>
   <string name="online_transit_leave_now">Leave now</string>
   <string name="online_transit_leave_at">Leave at %1$s</string>
+  <string name="online_transit_arrive_by">Arrive by %1$s</string>
   <string name="online_transit_change_time">Press to choose another time</string>
   <string name="online_transit_asking">Asking the timetable server…</string>
   <string name="online_transit_no_network">The phone is not online, so the timetable server was not asked.</string>
@@ -111,8 +112,10 @@
   <string name="online_transit_none">The timetable server found no connection for this trip at this time.</string>
   <string name="online_transit_none_walk">The timetable server found no connection for this trip at this time. On foot it takes %1$s.</string>
   <string name="online_transit_none_later">The timetable server found no later connections.</string>
+  <string name="online_transit_none_earlier">The timetable server found no earlier connections.</string>
   <string name="online_transit_try_again">Try again</string>
   <string name="online_transit_later">Later connections</string>
+  <string name="online_transit_earlier">Earlier connections</string>
   <string name="online_transit_show_on_map">Show on map</string>
   <string name="online_transit_credit">Timetables from Transitous. Whose they are:</string>
   <string name="online_transit_summary">Leave %1$s, arrive %2$s (%3$s, %4$s)</string>
@@ -134,6 +137,10 @@
   <string name="online_transit_toward">%1$s toward %2$s</string>
   <string name="online_transit_platform">%1$s (platform %2$s)</string>
   <string name="online_transit_cancelled">Cancelled: %1$s</string>
+  <string name="online_transit_planned">%1$s (planned %2$s)</string>
+  <string name="online_transit_late">%1$s is %2$s late</string>
+  <string name="online_transit_early">%1$s is %2$s early</string>
+  <string name="online_transit_walk_directions">Press for walking directions</string>
   <string name="online_transit_your_start">your start</string>
   <string name="online_transit_your_destination">your destination</string>
   <string name="online_transit_zone_note">Times are the local time at each stop (%1$s), not this phone\'s.</string>
@@ -148,7 +155,9 @@
   <string name="online_transit_kind_funicular">Funicular</string>
   <string name="online_transit_kind_cable">Cable car</string>
   <string name="online_transit_kind_other">Line</string>
-  <string name="online_transit_pick_title">Leave when?</string>
+  <string name="online_transit_pick_title">When?</string>
+  <string name="online_transit_pick_leave">Leave at</string>
+  <string name="online_transit_pick_arrive">Arrive by</string>
   <string name="online_transit_today">Today</string>
   <string name="online_transit_tomorrow">Tomorrow</string>
   <string name="online_transit_pick_hour">Hour: %1$s</string>

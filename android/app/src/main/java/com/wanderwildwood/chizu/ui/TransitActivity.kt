@@ -56,7 +56,7 @@ import java.util.Locale
 
 /**
  * The connections by bus and train for the trip in the route planner, from a timetable server
- * (see [OnlineTransit]): a list of them, the time to leave, and the parts of one that is pressed.
+ * (see [OnlineTransit]): a list of them, the time to leave or to be there, and the parts of one that is pressed.
  * Compose, like the About: its lists are the house's PagedColumn.
  *
  * Show on map draws the pressed connection's line on the map (see BookmarkManager's
@@ -64,8 +64,11 @@ import java.util.Locale
  * map comes back to this list, as it was, without asking the server; closing the list takes the
  * line away and the planner's own route comes back. So does a new start or end, or another mode.
  *
+ * A walk pressed in a connection's parts asks the map's own walking directions for it; back on the
+ * map comes back to those parts, where the connection's other walks are.
+ *
  * The server is asked once when the screen opens and once for each thing asked for after that (a
- * new time, Later connections, Try again). Nothing is asked again on its own.
+ * new time, Later or Earlier connections, Try again). Nothing is asked again on its own.
  */
 class TransitActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,7 +82,7 @@ class TransitActivity : ComponentActivity() {
         val model = ViewModelProvider(this, object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                (OnlineTransit.keptList()?.also { it.open = null } ?: TransitModel()) as T
+                (OnlineTransit.keptList() ?: TransitModel()) as T
         })[TransitModel::class.java]
         if (!model.started) {
             model.started = true
@@ -114,8 +117,9 @@ class TransitTrip(val from: String, val fromLat: Double, val fromLon: Double, va
 class TransitModel : ViewModel() {
     var started = false
 
-    /** When to leave; null is now. */
-    var leave by mutableStateOf<Instant?>(null)
+    /** When to leave, or with [arriveBy] when to be there; null is leaving now. */
+    var at by mutableStateOf<Instant?>(null)
+    var arriveBy by mutableStateOf(false)
     var asking by mutableStateOf(false)
 
     /** How the last request failed; null when it did not, or none was made. */
@@ -127,43 +131,48 @@ class TransitModel : ViewModel() {
 
     /** The way on foot, when the server gave one. */
     var walk by mutableStateOf<TransitPlan.Itinerary?>(null)
-    var later by mutableStateOf("")
 
-    /** True when Later connections was pressed and the server had none. */
-    var noneLater by mutableStateOf(false)
+    /** Asks for the connections beyond those listed: the later ones, or with [arriveBy] the earlier. Empty for none. */
+    var beyond by mutableStateOf("")
+
+    /** True when those were asked for and the server had none. */
+    var noneBeyond by mutableStateOf(false)
     var open by mutableStateOf<TransitPlan.Itinerary?>(null)
 
-    // The time the list was asked for; Later connections asks with the same one.
+    // The time the list was asked for; the connections beyond it are asked for with the same one.
     var asked: Instant = Instant.EPOCH
         private set
     private var turn = 0
 
-    /** One request: the connections from [leave] on, or with [more] the ones after those listed. */
+    /**
+     * One request: the connections from [at] on, or with [more] the ones after those listed. With
+     * [arriveBy] the list begins with the last one there in time, and [more] is the ones before.
+     */
     fun ask(context: Context, trip: TransitTrip, more: Boolean) {
         if (asking) return
         if (!more) {
-            asked = leave ?: Instant.now()
+            asked = at ?: Instant.now()
             found = emptyList()
             walk = null
-            later = ""
+            beyond = ""
             answered = false
         }
         asking = true
         failed = null
-        noneLater = false
+        noneBeyond = false
         val mine = ++turn
         val url = TransitPlan.planUrl(
-            OnlineTransit.server(context), trip.fromLat, trip.fromLon, trip.toLat, trip.toLon, asked, if (more) later else "",
+            OnlineTransit.server(context), trip.fromLat, trip.fromLon, trip.toLat, trip.toLon, asked, if (more) beyond else "", arriveBy,
         )
         OnlineTransit.ask(context.applicationContext, url) answer@{ result ->
             if (mine != turn) return@answer
             asking = false
             if (result is TransitPlan.Result.Found) {
                 answered = true
-                found = found + result.answer.itineraries
+                found = found + if (arriveBy) result.answer.itineraries.sortedByDescending { it.start } else result.answer.itineraries
                 if (!more) walk = result.answer.direct.firstOrNull()
-                later = result.answer.later
-                noneLater = more && result.answer.itineraries.isEmpty()
+                beyond = if (arriveBy) result.answer.earlier else result.answer.later
+                noneBeyond = more && result.answer.itineraries.isEmpty()
             } else {
                 failed = result
             }
@@ -187,6 +196,9 @@ fun transitStyle(context: Context): TransitPlan.Style {
         toward = res.getString(R.string.online_transit_toward),
         platform = res.getString(R.string.online_transit_platform),
         cancelled = res.getString(R.string.online_transit_cancelled),
+        planned = res.getString(R.string.online_transit_planned),
+        late = res.getString(R.string.online_transit_late),
+        early = res.getString(R.string.online_transit_early),
         start = res.getString(R.string.online_transit_your_start),
         end = res.getString(R.string.online_transit_your_destination),
         zoneNote = res.getString(R.string.online_transit_zone_note),
@@ -238,7 +250,10 @@ fun TransitScreen(model: TransitModel, trip: TransitTrip, onMap: () -> Unit, onC
         TopAppBarMMD(title = { TextMMD(text = stringResource(R.string.online_transit_title)) })
         val room = Modifier.fillMaxWidth().weight(1f)
         if (open != null) {
-            Legs(open, style, room)
+            Legs(open, style, room, onWalk = { index ->
+                OnlineTransit.walkOnMap(context, model, open, index)
+                onMap()
+            })
         } else {
             Connections(
                 model, trip, style, listState, room,
@@ -269,9 +284,11 @@ fun TransitScreen(model: TransitModel, trip: TransitTrip, onMap: () -> Unit, onC
     if (picking) {
         TimePicker(
             style,
-            onPick = { at ->
+            model.arriveBy,
+            onPick = { at, arriveBy ->
                 picking = false
-                model.leave = at
+                model.at = at
+                model.arriveBy = arriveBy
                 model.ask(context, trip, more = false)
             },
             onDismiss = { picking = false },
@@ -286,7 +303,7 @@ fun TransitScreen(model: TransitModel, trip: TransitTrip, onMap: () -> Unit, onC
     }
 }
 
-/** The list: the trip, the time to leave, then what the server said. A content list, so the cut row shows. */
+/** The list: the trip, the time asked for, then what the server said. A content list, so the cut row shows. */
 @Composable
 private fun Connections(
     model: TransitModel,
@@ -298,15 +315,16 @@ private fun Connections(
     onSources: () -> Unit,
 ) {
     val context = LocalContext.current
-    val leave = model.leave
+    val at = model.at
+    val arriveBy = model.arriveBy
     val asking = model.asking
     val failed = model.failed
     val answered = model.answered
     val found = model.found
     val walk = model.walk
-    val later = model.later
-    val noneLater = model.noneLater
-    val beginsLate = remember(found) { TransitPlan.beginsLate(found, model.asked, style) }
+    val beyond = model.beyond
+    val noneBeyond = model.noneBeyond
+    val beginsLate = remember(found) { if (arriveBy) null else TransitPlan.beginsLate(found, model.asked, style) }
     val zoneNote = remember(found) { found.firstNotNullOfOrNull { TransitPlan.zoneNote(it, style) } }
 
     PagedColumn(modifier = modifier, state = listState, contentPadding = LIST_PADDING, showCutRow = true) {
@@ -320,8 +338,11 @@ private fun Connections(
         item {
             Column(Modifier.fillMaxWidth().clickable(enabled = !asking, onClick = onPickTime).padding(vertical = 12.dp)) {
                 TextMMD(
-                    text = if (leave == null) stringResource(R.string.online_transit_leave_now)
-                    else stringResource(R.string.online_transit_leave_at, TransitPlan.clock(leave, style.phoneZone, style)),
+                    text = if (at == null) stringResource(R.string.online_transit_leave_now)
+                    else stringResource(
+                        if (arriveBy) R.string.online_transit_arrive_by else R.string.online_transit_leave_at,
+                        TransitPlan.clock(at, style.phoneZone, style),
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
                 )
@@ -336,6 +357,7 @@ private fun Connections(
                 Column(Modifier.fillMaxWidth().clickable { model.open = itinerary }.padding(vertical = 12.dp)) {
                     TextMMD(text = TransitPlan.summary(itinerary, style), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
                     TextMMD(text = TransitPlan.outline(itinerary, style), style = MaterialTheme.typography.bodySmall)
+                    TransitPlan.delays(itinerary, style)?.let { TextMMD(text = it, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Bold) }
                 }
                 if (i == found.lastIndex) DottedRule(start = 0.dp, end = 0.dp)
             }
@@ -348,7 +370,7 @@ private fun Connections(
                 )
             }
         }
-        if (noneLater) item { Paragraph(stringResource(R.string.online_transit_none_later)) }
+        if (noneBeyond) item { Paragraph(stringResource(if (arriveBy) R.string.online_transit_none_earlier else R.string.online_transit_none_later)) }
         if (asking) item { Paragraph(stringResource(R.string.online_transit_asking)) }
         if (failed != null) {
             item {
@@ -359,10 +381,10 @@ private fun Connections(
                     modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
                 )
             }
-        } else if (answered && later.isNotEmpty() && !asking) {
+        } else if (answered && beyond.isNotEmpty() && !asking) {
             item {
                 HouseButton(
-                    label = stringResource(R.string.online_transit_later),
+                    label = stringResource(if (arriveBy) R.string.online_transit_earlier else R.string.online_transit_later),
                     onClick = { model.ask(context, trip, more = true) },
                     modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
                 )
@@ -379,9 +401,9 @@ private fun Connections(
     }
 }
 
-/** One connection, a line for each part of it. */
+/** One connection, a line for each part of it. A walk opens its directions on the map. */
 @Composable
-private fun Legs(itinerary: TransitPlan.Itinerary, style: TransitPlan.Style, modifier: Modifier) {
+private fun Legs(itinerary: TransitPlan.Itinerary, style: TransitPlan.Style, modifier: Modifier, onWalk: (Int) -> Unit) {
     val lines = remember(itinerary) { TransitPlan.legs(itinerary, style) }
     val zoneNote = remember(itinerary) { TransitPlan.zoneNote(itinerary, style) }
     PagedColumn(modifier = modifier, contentPadding = LIST_PADDING, showCutRow = true) {
@@ -393,10 +415,17 @@ private fun Legs(itinerary: TransitPlan.Itinerary, style: TransitPlan.Style, mod
                 modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
             )
         }
-        lines.forEach { line ->
+        lines.forEachIndexed { i, line ->
             item {
                 DottedRule(start = 0.dp, end = 0.dp)
-                Paragraph(line)
+                if (TransitPlan.walkable(itinerary.legs[i])) {
+                    Column(Modifier.fillMaxWidth().clickable { onWalk(i) }.padding(vertical = 12.dp)) {
+                        TextMMD(text = line, style = MaterialTheme.typography.bodyMedium)
+                        TextMMD(text = stringResource(R.string.online_transit_walk_directions), style = MaterialTheme.typography.labelSmall)
+                    }
+                } else {
+                    Paragraph(line)
+                }
             }
         }
         if (zoneNote != null) {
@@ -414,11 +443,12 @@ private fun Paragraph(words: String) {
 }
 
 /**
- * When to leave: now, or a day, an hour and a minute, each moved a step at a press. No wheels: a
+ * When to leave or to be there: leaving now, or a day, an hour and a minute, each moved a step at a press. No wheels: a
  * press redraws one number. The time is the phone's own.
  */
 @Composable
-private fun TimePicker(style: TransitPlan.Style, onPick: (Instant?) -> Unit, onDismiss: () -> Unit) {
+private fun TimePicker(style: TransitPlan.Style, arriveBy: Boolean, onPick: (Instant?, Boolean) -> Unit, onDismiss: () -> Unit) {
+    var arrive by remember { mutableStateOf(arriveBy) }
     val now = remember { ZonedDateTime.now(style.phoneZone) }
     val first = remember { TransitPlan.pickerStart(now) }
     var days by remember { mutableIntStateOf(if (first.toLocalDate() == now.toLocalDate()) 0 else 1) }
@@ -435,8 +465,14 @@ private fun TimePicker(style: TransitPlan.Style, onPick: (Instant?) -> Unit, onD
     EInkDialog(onDismiss = onDismiss) {
         TextMMD(text = stringResource(R.string.online_transit_pick_title), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
         Spacer(Modifier.height(12.dp))
-        HouseButton(label = stringResource(R.string.online_transit_leave_now), onClick = { onPick(null) }, modifier = Modifier.fillMaxWidth())
+        HouseButton(label = stringResource(R.string.online_transit_leave_now), onClick = { onPick(null, false) }, modifier = Modifier.fillMaxWidth())
         Spacer(Modifier.height(12.dp))
+        HouseChoiceRow(
+            listOf(stringResource(R.string.online_transit_pick_leave), stringResource(R.string.online_transit_pick_arrive)),
+            selected = if (arrive) 1 else 0,
+            onSelect = { arrive = it == 1 },
+        )
+        Spacer(Modifier.height(8.dp))
         Stepper(day, onLess = { if (days > 0) days-- }, onMore = { if (days < 6) days++ })
         Stepper(stringResource(R.string.online_transit_pick_hour, hourWords), onLess = { hour = (hour + 23) % 24 }, onMore = { hour = (hour + 1) % 24 })
         Stepper(
@@ -449,7 +485,7 @@ private fun TimePicker(style: TransitPlan.Style, onPick: (Instant?) -> Unit, onD
             cancel = stringResource(R.string.cancel),
             confirm = stringResource(R.string.online_transit_pick_use),
             onCancel = onDismiss,
-            onConfirm = { onPick(TransitPlan.picked(ZonedDateTime.now(style.phoneZone), days, hour, minute)) },
+            onConfirm = { onPick(TransitPlan.picked(ZonedDateTime.now(style.phoneZone), days, hour, minute), arrive) },
             confirmOn = true,
         )
     }

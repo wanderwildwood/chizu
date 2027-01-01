@@ -375,6 +375,12 @@ public class RoutingController
     return mConnectionShown;
   }
 
+  /// Atlas: the mode chosen before the connection shown.
+  public Router getRouterBeforeConnection()
+  {
+    return mRouterBeforeConnection;
+  }
+
   /// Atlas: a connection is on the map: the transit button is the chosen one and the planner shows
   /// no route of its own (BookmarkManager.nativeShowConnectionLine takes it off the map), until
   /// the connection goes (endConnection).

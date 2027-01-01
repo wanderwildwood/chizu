@@ -90,6 +90,9 @@ What Atlas changes:
 - **Bus and train connections.** The subway button of the route planner can list
   connections by bus, tram and train instead: when to leave, when you arrive, how many
   changes, and each part of the way in a line of words, for now or for a time you choose.
+  Press the time to leave at another one, or to be there by one. A bus or train known to run
+  late says so, with its planned time beside the expected one, and a walk in the connection
+  opens its walking directions on the map; back goes to the list again.
   It asks before the first time. The timetables come from
   [Transitous](https://transitous.org/) ([whose they are](https://transitous.org/sources/))
   unless Settings names a MOTIS server of your own. Said no, or switched off, the button

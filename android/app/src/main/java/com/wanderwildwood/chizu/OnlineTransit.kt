@@ -7,9 +7,12 @@ import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import app.organicmaps.BuildConfig
+import app.organicmaps.MwmApplication
 import app.organicmaps.R
 import app.organicmaps.sdk.bookmarks.data.BookmarkManager
+import app.organicmaps.sdk.bookmarks.data.FeatureId
 import app.organicmaps.sdk.bookmarks.data.MapObject
+import app.organicmaps.sdk.Router
 import app.organicmaps.sdk.routing.RoutingController
 import com.wanderwildwood.chizu.ui.DarkAlertDialogBuilder
 import com.wanderwildwood.chizu.ui.TransitActivity
@@ -114,27 +117,100 @@ object OnlineTransit {
         RoutingController.get().showConnection()
         pending = TransitPlan.drawing(itinerary)
         kept = list
+        walk = null
     }
 
-    /** The map is on the screen again (MwmActivity): the connection chosen meanwhile goes on it. */
+    // The trip whose list a walk's directions were asked from, and those directions' own two ends:
+    // going back from them comes back to the list, as long as they are what the planner holds.
+    private class WalkShown(val list: TransitModel, val start: MapObject, val end: MapObject, val router: Router, val from: MapObject, val to: MapObject)
+
+    private var walk: WalkShown? = null
+
+    // The walk to ask the map the way for, once it is on the screen again.
+    private var pendingWalk: WalkShown? = null
+
+    /**
+     * Atlas's own walking directions for part [index] of [itinerary], in the route planner. A walk at
+     * either end of the trip keeps the trip's own point there; one that begins where the phone is
+     * now begins at my position, so it can be followed.
+     */
+    fun walkOnMap(context: Context, list: TransitModel, itinerary: TransitPlan.Itinerary, index: Int) {
+        val routing = RoutingController.get()
+        val start = routing.startPoint ?: return
+        val end = routing.endPoint ?: return
+        val leg = itinerary.legs[index]
+        val here = MwmApplication.from(context).locationHelper.myPosition
+        val from = when {
+            here != null && TransitPlan.meters(here.lat, here.lon, leg.from.lat, leg.from.lon) < NEAR_METERS -> here
+            index == 0 -> start
+            else -> stop(leg.from)
+        }
+        val to = if (index == itinerary.legs.lastIndex) end else stop(leg.to)
+        pending = null
+        pendingWalk = WalkShown(list, start, end, if (routing.isConnectionShown) routing.routerBeforeConnection else routing.lastRouterType, from, to)
+    }
+
+    // Near enough to a stop to be setting out from it.
+    private const val NEAR_METERS = 150.0
+
+    private fun stop(place: TransitPlan.Place): MapObject =
+        MapObject.createMapObject(FeatureId.EMPTY, MapObject.API_POINT, place.name, "", place.lat, place.lon)
+
+    /** True while the planner still holds the walk it was given: another start, end or mode is a trip of its own. */
+    private fun walkStillShown(shown: WalkShown): Boolean {
+        val routing = RoutingController.get()
+        return routing.isPlanning && routing.lastRouterType == Router.Pedestrian &&
+            samePlace(routing.startPoint, shown.from) && samePlace(routing.endPoint, shown.to)
+    }
+
+    // The planner hands its points back rounded in the last digits, so they are compared as places.
+    private fun samePlace(held: MapObject?, given: MapObject): Boolean =
+        held != null && TransitPlan.meters(held.lat, held.lon, given.lat, given.lon) < 2.0
+
+    /** The map is on the screen again (MwmActivity): the connection or the walk chosen meanwhile goes on it. */
     @JvmStatic
     fun drawPending() {
+        pendingWalk?.let { asked ->
+            pendingWalk = null
+            kept = null
+            walk = asked
+            RoutingController.get().prepare(asked.from, asked.to, Router.Pedestrian)
+            return
+        }
         val drawn = pending ?: return
         pending = null
         if (!RoutingController.get().isConnectionShown) return
         BookmarkManager.nativeShowConnectionLine(drawn.coords, drawn.counts, drawn.walks)
     }
 
-    /** Back on the map: while a connection is shown, its list again. False when none is shown. */
+    /** Back on the map: while a connection or one of its walks is shown, its list again. False when none is. */
     @JvmStatic
     fun backToList(activity: Activity): Boolean {
+        walk?.let { shown ->
+            walk = null
+            if (walkStillShown(shown)) {
+                // The trip's own start and end come back first: the list is theirs.
+                RoutingController.get().prepare(shown.start, shown.end, shown.router)
+                returning = shown.list
+                open(activity)
+                return true
+            }
+        }
         if (!RoutingController.get().isConnectionShown) return false
         open(activity)
         return true
     }
 
-    /** The list behind the connection on the map, if one is shown. */
-    fun keptList(): TransitModel? = kept?.takeIf { RoutingController.get().isConnectionShown }
+    // The list to come back to from a walk's directions; taken once.
+    private var returning: TransitModel? = null
+
+    /**
+     * The list behind the connection on the map, if one is shown, or behind the walk just left:
+     * that one comes back at the walk's own connection, where its other walks are.
+     */
+    fun keptList(): TransitModel? =
+        returning?.also { returning = null }
+            ?: kept?.takeIf { RoutingController.get().isConnectionShown }?.also { it.open = null }
 
     /** The list closed: a connection shown goes, and the planner's own route comes back. */
     fun listClosed() {

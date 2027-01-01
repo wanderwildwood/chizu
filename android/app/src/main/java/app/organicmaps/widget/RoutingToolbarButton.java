@@ -45,8 +45,9 @@ public class RoutingToolbarButton extends AppCompatRadioButton
 
     setButtonDrawable(mIcon);
     mInProgress = true;
-    setActivated(false);
-    setSelected(true);
+    // Atlas: lit from the press on; the panel's words say that the route is being built.
+    setSelected(false);
+    setActivated(true);
   }
 
   public void activate()

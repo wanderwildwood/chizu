@@ -29,7 +29,6 @@ import app.organicmaps.util.UiUtils;
 import app.organicmaps.util.WindowInsetUtils.PaddingInsetsListener;
 import app.organicmaps.widget.RoutingToolbarButton;
 import app.organicmaps.widget.ToolbarController;
-import app.organicmaps.widget.WheelProgressView;
 import com.google.android.material.button.MaterialButton;
 
 public class RoutingPlanController extends ToolbarController
@@ -40,17 +39,6 @@ public class RoutingPlanController extends ToolbarController
   @NonNull
   private final RoutingPlanInplaceController.RoutingPlanListener mRoutingPlanListener;
   private final RadioGroup mRouterTypes;
-  @NonNull
-  private final WheelProgressView mProgressVehicle;
-  @NonNull
-  private final WheelProgressView mProgressPedestrian;
-  @NonNull
-  private final WheelProgressView mProgressTransit;
-  @NonNull
-  private final WheelProgressView mProgressBicycle;
-  @NonNull
-  private final WheelProgressView mProgressRuler;
-
   @NonNull
   private final RoutingBottomMenuController mRoutingBottomMenuController;
 
@@ -96,14 +84,6 @@ public class RoutingPlanController extends ToolbarController
     mRouterTypes = getToolbar().findViewById(R.id.route_type);
 
     setupRouterButtons();
-
-    View progressFrame = getToolbar().findViewById(R.id.progress_frame);
-    mProgressVehicle = progressFrame.findViewById(R.id.progress_vehicle);
-    mProgressPedestrian = progressFrame.findViewById(R.id.progress_pedestrian);
-    mProgressTransit = progressFrame.findViewById(R.id.progress_transit);
-    mProgressBicycle = progressFrame.findViewById(R.id.progress_bicycle);
-    mProgressRuler = progressFrame.findViewById(R.id.progress_ruler);
-    //    mProgressTaxi = (WheelProgressView) progressFrame.findViewById(R.id.progress_taxi);
 
     mRoutingBottomMenuController = RoutingBottomMenuController.newInstance(requireActivity(), mFrame, listener);
 
@@ -226,7 +206,10 @@ public class RoutingPlanController extends ToolbarController
 
     if (!ready)
     {
-      mRoutingBottomMenuController.hideAltitudeChartAndRoutingDetails();
+      if (RoutingController.get().isBuilding())
+        mRoutingBottomMenuController.showBuilding();
+      else
+        mRoutingBottomMenuController.hideAltitudeChartAndRoutingDetails();
       return;
     }
 
@@ -253,36 +236,15 @@ public class RoutingPlanController extends ToolbarController
 
   public void updateBuildProgress(int progress, @NonNull Router router)
   {
-    UiUtils.invisible(mProgressVehicle, mProgressPedestrian, mProgressTransit, mProgressBicycle, mProgressRuler);
-    WheelProgressView progressView = switch (router)
+    mRouterTypes.check(switch (router)
     {
-      case Vehicle ->
-      {
-        mRouterTypes.check(R.id.vehicle);
-        yield mProgressVehicle;
-      }
-      case Pedestrian ->
-      {
-        mRouterTypes.check(R.id.pedestrian);
-        yield mProgressPedestrian;
-      }
-      case Transit ->
-      {
-        mRouterTypes.check(R.id.transit);
-        yield mProgressTransit;
-      }
-      case Bicycle ->
-      {
-        mRouterTypes.check(R.id.bicycle);
-        yield mProgressBicycle;
-      }
-      case Ruler ->
-      {
-        mRouterTypes.check(R.id.ruler);
-        yield mProgressRuler;
-      }
+      case Vehicle -> R.id.vehicle;
+      case Pedestrian -> R.id.pedestrian;
+      case Transit -> R.id.transit;
+      case Bicycle -> R.id.bicycle;
+      case Ruler -> R.id.ruler;
       default -> throw new IllegalArgumentException("unknown router: " + router);
-    };
+    });
 
     RoutingToolbarButton button = mRouterTypes.findViewById(mRouterTypes.getCheckedRadioButtonId());
     button.progress();
@@ -290,15 +252,7 @@ public class RoutingPlanController extends ToolbarController
     updateProgressLabels();
 
     if (!RoutingController.get().isBuilding())
-    {
       button.complete();
-      return;
-    }
-
-    UiUtils.show(progressView);
-    progressView.setPending(progress == 0);
-    if (progress != 0)
-      progressView.setProgress(progress);
   }
 
   public void onTurnPreviewChanged(boolean isPreviewing)

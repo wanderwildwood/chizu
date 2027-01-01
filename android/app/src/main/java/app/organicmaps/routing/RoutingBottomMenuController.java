@@ -65,6 +65,7 @@ final class RoutingBottomMenuController implements View.OnClickListener
   private final View mTransitFrame;
   @NonNull
   private final MaterialTextView mError;
+  private boolean mBuildingShown;
   @NonNull
   private final MaterialButton mStart;
   @NonNull
@@ -193,6 +194,20 @@ final class RoutingBottomMenuController implements View.OnClickListener
   void hideAltitudeChartAndRoutingDetails()
   {
     UiUtils.hide(mAltitudeChartFrame, mTransitFrame);
+    if (mBuildingShown)
+      UiUtils.hide(mError);
+    mBuildingShown = false;
+  }
+
+  /** Atlas: words where the route's numbers will stand, in place of a wheel turning over its button. */
+  void showBuilding()
+  {
+    if (mBuildingShown && UiUtils.isVisible(mError))
+      return;
+    UiUtils.hide(mAltitudeChartFrame, mTransitFrame, mActionFrame);
+    mError.setText(R.string.building_route);
+    UiUtils.show(mError);
+    mBuildingShown = true;
   }
 
   @SuppressLint("SetTextI18n")
@@ -327,6 +342,7 @@ final class RoutingBottomMenuController implements View.OnClickListener
   private void showError(@NonNull String message)
   {
     UiUtils.hide(mAltitudeChartFrame, mActionFrame, mTransitFrame);
+    mBuildingShown = false;
     mError.setText(message);
     mError.setVisibility(View.VISIBLE);
     showStartButton(false);
@@ -341,7 +357,7 @@ final class RoutingBottomMenuController implements View.OnClickListener
   void saveRoutingPanelState(@NonNull Bundle outState)
   {
     outState.putBoolean(STATE_ALTITUDE_CHART_SHOWN, UiUtils.isVisible(mAltitudeChartFrame));
-    if (UiUtils.isVisible(mError))
+    if (UiUtils.isVisible(mError) && !mBuildingShown)
       outState.putString(STATE_ERROR, mError.getText().toString());
   }
 
