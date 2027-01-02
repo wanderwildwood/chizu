@@ -149,6 +149,9 @@
     <string name="description">Notizen</string>
     <!-- Email Subject when sharing bookmark list -->
     <string name="share_bookmarks_email_subject">Meine Atlas-Favoriten</string>
+    <string name="share_bookmarks_email_body">Hallo!
+\n
+\nIm Anhang sind meine Favoriten; sie öffnen sich in Atlas, CoMaps, Organic Maps und anderen Karten-Apps, die KML- oder GPX-Dateien lesen.</string>
     <!-- message title of loading file -->
     <string name="load_kmz_title">Favoriten werden geladen</string>
     <!-- Kmz file successful loading -->
@@ -167,6 +170,7 @@
     <string name="cant_change_this_setting">Entschuldige, die Einstellungen für die Kartenspeicherung sind aktuell deaktiviert</string>
     <!-- Alert message that downloading is in progress. -->
     <string name="downloading_is_active">Die Karte wird jetzt heruntergeladen</string>
+    <string name="my_position_share_sms">Hier bin ich: %1$s oder %2$s</string>
     <!-- Share my position using SMS, %1$@ contains om:// and %2$@ https://comaps.app link WITHOUT NAME. @NOTE non-ascii symbols in the link will result in max 70 characters SMS instead of 140. -->
     <!-- Subject for emailed position -->
     <string name="my_position_share_email_subject">Hey, sieh dir meinen aktuellen Standort auf der Atlas-Karte an!</string>
@@ -995,4 +999,33 @@
     <string name="settings_dark">Dunkelmodus</string>
     <string name="page_arrow_previous">Vorherige Seite</string>
     <string name="page_arrow_next">Nächste Seite</string>
+    <string name="voice_row_title">Stimme</string>
+    <string name="voice_not_fetched">%1$s. Einmaliger Download von %2$d MB. Tippen, um alle Stimmen anzuzeigen.</string>
+    <string name="voice_fetching">%1$s wird heruntergeladen: %2$d%%</string>
+    <string name="voice_fetching_short">Wird heruntergeladen: %1$d%%</string>
+    <string name="voice_unpacking">Stimme wird entpackt</string>
+    <string name="voice_failed">Die Stimme konnte nicht heruntergeladen werden. Prüfe die Verbindung und versuche es erneut.</string>
+    <string name="voice_failed_short">Nicht heruntergeladen. Tippen, um es erneut zu versuchen.</string>
+    <string name="voice_ask_title">Stimme herunterladen?</string>
+    <string name="voice_ask_body">Atlas spricht die Ansagen mit einer eigenen Stimme: %1$s. Sie ist ein einmaliger Download von %2$d MB von GitHub. Danach spricht sie ohne Netzwerk. Mit Anhören hörst du zuerst ein paar Sekunden davon.</string>
+    <string name="voice_others">Andere Stimmen</string>
+    <string name="voice_listen">Anhören</string>
+    <string name="voice_stop">Stopp</string>
+    <string name="voice_listen_note">Anhören spielt ein paar Sekunden dieser Stimme ab, gestreamt von Hugging Face; nichts wird gespeichert.</string>
+    <string name="voice_listen_failed">Die Hörprobe konnte nicht abgespielt werden. Prüfe die Verbindung.</string>
+    <plurals name="voice_count">
+      <item quantity="one">%d Stimme</item>
+      <item quantity="other">%d Stimmen</item>
+    </plurals>
+    <string name="voice_use">Verwenden</string>
+    <string name="voice_in_use">In Verwendung</string>
+    <string name="voice_on_phone">Auf dem Telefon</string>
+    <string name="voice_size">%1$d MB, %2$s</string>
+    <string name="voice_download_size">Einmaliger Download von %1$d MB.</string>
+    <string name="voice_quality">Qualität: %1$s</string>
+    <string name="voice_license">Lizenz: %1$s</string>
+    <string name="voice_remove_title">Stimme entfernen?</string>
+    <string name="voice_remove_one">%1$s wird vom Telefon entfernt. Sie kann erneut heruntergeladen werden.</string>
+    <string name="voice_remove">Entfernen</string>
+    <string name="voice_none_yet">Aktiviere zuerst die Sprachansagen unter Einstellungen, Navigation</string>
 </resources>
